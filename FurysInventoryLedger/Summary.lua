@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 local T = FIL.Theme   -- Fury Night colors and fonts (Theme.lua)
 
 local CONTENT_WIDTH = 920
-local ROW_H         = 24
+local ROW_H         = 28   -- 1.8.10: the same row height as the other Fury windows
 local TOP_ITEMS     = 25
 local HISTORY_DAYS  = 120
 
@@ -196,12 +196,11 @@ local y = 0
 
 function FIL.ShowCutText(label)
     if not label:WasTruncated() then return end
-    InitializeTooltip(InformationTooltip, label, BOTTOM, 0, -4)
-    SetTooltipText(InformationTooltip, label:GetText())
+    FIL.Theme.ShowTip(label, label:GetText())
 end
 
 function FIL.HideCutText()
-    ClearTooltip(InformationTooltip)
+    FIL.Theme.HideTip()
 end
 
 local function ResetCanvas()
@@ -636,7 +635,7 @@ local function Draw()
                 cells = { c.name, Num(c.carried), "", Num(c.equipped), Gold(c.gold), "Deleted? /ledger forget " .. c.name } }
         else
             charRows[#charRows + 1] = {
-                cells  = { c.name, Num(c.carried), FreeText(c.size, c.used), Num(c.equipped), Gold(c.gold), FIL.FormatTime(c.updated) },
+                cells  = { c.name, Num(c.carried), FreeText(c.size, c.used), Num(c.equipped), Gold(c.gold), FIL.ShowTime(c.updated) },
                 colors = { [3] = FreeColor(c.size, c.used), [5] = T.GOLD, [6] = T.SUB },
             }
         end

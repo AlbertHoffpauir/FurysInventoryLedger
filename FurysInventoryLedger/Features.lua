@@ -204,6 +204,10 @@ local function ItemIdOf(link)
 end
 
 local function OwnedIndex()
+    -- 1.8.6: read what changed since the last look first (loot, a sale, a deposit). Before, the
+    -- line kept showing the old count until the summary was opened or you logged out. Nothing is
+    -- read when nothing changed, and this only runs with the tooltip line turned on.
+    if FIL.HasPending() then FIL.FlushPending() end
     if owned and ownedRev == FIL.dataRev then return owned end
     owned, ownedRev = {}, FIL.dataRev
     EachContainer(function(cont, acctKey)

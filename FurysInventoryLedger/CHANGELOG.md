@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.8.10
+- **Summary rows** are a little taller (28 in place of 24), the same height as the lists in the other Fury addons, so the text no longer sits tight against the stripes.
+
+## 1.8.9
+- **Copy window:** with the Tab separator the columns ran together on screen, because the game's text box cannot draw a tab. They are now shown with " | " between them. What you copy has not changed: Select All, then Ctrl+C still copies it with tabs, without the | marks, so it pastes straight into Excel columns. The text turns violet while it is selected.
+
+## 1.8.8
+Fixes for the new look.
+- **Text boxes:** the game's soft frame ran into the text inside the box. Every box is now a flat dark field with a thin edge and room around the text.
+- **Prepare the Excel file** button is wider, so its words have room.
+
+## 1.8.7
+A new look, same colors. Nothing new to turn on.
+- **Its own icon:** a treasure chest, in the title bar and on the settings page.
+- **Dates and times** on screen read "Dec 2 3:05 PM", with the clock picked in Fury's Command Center settings > Dates and times (12 or 24 hour). The copy window and the Excel file keep the 2026-12-02 15:05 form, so they still sort.
+- **Buttons** are flat Fury Night buttons that light up under the mouse, and every text box looks the same: dark, with an edge that turns violet while you type.
+- **Hover tips** are drawn in the addon's own colors, in place of the game's tooltip.
+- **Confirm pop-ups** are drawn in Fury Night colors: Enter confirms, Esc cancels.
+- **Windows fade in** when they open (0.12 seconds).
+- **Settings:** the boxes are sorted A to Z, and the page title matches the windows.
+
+## 1.8.6
+- **The "You own" tooltip line is up to date right away.** After you looted, sold, banked or withdrew something, the line kept showing the old count until you opened the summary or logged out. Now it reads what changed the moment you point at an item. Nothing is read when nothing changed.
+
 ## 1.8.5
 - **Settings page in boxes:** each feature now sits in its own box that opens and closes (Copy window, Item tooltips, Scanning, Export to Excel, and Fury's Command Center when it is installed), the same look as every Fury addon. A new Start here button and Open the summary stay at the top, More from Fury stays open at the bottom. Nothing else changes: every setting keeps its value.
 
