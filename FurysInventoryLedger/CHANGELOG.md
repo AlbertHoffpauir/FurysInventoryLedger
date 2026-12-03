@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.8.16
+- **Fixed:** an error when you hovered over a text box that has a hover tip.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.8.15
+- **Off means off:** the tooltip line is now hooked into the game's tooltips the first time you turn it on, not at every login. With it off, the ledger adds nothing to tooltips. Thanks to M0R for pointing it out.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.8.14
+- **Resize the windows:** drag any edge or corner of the Summary or the Export / Copy window to make it wider or taller. Neither can get smaller than before or bigger than your screen, and each remembers its size. Summary tables and the chart use the extra width.
+- **Nothing new to turn on.** No setting changed. Until you drag a window, it opens at its old size.
+
+## 1.8.13
+- **Room for numbers:** number columns in the Summary tables take room from columns that have some to spare, and a big number too wide for its tile steps down a size.
+- **Search boxes:** the text you type and the grey hint in every text box use the header font too.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.8.12
+- **Prose Antique everywhere:** lists, tables, numbers and every other text the addon draws now use the header font too, at the same sizes as before.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.8.11
+- **A worn, in-game look, same colors:** the windows now use a worn backdrop that fades out at the window's edges in place of a frame line, in the Fury Night colors, the same look as Fury's Quality of Life 1.0.23. Settings windows built by the shared look use the game's own check box, slider and dropdown list.
+- **One font:** window titles, headings, tabs, buttons and hover tips use the header font (Prose Antique).
+- **Softer buttons:** buttons have a faint outline that brightens under the mouse.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.8.10
 - **Summary rows** are a little taller (28 in place of 24), the same height as the lists in the other Fury addons, so the text no longer sits tight against the stripes.
 

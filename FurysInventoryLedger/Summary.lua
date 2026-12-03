@@ -6,7 +6,8 @@ local FIL = FurysInventoryLedger
 
 local T = FIL.Theme   -- Fury Night colors and fonts (Theme.lua)
 
-local CONTENT_WIDTH = 920
+local BASE_WIDTH = 920      -- the page in the smallest window (980 wide)
+local CONTENT_WIDTH = 920   -- 1.8.14: the page follows the window; set each time it is drawn
 local ROW_H         = 28   -- 1.8.10: the same row height as the other Fury windows
 local TOP_ITEMS     = 25
 local HISTORY_DAYS  = 120
@@ -204,6 +205,7 @@ function FIL.HideCutText()
 end
 
 local function ResetCanvas()
+    CONTENT_WIDTH = zo_max(BASE_WIDTH, zo_floor(FurysInventoryLedgerSummary:GetWidth()) - 60)
     for i = 1, usedLabels do labels[i]:SetHidden(true) end
     for i = 1, usedTextures do textures[i]:SetHidden(true) end
     usedLabels, usedTextures, y = 0, 0, 0
@@ -225,7 +227,7 @@ local function NewLabel(x, top, width, height, text, font, color, align)
     l:ClearAnchors()
     l:SetAnchor(TOPLEFT, child, TOPLEFT, x, top)
     l:SetDimensions(width, height)
-    l:SetFont(font or "ZoFontGame")
+    l:SetFont(font or "$(ANTIQUE_FONT)|18|soft-shadow-thin")
     l:SetColor((color or T.TEXT):UnpackRGBA())
     l:SetHorizontalAlignment(align or TEXT_ALIGN_LEFT)
     l:SetText(text or "")
@@ -253,16 +255,81 @@ local function Section(title, note)
     y = y + 18
     NewLabel(0, y, CONTENT_WIDTH, 30, title, T.FONT_SECTION, T.TEXT)
     if note then
-        NewLabel(0, y, CONTENT_WIDTH, 30, note, "ZoFontGameSmall", T.MUTED, TEXT_ALIGN_RIGHT)
+        NewLabel(0, y, CONTENT_WIDTH, 30, note, "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED, TEXT_ALIGN_RIGHT)
     end
     y = y + 30
     NewRect(0, y, CONTENT_WIDTH, 2, T.VIOLET)
     y = y + 6
 end
 
+-- 1.8.13 (Albert: "numbers are wider" in the header font): text widths, measured with a
+-- hidden label, so number columns and tiles can make room for their digits.
+local measure
+local function TextWidth(font, text)
+    if not measure then
+        measure = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerSummaryMeasure", child, CT_LABEL)
+        measure:SetHidden(true)
+    end
+    measure:SetFont(font)
+    text = tostring(text or ""):gsub("|c%x%x%x%x%x%x", ""):gsub("|r", "")
+    local icons = 0
+    text = text:gsub("|t(%d+):[^|]*|t", function(size) icons = icons + tonumber(size); return "" end)
+    return measure:GetStringWidth(text) + icons
+end
+
+local function LooksNumeric(text)
+    local plain = tostring(text or ""):gsub("|t[^|]*|t", ""):gsub("|c%x%x%x%x%x%x", ""):gsub("|r", "")
+    return plain:find("%d") ~= nil and plain:find("%a%a") == nil
+end
+
+-- A number column too narrow for its widest cell borrows room from columns with room to
+-- spare, so the table keeps its width. Text columns may stay cut (they show it on hover).
+local function FitCols(cols, rows)
+    local need, grows, short, spare = {}, {}, 0, 0
+    for ci, c in ipairs(cols) do
+        need[ci] = TextWidth(T.FONT_HEADER, c[1]) + 14
+        grows[ci] = true
+        for _, row in ipairs(rows) do
+            local cell = row.cells[ci]
+            if cell and cell ~= "" and cell ~= "-" then
+                if not LooksNumeric(cell) then grows[ci] = false end
+                local width = TextWidth(T.FONT_BODY, cell) + 14
+                if width > need[ci] then need[ci] = width end
+            end
+        end
+        if need[ci] > c[2] then
+            if grows[ci] then short = short + need[ci] - c[2] end
+        else
+            spare = spare + c[2] - need[ci]
+        end
+    end
+    if short == 0 or spare == 0 then return cols end
+    local give = zo_min(short, spare)
+    local fitted = {}
+    for ci, c in ipairs(cols) do
+        local width = c[2]
+        if need[ci] > c[2] then
+            if grows[ci] then width = c[2] + math.floor((need[ci] - c[2]) * give / short) end
+        else
+            width = c[2] - math.floor((c[2] - need[ci]) * give / spare)
+        end
+        fitted[ci] = { c[1], width, c[3] }
+    end
+    return fitted
+end
+
 -- cols: { { title, width, align }, ... }
 -- rows: list of { cells = {...}, dim = bool, colors = { [column] = color } }
 local function Table(cols, rows)
+    -- 1.8.14: in a wider window the extra room is shared out over the columns.
+    local extra = CONTENT_WIDTH - BASE_WIDTH
+    if extra > 0 then
+        local total, spread = 0, {}
+        for _, c in ipairs(cols) do total = total + c[2] end
+        for i, c in ipairs(cols) do spread[i] = { c[1], c[2] + zo_floor(extra * c[2] / total), c[3] } end
+        cols = spread
+    end
+    cols = FitCols(cols, rows)
     local x = 0
     for _, c in ipairs(cols) do
         NewLabel(x + 6, y, c[2] - 12, ROW_H, c[1], T.FONT_HEADER, T.BLUE, c[3])
@@ -287,9 +354,13 @@ local function Tile(index, value, caption, change, delta, valueColor)
     local x = (index - 1) * (width + gap)
     NewRect(x, y, width, 86, T.STRIPE)
     NewRect(x, y, width, 2, T.VIOLET)
-    NewLabel(x + 8, y + 8, width - 16, 34, value, T.FONT_NUMBER, valueColor or T.TEXT, TEXT_ALIGN_CENTER)
-    NewLabel(x + 8, y + 42, width - 16, 20, caption, "ZoFontGameSmall", T.SUB, TEXT_ALIGN_CENTER)
-    NewLabel(x + 8, y + 60, width - 16, 20, change or "", "ZoFontGameSmall", ChangeColor(delta), TEXT_ALIGN_CENTER)
+    -- A big number that is too wide for its tile steps down a size or two.
+    local font = T.FONT_NUMBER
+    if TextWidth(font, value) > width - 16 then font = "$(ANTIQUE_FONT)|20|soft-shadow-thick" end
+    if TextWidth(font, value) > width - 16 then font = "$(ANTIQUE_FONT)|17|soft-shadow-thick" end
+    NewLabel(x + 8, y + 8, width - 16, 34, value, font, valueColor or T.TEXT, TEXT_ALIGN_CENTER)
+    NewLabel(x + 8, y + 42, width - 16, 20, caption, "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.SUB, TEXT_ALIGN_CENTER)
+    NewLabel(x + 8, y + 60, width - 16, 20, change or "", "$(ANTIQUE_FONT)|16|soft-shadow-thin", ChangeColor(delta), TEXT_ALIGN_CENTER)
 end
 
 ------------------------------------------------------------------------------
@@ -365,8 +436,8 @@ local function GoldChart(history, goldName)
     local plotW = CONTENT_WIDTH - LABEL_W
     local barW = math.min(40, math.floor(plotW / #days))
     local span = high - low
-    NewLabel(0, y, LABEL_W - 10, 20, Gold(high), "ZoFontGameSmall", T.GOLD, RIGHT)
-    NewLabel(0, y + CHART_H - 20, LABEL_W - 10, 20, Gold(low), "ZoFontGameSmall", T.GOLD, RIGHT)
+    NewLabel(0, y, LABEL_W - 10, 20, Gold(high), "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.GOLD, RIGHT)
+    NewLabel(0, y + CHART_H - 20, LABEL_W - 10, 20, Gold(low), "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.GOLD, RIGHT)
     NewRect(LABEL_W, y + CHART_H, plotW, 1, T.EDGE)
     for i, day in ipairs(days) do
         local g = history[day].cur[goldName]
@@ -375,7 +446,7 @@ local function GoldChart(history, goldName)
         NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD or T.VIOLET)
     end
     y = y + CHART_H + 6
-    NewLabel(LABEL_W, y, plotW, 18, "Each bar is one saved day, oldest on the left; today is gold. Bars run from your lowest to your highest total.", "ZoFontGameSmall", T.MUTED)
+    NewLabel(LABEL_W, y, plotW, 18, "Each bar is one saved day, oldest on the left; today is gold. Bars run from your lowest to your highest total.", "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED)
     y = y + 18
 end
 
@@ -652,7 +723,7 @@ local function Draw()
     y = y + 20
     NewLabel(0, y, CONTENT_WIDTH, 20,
         "Other characters show what they held at their last logout. Coffers and the Furniture Vault update when opened, placed furniture when you visit the house.",
-        "ZoFontGameSmall", T.MUTED)
+        "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED)
     y = y + 24
     NewRect(0, y, CONTENT_WIDTH, 1, ZO_ColorDef:New(0, 0, 0, 0))   -- sets the scroll extent
 end
@@ -664,6 +735,7 @@ function FIL.OpenSummary()
     local win = FurysInventoryLedgerSummary
     local scroll = win:GetNamedChild("Body")
     child = scroll:GetNamedChild("ScrollChild")
+    if FIL.summaryResize then FIL.summaryResize:Fit() end   -- 1.8.14: saved size, inside the screen
     Draw()
     ZO_Scroll_ResetToTop(scroll)
     SCENE_MANAGER:Show(FIL.SUMMARY_SCENE)

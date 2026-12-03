@@ -235,10 +235,15 @@ local function AddOwnedLine(tooltip, link)
     if not entry then return end
     local r, g, b = FIL.Theme.VIOLET:UnpackRGB()
     tooltip:AddLine(zo_strformat("You own <<1>>: <<2>>", ZO_CommaDelimitNumber(entry.qty), PlacesText(entry, 6)),
-        "ZoFontGameSmall", r, g, b)
+        "$(ANTIQUE_FONT)|16|soft-shadow-thin", r, g, b)
 end
 
+-- 1.8.15: hooked the first time the tooltip line is turned on, not at every login. A hook
+-- can't be taken off again, so after that AddOwnedLine checks the switch first.
+local hooked = false
 function FIL.HookTooltips()
+    if hooked or not FIL.TooltipWanted() then return end
+    hooked = true
     ZO_PostHook(ItemTooltip, "SetBagItem", function(tooltip, bagId, slot) AddOwnedLine(tooltip, GetItemLink(bagId, slot)) end)
     ZO_PostHook(ItemTooltip, "SetWornItem", function(tooltip, slot, bagId) AddOwnedLine(tooltip, GetItemLink(bagId or BAG_WORN, slot)) end)
     ZO_PostHook(ItemTooltip, "SetLootItem", function(tooltip, lootId) AddOwnedLine(tooltip, GetLootItemLink(lootId)) end)

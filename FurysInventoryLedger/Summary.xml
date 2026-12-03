@@ -32,7 +32,7 @@
                     <Dimensions x="300" y="28" />
                     <Anchor point="TOPRIGHT" offsetX="-20" offsetY="52" />
                     <Controls>
-                        <EditBox name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="60">
+                        <EditBox font="$(ANTIQUE_FONT)|18|soft-shadow-thin" name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="60">
                             <OnTextChanged>FurysInventoryLedger.OnFindChanged(self)</OnTextChanged>
                             <OnMouseEnter>FurysInventoryLedger.Theme.ShowTip(self, "Type part of an item or set name to see where it is, on every character and account. Clear the box to go back.")</OnMouseEnter>
                             <OnMouseExit>FurysInventoryLedger.Theme.HideTip()</OnMouseExit>
@@ -40,7 +40,7 @@
                     </Controls>
                 </Backdrop>
 
-                <Label name="$(parent)Sub" font="ZoFontGame" color="B4B0D8" wrapMode="ELLIPSIS">
+                <Label name="$(parent)Sub" font="$(ANTIQUE_FONT)|18|soft-shadow-thin" color="B4B0D8" wrapMode="ELLIPSIS">
                     <Dimensions x="620" y="24" />
                     <Anchor point="TOPLEFT" offsetX="20" offsetY="54" />
                 </Label>

@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "1.8.9"
+FIL.version = "1.8.16"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -833,6 +833,7 @@ function FIL.OpenWindow()
     FillFromCombo()
     FillTypeCombo()
     ApplyCopyFilter()
+    if FIL.copyResize then FIL.copyResize:Fit() end   -- 1.8.14: saved size, inside the screen
     SCENE_MANAGER:Show(FIL.COPY_SCENE)
 end
 
@@ -852,7 +853,7 @@ local function CopyBox(shown)
     if copyBox then return copyBox end
     local T = FIL.Theme
     copyBox = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerWindowCopyBox", FurysInventoryLedgerWindow, CT_EDITBOX)
-    copyBox:SetFont("ZoFontChat")
+    copyBox:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
     copyBox:SetDimensions(1, 1)
     copyBox:SetAlpha(0)
     copyBox:SetAnchor(TOPLEFT, FurysInventoryLedgerWindow, TOPLEFT, 0, 0)
@@ -942,7 +943,7 @@ local function BuildSettings()
         { type = "checkbox", name = "Show what I own on item tooltips",
           tooltip = "Adds one line to item tooltips, for example: You own 412: Bank 200, Craft Bag 212. It counts every character and account the addon has read. Starts turned off.",
           getFunc = function() return SV.settings.tooltip end,
-          setFunc = function(value) SV.settings.tooltip = value end },
+          setFunc = function(value) SV.settings.tooltip = value; FIL.HookTooltips() end },
 
         { type = "header", name = "Scanning", tip = "Reading this character and your storage again." },
         { type = "button", name = "Rescan now",
@@ -1193,6 +1194,24 @@ local function OnLoaded(_, addonName)
     -- 1.8.7: Fury Night buttons and text boxes in both windows.
     FIL.Theme.SkinAll(FurysInventoryLedgerWindow)
     FIL.Theme.SkinAll(FurysInventoryLedgerSummary)
+    -- 1.8.14 (Albert, as in the Guild Toolset): both windows resize by dragging any edge or
+    -- corner. Never smaller than before, never bigger than the screen; the sizes are remembered.
+    FIL.copyResize = FIL.Theme.Resizable(FurysInventoryLedgerWindow, {
+        minW = 900, minH = 620,
+        get = function() return SV.copySize end,
+        save = function(w, h) SV.copySize = { w = w, h = h } end,
+        onSize = function() FurysInventoryLedgerWindowInfo:SetWidth(FurysInventoryLedgerWindow:GetWidth() - 40) end,
+    })
+    FIL.summaryResize = FIL.Theme.Resizable(FurysInventoryLedgerSummary, {
+        minW = 980, minH = 760,
+        get = function() return SV.summarySize end,
+        save = function(w, h) SV.summarySize = { w = w, h = h } end,
+        onSize = function()
+            if SCENE_MANAGER:IsShowing(FIL.SUMMARY_SCENE) then FIL.RefreshSummary() end
+        end,
+    })
+    FIL.copyResize:Fit()
+    FIL.summaryResize:Fit()
     -- The version sits beside each window title, so a build can be told apart at a glance.
     -- 1.6.2: the same header as every Fury addon (Theme.lua): title and version, Start here
     -- after them, the gear and close button at the right, each with a hover tip.
