@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "1.8.17"
+FIL.version = "1.8.18"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -460,10 +460,14 @@ end
 -- events only note what changed, and it is read when it is needed (see FlushPending).
 local firstActivation = true
 
+local WARM_DELAY_MS = 20000   -- 1.8.18: after the login reading (ReadInParts)
+
 local function OnPlayerActivated()
     if firstActivation then
         firstActivation = false
         ReadInParts()
+        -- 1.8.18: the Summary's rows are made ahead, a few per frame, once the login reading is done.
+        zo_callLater(FIL.WarmSummary, WARM_DELAY_MS)
         -- 1.6.2: one line on a new install, like every Fury addon.
         if FIL.newInstall then
             FIL.Theme.Welcome(SV, "welcomeShown", "Welcome! Type /ledger for the summary of everything you own; its Start here button explains it in one page. Everything starts turned off.")
@@ -1122,6 +1126,7 @@ function FIL.GetAccount() return acct end
 function FIL.GetAllAccounts() return SV.accounts end
 function FIL.TooltipWanted() return SV.settings.tooltip end
 function FIL.GetSettings() return SV.settings end
+function FIL.GetSV() return SV end
 
 ------------------------------------------------------------------------------
 -- Init

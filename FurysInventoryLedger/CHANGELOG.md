@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.18
+- **Summary opens without the long pause:** the first time you opened the Summary after logging in, the game froze for a moment while it made the roughly 900 labels the page uses. If you have opened the Summary before, it now makes them ahead, a few each frame, starting 20 seconds after you log in and never in combat. The page then opens without that pause. If you never open the Summary, it makes nothing.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.8.17
 - **Crisper text on light buttons:** the light violet buttons (Yes, Start, Send and the like) drew their dark text with a shadow under it, which made it look blurry. Their text now has no shadow, so it reads sharp. Dark buttons are unchanged.
 - **Nothing new to turn on.** No setting changed.

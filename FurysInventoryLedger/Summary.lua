@@ -211,19 +211,33 @@ local function ResetCanvas()
     usedLabels, usedTextures, y = 0, 0, 0
 end
 
+-- 1.8.18: the labels and fills are made by these two, either while drawing or ahead of time
+-- (WarmSummary below). Making about 900 of them in one go was most of the freeze the first
+-- time the Summary opened.
+local function MakeLabel(i)
+    local l = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerSummaryLabel" .. i, child, CT_LABEL)
+    l:SetVerticalAlignment(TEXT_ALIGN_CENTER)
+    l:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
+    -- A cell that is cut short shows its full text on hover.
+    l:SetMouseEnabled(true)
+    l:SetHandler("OnMouseEnter", FIL.ShowCutText)
+    l:SetHandler("OnMouseExit", FIL.HideCutText)
+    l:SetHidden(true)
+    labels[i] = l
+    return l
+end
+
+local function MakeRect(i)
+    local t = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerSummaryRect" .. i, child, CT_TEXTURE)
+    t:SetDrawLayer(DL_BACKGROUND)
+    t:SetHidden(true)
+    textures[i] = t
+    return t
+end
+
 local function NewLabel(x, top, width, height, text, font, color, align)
     usedLabels = usedLabels + 1
-    local l = labels[usedLabels]
-    if not l then
-        l = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerSummaryLabel" .. usedLabels, child, CT_LABEL)
-        l:SetVerticalAlignment(TEXT_ALIGN_CENTER)
-        l:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
-        -- A cell that is cut short shows its full text on hover.
-        l:SetMouseEnabled(true)
-        l:SetHandler("OnMouseEnter", FIL.ShowCutText)
-        l:SetHandler("OnMouseExit", FIL.HideCutText)
-        labels[usedLabels] = l
-    end
+    local l = labels[usedLabels] or MakeLabel(usedLabels)
     l:ClearAnchors()
     l:SetAnchor(TOPLEFT, child, TOPLEFT, x, top)
     l:SetDimensions(width, height)
@@ -237,12 +251,7 @@ end
 
 local function NewRect(x, top, width, height, color)
     usedTextures = usedTextures + 1
-    local t = textures[usedTextures]
-    if not t then
-        t = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerSummaryRect" .. usedTextures, child, CT_TEXTURE)
-        t:SetDrawLayer(DL_BACKGROUND)
-        textures[usedTextures] = t
-    end
+    local t = textures[usedTextures] or MakeRect(usedTextures)
     t:ClearAnchors()
     t:SetAnchor(TOPLEFT, child, TOPLEFT, x, top)
     t:SetDimensions(width, height)
@@ -737,6 +746,7 @@ function FIL.OpenSummary()
     child = scroll:GetNamedChild("ScrollChild")
     if FIL.summaryResize then FIL.summaryResize:Fit() end   -- 1.8.14: saved size, inside the screen
     Draw()
+    FIL.NotePool()
     ZO_Scroll_ResetToTop(scroll)
     SCENE_MANAGER:Show(FIL.SUMMARY_SCENE)
 end
@@ -765,6 +775,43 @@ end
 
 function FIL.RefreshSummary()
     Draw()
+    FIL.NotePool()
+end
+
+-- 1.8.18: how many labels and fills the Summary needed, kept for the next session (at most
+-- POOL_CAP of each), so WarmSummary knows how many to make ahead.
+local POOL_CAP = 1500
+function FIL.NotePool()
+    local pool = FIL.GetSV().summaryPool or {}
+    pool.labels = zo_min(POOL_CAP, zo_max(pool.labels or 0, #labels))
+    pool.rects = zo_min(POOL_CAP, zo_max(pool.rects or 0, #textures))
+    FIL.GetSV().summaryPool = pool
+end
+
+-- 1.8.18: makes the Summary's labels and fills ahead, a few each frame and never in combat,
+-- so opening it later doesn't freeze the game while they are made. Only for players who have
+-- opened the Summary before: for anyone else this makes nothing.
+local WARM_NAME = "FurysInventoryLedgerWarm"
+local WARM_PER_FRAME = 8
+function FIL.WarmSummary()
+    local pool = FIL.GetSV().summaryPool
+    if not pool then return end
+    local wantLabels, wantRects = pool.labels or 0, pool.rects or 0
+    if #labels >= wantLabels and #textures >= wantRects then return end
+    child = FurysInventoryLedgerSummary:GetNamedChild("Body"):GetNamedChild("ScrollChild")
+    EVENT_MANAGER:RegisterForUpdate(WARM_NAME, 0, function()
+        if IsUnitInCombat("player") then return end
+        for _ = 1, WARM_PER_FRAME do
+            if #labels < wantLabels then
+                MakeLabel(#labels + 1)
+            elseif #textures < wantRects then
+                MakeRect(#textures + 1)
+            else
+                EVENT_MANAGER:UnregisterForUpdate(WARM_NAME)
+                return
+            end
+        end
+    end)
 end
 
 function FIL.CloseSummary()
