@@ -16,12 +16,12 @@
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Get your data out of the game[/B][/COLOR][/SIZE]
 ESO gives you no list of what you own. Here, the [B]copy window[/B] puts every item on every character, in the bank, craft bag, coffers, Furniture Vault and houses into text that pastes straight into Excel columns, and the [B]Excel export[/B] writes it all to one CSV with 24 columns.[/QUOTE]
 [LIST]
-[*][COLOR="#A08CFF"][B]Nothing to switch on.[/B][/COLOR]  It reads quietly in the background and never opens a window unless you ask. The only chat line it posts by itself is a one-time welcome on a new install, pointing you to [FONT="Courier New"][B]/ledger[/B][/FONT].
+[*][COLOR="#A08CFF"][B]Nothing to switch on.[/B][/COLOR]  It reads quietly in the background and never opens a window unless you ask (the Start here guide comes up once, with the first summary you open). The only chat line it posts by itself is a one-time welcome on a new install, pointing you to [FONT="Courier New"][B]/ledger[/B][/FONT].
 [*][COLOR="#A08CFF"][B]Read only.[/B][/COLOR]  It never moves, sells or changes an item. It only reads what the game shows you.
 [*][COLOR="#A08CFF"][B]Your data stays home.[/B][/COLOR]  Saved per account and megaserver on your PC. Nothing leaves it.
 [/LIST]
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you). Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.1 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.5 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] shows this addon's counts on its strip and a card in its window.
 
@@ -39,6 +39,7 @@ ESO gives you no list of what you own. Here, the [B]copy window[/B] puts every i
 [*]Install [B]LibAddonMenu-2.0[/B] and [B]LibFury[/B] (see Requires above).
 [*]Log in on each character once. Open each house coffer and the Furniture Vault once, and visit the houses you own. The summary page lists what is [B]Still to read[/B], so you do not have to remember.
 [*]Type [FONT="Courier New"][B]/ledger[/B][/FONT] for the summary, or bind a key under Controls > Addon Keybinds > Fury's Inventory Ledger.
+[*]The first time, a short [B]Start here[/B] guide opens with the summary: item tooltips, filling the list and getting it into Excel, with the real settings in it. The Start here button on the summary (or [FONT="Courier New"][B]/ledger start[/B][/FONT]) brings it back, and its last step has [B]How the ledger works[/B], one page on the whole addon (also [FONT="Courier New"][B]/ledger guide[/B][/FONT]).
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What it lists[/B][/COLOR][/FONT][/SIZE]
@@ -107,6 +108,8 @@ Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type
 [B]Keys:[/B] Controls > Addon Keybinds > Fury's Inventory Ledger has "Open/close the summary" and "Open/close the copy window". Both start unbound.
 [LIST]
 [*][FONT="Courier New"][B]/ledger[/B][/FONT] open the summary
+[*][FONT="Courier New"][B]/ledger start[/B][/FONT] the Start here guide: the first setup, one step at a time
+[*][FONT="Courier New"][B]/ledger guide[/B][/FONT] how the ledger works, in one page
 [*][FONT="Courier New"][B]/ledger find <words>[/B][/FONT] where an item or set is, across every character and account
 [*][FONT="Courier New"][B]/ledger copy[/B][/FONT] open the copy window
 [*][FONT="Courier New"][B]/ledger export[/B][/FONT] prepare the full Excel file for the Windows tools (asks before it reloads)
