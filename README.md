@@ -31,9 +31,6 @@ The tools are plain-text scripts (batch, PowerShell). They only read the addon's
 
 All free on ESOUI and in Minion.
 
-## Credits
-
-- Settings page uses **LibAddonMenu-2.0** by Seerah and sirinsidiator.
-- Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
+## License
 
 License: free to use and share for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Selling it, or any other commercial use, needs a separate license from me: open an issue here on GitHub or send me a private message on ESOUI.
