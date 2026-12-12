@@ -34,7 +34,17 @@ local built = false
 local open = false   -- 2026.12.08.06: true from the moment the window starts to show (the game unhides it a moment later)
 local win, list
 local fragment
-local drops = {}             -- filter name -> ZO_ComboBox object
+local drops = {}             -- filter name -> drop-down button (2026.12.11.01: LibFury drop-downs)
+local picks = {}             -- filter name -> 0 (everything) or { [value] = true }; remembered
+local choicesOf = {}         -- filter name -> { { id =, label = }, ... }, the "all" line first
+local PICKERS = {
+    Account = { all = "All accounts", width = 210, tip = "Accounts. None ticked shows every account read so far." },
+    Place = { all = "All places", tip = "Places. None ticked shows everywhere." },
+    Slot = { all = "Any slot", width = 127, tip = "Where the gear is worn." },
+    Weight = { all = "Any weight", width = 127, tip = "Armor weight." },
+    Quality = { all = "Any quality", width = 127, tip = "Quality." },
+    Trait = { all = "Any trait", width = 127, tip = "Trait. Only traits you own are listed." },
+}
 local typeButtons = {}       -- display category -> button
 local pickedTypes = {}       -- display category -> true; empty = every type
 local sortKey, sortUp = "name", true
@@ -190,52 +200,61 @@ end
 -- Multi-select pickers (the game's own dropdown, with several picks)
 ------------------------------------------------------------------------------
 local function Picked(name)
-    local set, any = {}, false
-    for _, item in ipairs(drops[name]:GetSelectedItemData()) do
-        set[item.value] = true
-        any = true
-    end
-    return any and set or nil
+    local value = picks[name]
+    if type(value) == "table" and next(value) then return value end
+    return nil
 end
 
 local function PickedNames(name)
-    local names = {}
-    for _, item in ipairs(drops[name]:GetSelectedItemData()) do names[#names + 1] = item.name end
+    local names, value = {}, picks[name]
+    if type(value) ~= "table" then return names end
+    for _, c in ipairs(choicesOf[name] or {}) do
+        if value[c.id] then names[#names + 1] = c.label end
+    end
     return names
 end
 
--- Fills a picker with { name, value } choices. Picks whose value is still offered stay picked.
-local function Fill(name, choices)
-    local drop = drops[name]
-    local keep = Picked(name) or {}
-    drop:ClearItems()
-    local picked = {}
-    for _, choice in ipairs(choices) do
-        local item = drop:CreateItemEntry(choice.name, function() FIL.RefreshBrowser() end)
-        item.value = choice.value
-        drop:AddItem(item, ZO_COMBOBOX_SUPPRESS_UPDATE)
-        if keep[choice.value] then picked[#picked + 1] = item end
+-- Draws a picker's button: what is ticked, or "3 picked" when the names do not fit.
+local function PaintPicker(name)
+    local T, button, def = FIL.Theme, drops[name], PICKERS[name]
+    if not button or not choicesOf[name] then return end
+    T.SetDrop(button, { choices = choicesOf[name], value = picks[name], multi = true, allId = 0, tip = def.tip,
+        onPick = function(value)
+            picks[name] = value
+            PaintPicker(name)
+            FIL.RefreshBrowser()
+        end })
+    picks[name] = button.furyDrop.value
+    local room = def.width or button:GetWidth()
+    local names = PickedNames(name)
+    if #names > 1 and room > 0 and button:GetLabelControl():GetTextWidth() + 16 > room then
+        button:SetText(string.format("%d picked", #names) .. T.ARROW)
     end
-    drop:UpdateItems()
-    for _, item in ipairs(picked) do drop:AddItemToSelected(item) end
-    drop:RefreshSelectedItemText()
+    if def.width then button:SetWidth(def.width) end
 end
 
-local function MakePicker(name, noneText)
-    local control = win:GetNamedChild(name)
-    local drop = ZO_ComboBox_ObjectFromContainer(control)
-    drop:SetSortsItems(false)
-    drop:SetFont(FIL.Theme.FONT_SMALL)
-    drop:EnableMultiSelect("<<1>> picked", noneText)
-    -- The box names what is picked ("Head, Shoulders") instead of the game's "2 Entries Selected".
-    drop.RefreshSelectedItemText = function(self)
-        local names = {}
-        for _, item in ipairs(self:GetSelectedItemData()) do names[#names + 1] = item.name end
-        self:SetSelectedItemText(#names > 0 and table.concat(names, ", ") or noneText)
-    end
-    drop:RefreshSelectedItemText()
-    drops[name] = drop
-    return drop
+-- Fills a picker with { name, value } choices. Ticks whose value is still offered stay.
+local function Fill(name, choices)
+    local list = { { id = 0, label = PICKERS[name].all } }
+    for _, choice in ipairs(choices) do list[#list + 1] = { id = choice.value, label = choice.name } end
+    choicesOf[name] = list
+    PaintPicker(name)
+end
+
+local function MakePicker(name)
+    local T = FIL.Theme
+    local button = win:GetNamedChild(name)
+    T.SkinButton(button)
+    button:SetHandler("OnClicked", function(self)
+        local d = self.furyDrop
+        if d then
+            T.HideTip()
+            T.ShowChoices(self, d.choices, d.value, d.onPick, d)
+        end
+    end)
+    T.Tip(button, function() return PICKERS[name].tip .. "\n" .. T.MULTI_HINT end)
+    drops[name] = button
+    return button
 end
 
 local function EnumChoices(prefix, values)
@@ -272,6 +291,7 @@ local function FillPlaces()
     local choices = {}
     for _, c in ipairs(PLACE_CHOICES) do choices[#choices + 1] = c end
     if on then choices[#choices + 1] = GUILD_CHOICE end
+    table.sort(choices, function(a, b) return a.name < b.name end)   -- 2026.12.11.01: A to Z
     Fill("Place", choices)
 end
 
@@ -481,8 +501,9 @@ end
 local function PaintSortHeads()
     local T = FIL.Theme
     local nameB, countB = win:GetNamedChild("SortName"), win:GetNamedChild("SortCount")
-    nameB:SetText(sortKey == "name" and (sortUp and "Name (A to Z)" or "Name (Z to A)") or "Name")
-    countB:SetText(sortKey == "count" and (sortUp and "Count (most first)" or "Count (fewest first)") or "Count")
+    -- 2026.12.11.01: the arrow every Fury list uses (down = Z to A, or most first)
+    nameB:SetText(T.HeadText("Name", sortKey == "name", not sortUp))
+    countB:SetText(T.HeadText("Count", sortKey == "count", sortUp))
     nameB:SetNormalFontColor((sortKey == "name" and T.VIOLET or T.BLUE):UnpackRGBA())
     countB:SetNormalFontColor((sortKey == "count" and T.VIOLET or T.BLUE):UnpackRGBA())
     nameB:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
@@ -548,7 +569,10 @@ end
 function FIL.ClearBrowserFilters()
     pickedTypes = {}
     PaintTypes()
-    for _, drop in pairs(drops) do drop:ClearAllSelections() end
+    for name in pairs(drops) do
+        picks[name] = 0
+        PaintPicker(name)
+    end
     win:GetNamedChild("FindBg"):GetNamedChild("Edit"):SetText("")
     ZO_CheckButton_SetCheckState(win:GetNamedChild("SetOnly"), false)
     FIL.RefreshBrowser()
@@ -777,26 +801,24 @@ local function Build()
     ZO_ScrollList_AddDataType(list, ROW_TYPE, "FurysInventoryLedgerBrowserRow", ROW_HEIGHT, SetupRow)
     ZO_ScrollList_EnableHighlight(list, "ZO_ThinListHighlight")
 
-    MakePicker("Account", "All accounts")
-    MakePicker("Place", "All places")
-    MakePicker("Slot", "Any slot")
-    MakePicker("Weight", "Any weight")
-    MakePicker("Quality", "Any quality")
-    MakePicker("Trait", "Any trait")
+    -- 2026.12.11.01: the six pickers are Fury drop-downs (tick several), and stay as you left them.
+    local settings = FIL.GetSettings()
+    if type(settings.browserPicks) ~= "table" then settings.browserPicks = {} end
+    picks = settings.browserPicks
+    for name in pairs(PICKERS) do
+        if picks[name] == nil then picks[name] = 0 end
+        MakePicker(name)
+    end
     FillPlaces()
-    Fill("Slot", EnumChoices("SI_EQUIPTYPE", SLOTS))
+    local slots = EnumChoices("SI_EQUIPTYPE", SLOTS)
+    table.sort(slots, function(a, b) return a.name < b.name end)
+    Fill("Slot", slots)
     Fill("Weight", EnumChoices("SI_ARMORTYPE", { ARMORTYPE_LIGHT, ARMORTYPE_MEDIUM, ARMORTYPE_HEAVY }))
     local qualities = {}
     for q = ITEM_DISPLAY_QUALITY_TRASH, ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE do
         qualities[#qualities + 1] = { name = GetString("SI_ITEMDISPLAYQUALITY", q) .. " (" .. (QUALITY_WORD[q] or "") .. ")", value = q }
     end
     Fill("Quality", qualities)
-    T.Tip(win:GetNamedChild("Account"), "Accounts. Pick one or more; none picked shows every account read so far.")
-    T.Tip(win:GetNamedChild("Place"), "Places. Pick one or more; none picked shows everywhere.")
-    T.Tip(win:GetNamedChild("Slot"), "Where the gear is worn. Pick one or more.")
-    T.Tip(win:GetNamedChild("Weight"), "Armor weight. Pick one or more.")
-    T.Tip(win:GetNamedChild("Quality"), "Quality. Pick one or more.")
-    T.Tip(win:GetNamedChild("Trait"), "Trait. Only traits you own are listed. Pick one or more.")
     T.Tip(win:GetNamedChild("Gold"), GoldTip)
     win:GetNamedChild("Gold"):SetHandler("OnClicked", function(self) T.ShowTip(self, GoldTip()) end)
     T.Tip(win:GetNamedChild("Space"), SpaceTip)

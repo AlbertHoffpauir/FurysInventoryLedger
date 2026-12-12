@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.08.22"
+FIL.version = "2026.12.11.02"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -898,9 +898,28 @@ local function ApplyCopyFilter()
     ShowPage()
 end
 
+-- 2026.12.11.01: List and Type are Fury drop-downs (LibFury): "List: Bank" with an arrow, and a
+-- ticked box in front of the pick in the menu.
+local function CopyDrop(name)
+    local T = FIL.Theme
+    local button = FurysInventoryLedgerWindow:GetNamedChild(name)
+    if not button.furyDropReady then
+        button.furyDropReady = true
+        T.SkinButton(button)
+        button:SetHandler("OnClicked", function(self)
+            local d = self.furyDrop
+            if d then
+                T.HideTip()
+                T.ShowChoices(self, d.choices, d.value, d.onPick, d)
+            end
+        end)
+        T.Tip(button, function() return button.furyDrop and button.furyDrop.tip end)
+    end
+    return button
+end
+
 -- The "Type" picker only offers item types that the chosen list really holds.
 local function FillTypeCombo()
-    local combo = ZO_ComboBox_ObjectFromContainer(FurysInventoryLedgerWindow:GetNamedChild("Type"))
     local seen, types = {}, {}
     for _, r in ipairs(RowsFrom(copyFrom)) do
         local t = r[8]
@@ -908,38 +927,36 @@ local function FillTypeCombo()
     end
     table.sort(types)
     if copyType and not seen[copyType] then copyType = nil end
-    combo:SetSortsItems(false)
-    combo:ClearItems()
-    combo:AddItem(combo:CreateItemEntry(ALL_TYPES, function() FIL.PickCopyType(nil) end), ZO_COMBOBOX_SUPPRESS_UPDATE)
-    for _, t in ipairs(types) do
-        combo:AddItem(combo:CreateItemEntry(t, function() FIL.PickCopyType(t) end), ZO_COMBOBOX_SUPPRESS_UPDATE)
-    end
-    combo:UpdateItems()
-    combo:SetSelectedItemText(copyType or ALL_TYPES)
+    local choices = { { id = "", label = ALL_TYPES } }
+    for _, t in ipairs(types) do choices[#choices + 1] = { id = t, label = t } end
+    FIL.Theme.SetDrop(CopyDrop("Type"), { prefix = "Type: ", choices = choices, value = copyType or "", min = 200,
+        tip = "Which item types to list. Only types the chosen list holds are offered.",
+        onPick = function(id) FIL.PickCopyType(id ~= "" and id or nil) end })
 end
 
 local function FillFromCombo()
-    local combo = ZO_ComboBox_ObjectFromContainer(FurysInventoryLedgerWindow:GetNamedChild("From"))
-    combo:SetSortsItems(false)
-    combo:ClearItems()
-    local still = false
-    for _, choice in ipairs(FromChoices()) do
-        if copyFrom and copyFrom.name == choice.name then copyFrom, still = choice, true end
-        combo:AddItem(combo:CreateItemEntry(choice.name, function() FIL.PickCopyFrom(choice) end), ZO_COMBOBOX_SUPPRESS_UPDATE)
+    local choices, still, value = {}, false, 1
+    local from = FromChoices()
+    for i, choice in ipairs(from) do
+        if copyFrom and copyFrom.name == choice.name then copyFrom, still, value = choice, true, i end
+        choices[i] = { id = i, label = choice.name }
     end
     if not still then copyFrom = nil end
-    combo:UpdateItems()
-    combo:SetSelectedItemText(copyFrom and copyFrom.name or ALL_FROM)
+    FIL.Theme.SetDrop(CopyDrop("From"), { prefix = "List: ", choices = choices, value = value, min = 200,
+        tip = "Whose items to list: everything, this account, one character or one place.",
+        onPick = function(id) FIL.PickCopyFrom(from[id]) end })
 end
 
 function FIL.PickCopyFrom(choice)
     copyFrom = choice
+    FillFromCombo()
     FillTypeCombo()
     ApplyCopyFilter()
 end
 
 function FIL.PickCopyType(itemType)
     copyType = itemType
+    FillTypeCombo()
     ApplyCopyFilter()
 end
 
@@ -1143,6 +1160,7 @@ local function BuildSettings()
           func = function() RequestOpenUnsafeURL(FIL.toolsUrl) end },
     }
     for _, option in ipairs(windowsTools) do options[#options + 1] = option end
+    for _, o in ipairs(FIL.Theme.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
     options = Boxes(options)   -- 1.8.5: each feature in its own box
     FIL.Theme.MoreOptions(options)   -- 1.6.3: the other Fury addons, at the very end (open)
     LAM:RegisterOptionControls("FurysInventoryLedgerSettings", options)

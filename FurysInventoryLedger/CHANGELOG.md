@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.11.02
+- **Chat messages** (new box in Inventory Ledger settings): pick which chat lines Fury's addons print. **All my addons** sets All, Important only or None for every Fury addon at once; the line below it sets this addon on its own (Same as all addons, or its own pick). **Important notices as pop-ups** (starts off) also shows each important line as a small pop-up, even with chat set to None. Answers to a command you type or a button you click always show. Nothing changes until you pick: everything starts on All. This addon only prints answers to your own commands, so they all keep showing; the box is here so every Fury addon has the same one.
+- **Needs LibFury 2026.12.11.04.**
+
+## 2026.12.11.01
+- **Same drop-downs as every Fury addon:** in the inventory window, Account, Place, Slot, Weight, Quality and Trait are now Fury drop-downs: tick as many as you like, the menu stays open while you tick, and the first line (All accounts, Any slot...) clears the others. Places and slots are listed A to Z; weight and quality keep their natural order.
+- **Remembered:** the six drop-downs stay as you left them, also after a reload. The Showing line still says what is on, and Clear takes everything off.
+- **Sort arrows:** the Name and Count headings show the same sort arrow as every Fury list.
+- **Export / Copy window:** List and Type are Fury drop-downs too (**List: Bank**, **Type: All item types**).
+- **Needs LibFury 2026.12.11.01.**
+
 ## 2026.12.08.22
 - **No hitch on the first item tooltip:** with the item tooltip line on, the list behind "You own" is now made ahead about 30 seconds after login, a little each frame and never in combat. Before, the first item tooltip after a login or reload froze the game for about 0.15 s while it was made.
 
