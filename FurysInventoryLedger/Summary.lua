@@ -753,6 +753,10 @@ function FIL.OpenSummary()
     if FIL.summaryResize then FIL.summaryResize:Fit() end   -- 1.8.14: saved size, inside the screen
     Draw()
     FIL.NotePool()
+    -- 2026.12.13.01: which characters open the Summary (WarmSummary makes rows ahead only for them)
+    local sv = FIL.GetSV()
+    sv.summaryUsed = sv.summaryUsed or {}
+    sv.summaryUsed[GetCurrentCharacterId()] = GetTimeStamp()
     ZO_Scroll_ResetToTop(scroll)
     SCENE_MANAGER:Show(FIL.SUMMARY_SCENE)
     FIL.WalkthroughIfPending()   -- 1.8.22: Start here, the first time on a new install
@@ -800,9 +804,16 @@ end
 -- opened the Summary before: for anyone else this makes nothing.
 local WARM_NAME = "FurysInventoryLedgerWarm"
 local WARM_PER_FRAME = 8
+local WARM_USED_S = 7 * 86400
 function FIL.WarmSummary()
     local pool = FIL.GetSV().summaryPool
     if not pool then return end
+    -- 2026.12.13.01: only on a character that opened the Summary in the last seven days. It used
+    -- to make about a thousand controls after every login of every character, also the ones
+    -- that never open it.
+    local used = FIL.GetSV().summaryUsed
+    local last = used and used[GetCurrentCharacterId()]
+    if not last or GetTimeStamp() - last > WARM_USED_S then return end
     local wantLabels, wantRects = pool.labels or 0, pool.rects or 0
     if #labels >= wantLabels and #textures >= wantRects then return end
     child = FurysInventoryLedgerSummary:GetNamedChild("Body"):GetNamedChild("ScrollChild")

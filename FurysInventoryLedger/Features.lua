@@ -226,85 +226,95 @@ end
 
 ------------------------------------------------------------------------------
 -- Tooltip line (a setting, starts turned off): "You own 412: Bank 200, Craft Bag 212".
--- The index is keyed by item ID, built on first use and again only after something was read.
 ------------------------------------------------------------------------------
-local owned, ownedRev
-
+-- 2026.12.13.01: no index of everything any more. Each saved container gets a small list of its
+-- own (item ID -> how many), made once and kept for as long as that container is; a tooltip asks
+-- every container for the one item it shows. Before, the first tooltip after any change to a
+-- bag, the wallet or a guild bank read the bags again and rebuilt one index of every item on
+-- every account, all inside that tooltip.
 local function ItemIdOf(link)
     return link and link:match("^|H%d:item:(%d+)")
 end
 
--- One container's items into an index keyed by item ID (OwnedIndex and FIL.WarmOwned).
-local function AddToIndex(index, cont, acctKey)
-    local label
-    local kind = PlaceKind(cont)
-    for _, it in ipairs(FIL.Items(cont)) do
-        local id = ItemIdOf(it.l)
-        if id then
-            local entry = index[id]
-            if not entry then
-                entry = NewEntry("", "")
-                index[id] = entry
+local idLists = setmetatable({}, { __mode = "k" })   -- container -> { [item ID] = quantity }
+
+local function IdList(cont)
+    local list = idLists[cont]
+    if not list then
+        list = {}
+        for _, it in ipairs(FIL.Items(cont)) do
+            local id = ItemIdOf(it.l)
+            if id then list[id] = (list[id] or 0) + it.q end
+        end
+        idLists[cont] = list
+    end
+    return list
+end
+
+-- Every saved container on every account, guild banks too when they are read. Reads nothing.
+local function EachStored(fn)
+    local withGuild = FIL.GuildBanksOn()
+    for acctKey, a in pairs(FIL.GetAllAccounts()) do
+        if not FIL.Theme.HiddenAccount(acctKey) then
+            for _, ch in pairs(a.chars) do
+                for _, cont in pairs(ch.containers) do fn(cont, acctKey) end
             end
-            if kind == "guildbank" then
-                -- 2026.12.08.15: guild banks (with Read guild banks on) get their own line, no
-                -- @name, and stay out of "You own"
-                label = label or PlaceLabel(cont)
-                AddPlace(entry, label, it.q, kind, nil)
-                entry.qty = entry.qty - it.q
-            else
-                label = label or (AccountPrefix(acctKey) .. PlaceLabel(cont))
-                AddPlace(entry, label, it.q, kind, acctKey)
+            for _, cont in pairs(a.shared) do fn(cont, acctKey) end
+            if withGuild then
+                for _, cont in pairs(a.guild or {}) do fn(cont, acctKey) end
             end
         end
     end
 end
 
-local function OwnedIndex()
-    -- 1.8.6: read what changed since the last look first (loot, a sale, a deposit). Before, the
-    -- line kept showing the old count until the summary was opened or you logged out. Nothing is
-    -- read when nothing changed, and this only runs with the tooltip line turned on.
-    if FIL.HasPending() then FIL.FlushPending() end
-    if owned and ownedRev == FIL.dataRev then return owned end
-    owned, ownedRev = {}, FIL.dataRev
-    EachContainer(function(cont, acctKey) AddToIndex(owned, cont, acctKey) end, true, FIL.GuildBanksOn())
-    return owned
+-- Where one item is, or nil when you own none. Something changed since the last reading: it is
+-- read a moment later, in parts (FIL.FlushSoon), and this tooltip shows what was known.
+local function OwnedEntry(id)
+    if FIL.HasPending() then FIL.FlushSoon() end
+    local entry
+    EachStored(function(cont, acctKey)
+        local qty = IdList(cont)[id]
+        if qty then
+            entry = entry or NewEntry("", "")
+            local kind = PlaceKind(cont)
+            if kind == "guildbank" then
+                -- 2026.12.08.15: guild banks (with Read guild banks on) get their own line, no
+                -- @name, and stay out of "You own"
+                AddPlace(entry, PlaceLabel(cont), qty, kind, nil)
+                entry.qty = entry.qty - qty
+            else
+                AddPlace(entry, AccountPrefix(acctKey) .. PlaceLabel(cont), qty, kind, acctKey)
+            end
+        end
+    end)
+    return entry
 end
+FIL.OwnedEntry = OwnedEntry
 
--- 2026.12.08.22: the index is made ahead after login, two containers a frame and never in
--- combat, so the first item tooltip doesn't freeze the game while it is made (about 0.1 s with
--- ten accounts). Only with the tooltip line turned on. If anything changes while it is being
--- made, it stops and the first tooltip makes it as before.
+-- 2026.12.08.22: made ahead after login (FurysInventoryLedger.lua, after the Summary's rows), a
+-- little each frame and never in combat, so the first item tooltip doesn't pay for all of it.
+-- 2026.12.13.01: what is made ahead is each container's own small list.
 local WARM_OWNED = "FurysInventoryLedgerWarmOwned"
 local WARM_OWNED_PER_FRAME = 2
 function FIL.WarmOwned()
     if not FIL.TooltipWanted() then return end
-    if FIL.HasPending() then FIL.FlushPending() end
-    if owned and ownedRev == FIL.dataRev then return end
     local todo = {}
-    EachContainer(function(cont, acctKey) todo[#todo + 1] = { cont, acctKey } end, true, FIL.GuildBanksOn())
-    local index, rev, i = {}, FIL.dataRev, 0
+    EachStored(function(cont) todo[#todo + 1] = cont end)
+    local i = 0
     EVENT_MANAGER:RegisterForUpdate(WARM_OWNED, 0, function()
         if IsUnitInCombat("player") then return end
-        if FIL.dataRev ~= rev then
-            EVENT_MANAGER:UnregisterForUpdate(WARM_OWNED)
-            return
-        end
         for _ = 1, WARM_OWNED_PER_FRAME do
             i = i + 1
-            local job = todo[i]
-            if not job then
-                owned, ownedRev = index, rev
+            local cont = todo[i]
+            if not cont then
                 EVENT_MANAGER:UnregisterForUpdate(WARM_OWNED)
                 return
             end
-            AddToIndex(index, job[1], job[2])
+            IdList(cont)
         end
     end)
 end
 
--- 2026.12.08.04: a small game icon in front of each place on the one-line-per-place tooltip, so
--- the kind of place shows by its picture and its name, never by color alone.
 local KIND_ICON = {
     bag       = "EsoUI/Art/Tooltips/icon_bag.dds",
     worn      = "EsoUI/Art/Inventory/inventory_tabIcon_armor_up.dds",
@@ -323,7 +333,7 @@ local TIP_MAX_PLACES = 10
 local function AddOwnedLine(tooltip, link)
     if not FIL.TooltipWanted() then return end
     local id = ItemIdOf(link)
-    local entry = id and OwnedIndex()[id]
+    local entry = id and OwnedEntry(id)
     if not entry then return end
     local r, g, b = FIL.Theme.VIOLET:UnpackRGB()
     if not FIL.GetSettings().tooltipLines then

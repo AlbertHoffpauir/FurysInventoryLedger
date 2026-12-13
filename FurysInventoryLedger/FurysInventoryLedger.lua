@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.11.02"
+FIL.version = "2026.12.13.01"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -262,17 +262,19 @@ local function ScanGuildBank()
     end
     acct.guild = acct.guild or {}
     acct.guild[guildId] = c
-    if FIL.RefreshBrowser then FIL.RefreshBrowser() end
+    -- 2026.12.12.01: the inventory window follows in steps, not in this same frame
+    if FIL.QueueBrowserRefresh then FIL.QueueBrowserRefresh() end
 end
 
 local GUILD_BANK_EVENTS = { EVENT_GUILD_BANK_ITEMS_READY, EVENT_GUILD_BANK_ITEM_ADDED,
                             EVENT_GUILD_BANK_ITEM_REMOVED, EVENT_GUILD_BANK_UPDATED_QUANTITY }
 local GUILD_BANK_NAME = FIL.name .. "GuildBank"
 
--- Items moving in and out while it is open: one read half a second after the last change.
+-- Items moving in and out while it is open: one read a second after the last change
+-- (2026.12.12.01: was half a second; a run of deposits or withdrawals is read once, at its end).
 local function OnGuildBankChanged()
     EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
-    EVENT_MANAGER:RegisterForUpdate(GUILD_BANK_NAME, 500, function()
+    EVENT_MANAGER:RegisterForUpdate(GUILD_BANK_NAME, 1000, function()
         EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
         ScanGuildBank()
     end)
@@ -439,9 +441,16 @@ local function HasPending()
     return next(pending) ~= nil
 end
 
+-- 2026.12.13.01: the timer of the reading in parts (FlushInParts below)
+local FLUSH_STEPS = FIL.name .. "FlushSteps"
+local FLUSH_STEP_MS = 100
+local flushing = false
+
 local function FlushPending()
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Steps")
+    EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
+    flushing = false
     if not HasPending() then return end
     if pending.char then ScanCharacterBags(); ScanCurrencies() end
     if pending.cur and not pending.char then ScanCurrencies() end
@@ -453,6 +462,62 @@ local function FlushPending()
     charRec.updated = GetTimeStamp()
     pending = {}
 end
+
+-- 2026.12.12.01: the same reading, one part per call, for the inventory window's steps (it no
+-- longer reads everything in the frame the bag or bank opens). Returns true while more waits.
+local function FlushOnePart()
+    if not HasPending() then return false end
+    if pending.char then
+        pending.char, pending.cur = nil, nil
+        ScanCharacterBags(); ScanCurrencies()
+    elseif pending.cur then
+        pending.cur = nil
+        ScanCurrencies()
+    elseif pending.bank then
+        pending.bank = nil
+        ScanBank()
+    elseif pending.craft then
+        pending.craft = nil
+        ScanCraftBag()
+    elseif pending.storage then
+        pending.storage = nil
+        if openStorageBag then ScanStorageBag(openStorageBag) end
+    elseif pending.storageAll then
+        pending.storageAll = nil
+        ScanStorageIfReadable()
+    elseif pending.house then
+        pending.house = nil
+        EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
+        ScanPlacedFurniture()
+    else
+        pending = {}
+        return false
+    end
+    charRec.updated = GetTimeStamp()
+    return HasPending()
+end
+
+-- 2026.12.13.01: reads what changed one part at a time, a part every tenth of a second and never
+-- in a fight. For the readings nobody is waiting on: the one five minutes after a change, and
+-- the one an item tooltip asks for (the tooltip itself no longer reads anything).
+local function FlushStep()
+    if IsUnitInCombat("player") then return end
+    if not FlushOnePart() then
+        EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
+        flushing = false
+    end
+end
+
+local function FlushInParts(delay)
+    if flushing or not HasPending() then return end
+    flushing = true
+    EVENT_MANAGER:RegisterForUpdate(FLUSH_STEPS, delay or FLUSH_STEP_MS, function()
+        EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
+        EVENT_MANAGER:RegisterForUpdate(FLUSH_STEPS, FLUSH_STEP_MS, FlushStep)
+        FlushStep()
+    end)
+end
+function FIL.FlushSoon() FlushInParts(FLUSH_STEP_MS) end
 
 -- 1.8.1: the full read at login, in parts. One part (the bank, then your bags and wallet, then the
 -- craft bag, then readable storage) every half second instead of all of it in one go. Anything
@@ -495,7 +560,7 @@ local function QuietRead()
     if IsUnitInCombat("player") then return end   -- the timer stays and tries again in five minutes
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Quiet")
     quietArmed = false
-    FlushPending()
+    FlushInParts()   -- 2026.12.13.01: a part at a time (it was everything in one frame)
 end
 
 local function Mark(what)
@@ -1037,7 +1102,14 @@ end
 
 function FIL.SetAutoExport(value)
     SV.settings.autoExport = value
-    if value then dirty = true; exportDirty = true end
+    if value then
+        dirty = true; exportDirty = true
+    elseif not exportPrepared then
+        -- 2026.12.13.01: switched off, the saved list goes at once (it waited a day before), so
+        -- the saved file is small again from the next logout on. Prepare the Excel file makes it anew.
+        SV.export, SV.exportBuilt = nil, nil
+        exportDirty = true
+    end
 end
 
 -- Every feature sits in its own box that opens and closes. 1.8.7: done by the shared file
@@ -1079,7 +1151,7 @@ local function BuildSettings()
           tooltip = "Opens the whole list as text you can copy and paste into Excel. /ledger copy does the same.",
           func = function() FIL.OpenWindow() end },
 
-        { type = "header", name = "Item tooltips", tip = "How many of an item you own, on its tooltip.",
+        { type = "header", name = "Inventory tooltips", tip = "How many of an item you own, on its tooltip.",
           state = function() return SV.settings.tooltip == true end },
         { type = "checkbox", name = "Show what I own on item tooltips",
           tooltip = "Adds one line to item tooltips, for example: You own 412: Bank 200, Craft Bag 212. It counts every character and account the addon has read. Starts turned off.",
@@ -1263,7 +1335,7 @@ local function StepWelcome()
     return { title = "Welcome to Fury's Inventory Ledger", note = NOTE_FIRST,
         intro = "Let's find out what you actually own. The ledger lists every item on every character, in the bank, the craft bag, your houses and the Furniture Vault, plus your currencies. It needs nothing turned on. One extra is worth having; it is tagged suggested, and it stays off until you click it.",
         controls = {
-            { type = "header", name = "Item tooltips" },
+            { type = "header", name = "Inventory tooltips" },
             { type = "checkbox", name = "Show what I own on item tooltips", suggested = true,
               tooltip = "Adds one line to item tooltips, for example: You own 412: Bank 200, Craft Bag 212. It counts every character and account the addon has read.",
               getFunc = function() return SV.settings.tooltip end,
@@ -1329,7 +1401,7 @@ local function StepDone()
     return { title = "You're set", note = NOTE_LAST,
         controls = {
             { type = "description", text = function()
-                return string.format("Item tooltips: %s. Copy separator: %s. Excel file kept ready: %s. Nothing here needs a reload.",
+                return string.format("Inventory tooltips: %s. Copy separator: %s. Excel file kept ready: %s. Nothing here needs a reload.",
                     SV.settings.tooltip and "on" or "off", SV.settings.sep == "comma" and "comma" or "tab", SV.settings.autoExport and "on" or "off")
               end },
             { type = "button", name = "Open the summary", width = "half",
@@ -1432,6 +1504,7 @@ function FIL.ShowTime(ts)
     return FIL.Theme.DateTime(ts)
 end
 FIL.FlushPending  = FlushPending
+FIL.FlushOnePart  = FlushOnePart
 FIL.HasPending    = HasPending
 FIL.Msg           = Msg
 function FIL.GetAccount() return acct end

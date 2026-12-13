@@ -121,7 +121,7 @@ or open on its own with `/ledger window` or a key you bind.
 - Rows show icon, name in its quality color, count, and where it is. Hover for the item tooltip, double-click to
   link it in chat, right-click to link it, show only that item or show that set.
 - Hover or click the coin for every currency on all accounts (and gold per account); hover the bag for bag and bank space.
-- **One line per place** (Item tooltips box, starts off): the tooltip lists each place on its own line with a symbol.
+- **One line per place** (Inventory tooltips box, starts off): the tooltip lists each place on its own line with a symbol.
 
 ## Settings
 

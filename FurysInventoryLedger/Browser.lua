@@ -139,12 +139,14 @@ local function ShortAccount(acctKey)
     return acctKey:match("^(%S+)") or acctKey
 end
 
-local function BuildEntries()
-    local byKey, out = {}, {}
-    traitsSeen = {}
-    FIL.EachContainer(function(cont, acctKey)
+-- 2026.12.12.01: the list is built one container at a time, so it can be made in small steps
+-- after the window opens (see "Refreshing in steps" below) as well as all at once.
+-- Adds one container to a build { byKey, out, traits }. Returns how many items it held.
+local function AddContainer(b, cont, acctKey)
+    local byKey, out = b.byKey, b.out
+    do
         local kind = FIL.PlaceKind(cont)
-        if not kind then return end
+        if not kind then return 0 end
         -- a guild bank is the same on every account, so it carries no @name
         local label = (kind == "guildbank" and "" or FIL.AccountPrefix(acctKey)) .. FIL.PlaceLabel(cont)
         for _, it in ipairs(FIL.Items(cont)) do
@@ -174,17 +176,37 @@ local function BuildEntries()
                     entry.places[#entry.places + 1] = p
                 end
                 p.qty = p.qty + it.q
-                if info.traitName and info.traitName ~= "" then traitsSeen[info.traitName] = true end
+                if info.traitName and info.traitName ~= "" then b.traits[info.traitName] = true end
             end
         end
-    end, true, FIL.GuildBanksOn())
-    for _, entry in ipairs(out) do
-        table.sort(entry.places, function(a, b)
-            if a.qty ~= b.qty then return a.qty > b.qty end
-            return a.label < b.label
+        return #FIL.Items(cont)
+    end
+end
+
+local function ByLowName(a, b) return a.info.lowName < b.info.lowName end
+
+-- The last step of a build: each item's places, most first, and the items in name order (the
+-- window's usual order, so showing them by name needs no sorting of the whole list again).
+local function FinishBuild(b)
+    for _, entry in ipairs(b.out) do
+        table.sort(entry.places, function(x, y)
+            if x.qty ~= y.qty then return x.qty > y.qty end
+            return x.label < y.label
         end)
     end
-    return out
+    table.sort(b.out, ByLowName)
+    traitsSeen = b.traits
+    return b.out
+end
+
+local function NewBuild()
+    return { byKey = {}, out = {}, traits = {} }
+end
+
+local function BuildEntries()
+    local b = NewBuild()
+    FIL.EachContainer(function(cont, acctKey) AddContainer(b, cont, acctKey) end, true, FIL.GuildBanksOn())
+    return FinishBuild(b)
 end
 
 local function Entries()
@@ -487,14 +509,25 @@ local function SortRows(rows)
             return a.entry.info.lowName < b.entry.info.lowName
         end)
     else
-        table.sort(rows, function(a, b)
-            local x, y = a.entry.info.lowName, b.entry.info.lowName
-            if x ~= y then
-                if up then return x < y end
-                return x > y
+        -- 2026.12.12.01: the rows arrive in name order already (FinishBuild), so by name only
+        -- turns them around for Z to A and puts rows with the same name most first.
+        local n = #rows
+        if not up then
+            for i = 1, math.floor(n / 2) do rows[i], rows[n + 1 - i] = rows[n + 1 - i], rows[i] end
+        end
+        local i = 1
+        while i < n do
+            local j = i
+            local low = rows[i].entry.info.lowName
+            while j < n and rows[j + 1].entry.info.lowName == low do j = j + 1 end
+            if j > i then
+                local run = {}
+                for k = i, j do run[#run + 1] = rows[k] end
+                table.sort(run, function(a, b) return a.qty > b.qty end)
+                for k = i, j do rows[k] = run[k - i + 1] end
             end
-            return a.qty > b.qty
-        end)
+            i = j + 1
+        end
     end
 end
 
@@ -510,9 +543,78 @@ local function PaintSortHeads()
     countB:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
 end
 
+------------------------------------------------------------------------------
+-- 2026.12.12.01: refreshing in steps. When the window opens beside the bag or a bank, or an
+-- item moves while it shows, nothing is read or built in that same frame any more. A moment
+-- later it works in small steps, one every few frames: first what changed since the last read
+-- (one part per step), then the list of everything (a few containers per step), then the rows
+-- on screen. When nothing changed since the rows were last filled, nothing is done at all.
+-- A click in the window (a filter, a sort, Find) still answers at once.
+------------------------------------------------------------------------------
+local STEPS = FIL.name .. "BrowserSteps"
+local OPEN_DELAY_MS = 300     -- after the window shows, before the first step
+local STEP_MS = 30            -- between steps
+local ITEMS_PER_STEP = 1000   -- about this many items are added to the list per step
+local job                     -- the refresh in progress: { build =, warm = }
+local shownRev                -- the data the rows on screen were filled from
+
+local function StopSteps()
+    job = nil
+    EVENT_MANAGER:UnregisterForUpdate(STEPS)
+end
+
+local function Step()
+    if not built or not job or not (open or job.warm) then StopSteps() return end
+    if not open and IsUnitInCombat("player") then return end   -- made ahead: never in a fight
+    -- 1. what changed since the last read, one part per step
+    if FIL.HasPending() then FIL.FlushOnePart() return end
+    -- 2. the list of everything
+    if not entries or entriesRev ~= FIL.dataRev then
+        local b = job.build
+        if not b or b.rev ~= FIL.dataRev then   -- a new build, or the data changed under this one
+            b = NewBuild()
+            b.rev, b.todo, b.at = FIL.dataRev, {}, 1
+            FIL.EachContainer(function(cont, acctKey) b.todo[#b.todo + 1] = { cont, acctKey } end, true, FIL.GuildBanksOn())
+            job.build = b
+            return
+        end
+        local done = 0
+        while b.at <= #b.todo and done < ITEMS_PER_STEP do
+            local t = b.todo[b.at]
+            done = done + AddContainer(b, t[1], t[2])
+            b.at = b.at + 1
+        end
+        if b.at <= #b.todo then return end
+        entries, entriesRev = FinishBuild(b), b.rev
+        job.build = nil
+        return
+    end
+    -- 3. the rows on screen, only when they are out of date
+    StopSteps()
+    if open and shownRev ~= FIL.dataRev then FIL.RefreshBrowser() end
+end
+
+local function StartSteps(delay)
+    EVENT_MANAGER:UnregisterForUpdate(STEPS)
+    EVENT_MANAGER:RegisterForUpdate(STEPS, delay, function()
+        EVENT_MANAGER:UnregisterForUpdate(STEPS)
+        if not job then return end
+        EVENT_MANAGER:RegisterForUpdate(STEPS, STEP_MS, Step)
+    end)
+end
+
+-- Brings the window up to date a moment from now, in steps. Does nothing while it is closed.
+function FIL.QueueBrowserRefresh(delay)
+    if not built or not open then return end
+    job = job or {}
+    StartSteps(delay or OPEN_DELAY_MS)
+end
+
 function FIL.RefreshBrowser()
     if not built or not open then return end
+    StopSteps()   -- everything is done here and now
     local all = Entries()
+    shownRev = FIL.dataRev
     FillAccounts()
     FillTraits()
     FillPlaces()
@@ -767,7 +869,7 @@ local function OnItemsChanged()
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "BrowserRefresh")
     EVENT_MANAGER:RegisterForUpdate(FIL.name .. "BrowserRefresh", REFRESH_MS, function()
         EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "BrowserRefresh")
-        FIL.RefreshBrowser()
+        FIL.QueueBrowserRefresh(STEP_MS)   -- 2026.12.12.01: in steps, not all in one frame
     end)
 end
 
@@ -837,9 +939,11 @@ local function Build()
             open = true
             Place()
             Listen(true)
-            FIL.RefreshBrowser()
+            -- 2026.12.12.01: nothing is read or built in the frame the bag or bank opens
+            FIL.QueueBrowserRefresh()
         elseif newState == SCENE_FRAGMENT_HIDDEN then
             open = false
+            StopSteps()
             Listen(false)
             ClearTooltip(ItemTooltip)
         end
@@ -888,5 +992,8 @@ end
 -- 25 seconds after login, the list is made ahead when the window sits beside a game screen, so
 -- the first bag opening is quick.
 function FIL.WarmBrowser()
-    if built then Entries() end
+    -- 2026.12.12.01: in steps too, and never in a fight
+    if not built or job then return end
+    job = { warm = true }
+    StartSteps(STEP_MS)
 end

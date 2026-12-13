@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.13.01
+- **Lighter item tooltips:** with the tooltip line on, the first tooltip after any change to your bags, your gold or a guild bank used to read your bags again and rebuild one list of every item on every account, all inside that tooltip. Now each bag, bank and character keeps its own small list, a tooltip only looks up the one item it shows, and what changed is read a moment later in small steps. The line shows the same as before. Right after you move an item, the count can be one hover behind.
+- **Summary rows are no longer made on every character:** the rows the Summary needs were made ahead after every login. Now that only happens on characters that opened the Summary in the last seven days. On any other character the first opening takes a moment longer.
+- **Keep the Excel file ready, switched off:** the saved list is removed at once (it used to stay for a day), so the saved file is small again from your next logout. Prepare the Excel file makes it when you want it.
+- **The reading five minutes after a change** is done in small steps, never in a fight. It was done in one go.
+
+## 2026.12.12.02
+- **Renamed:** the Item tooltips box in the settings is now **Inventory tooltips**. Same switches, same settings.
+
+## 2026.12.12.01
+- **Lighter opening beside the bag and banks:** with the inventory window set to show beside your bag, bank, guild bank or house storage, it used to re-read what changed, rebuild its whole list and sort it in the very frame that screen opened. Now it waits a moment and works in small steps, and when nothing changed since last time it does nothing at all. Items you move while it shows are picked up the same way. Clicking a filter, a sort heading or Find still answers at once.
+- **Guild bank:** the bank is read one second after your last deposit or withdrawal (was half a second), so a run of them is read once.
+- **Made ahead after login in steps:** the list that is prepared 25 seconds after login is now built in small steps as well, and never during a fight.
+
 ## 2026.12.11.02
 - **Chat messages** (new box in Inventory Ledger settings): pick which chat lines Fury's addons print. **All my addons** sets All, Important only or None for every Fury addon at once; the line below it sets this addon on its own (Same as all addons, or its own pick). **Important notices as pop-ups** (starts off) also shows each important line as a small pop-up, even with chat set to None. Answers to a command you type or a button you click always show. Nothing changes until you pick: everything starts on All. This addon only prints answers to your own commands, so they all keep showing; the box is here so every Fury addon has the same one.
 - **Needs LibFury 2026.12.11.04.**
