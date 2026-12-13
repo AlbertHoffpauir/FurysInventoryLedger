@@ -207,9 +207,11 @@ end
 
 local function ResetCanvas()
     CONTENT_WIDTH = zo_max(BASE_WIDTH, zo_floor(FurysInventoryLedgerSummary:GetWidth()) - 60)
-    for i = 1, usedLabels do labels[i]:SetHidden(true) end
-    for i = 1, usedTextures do textures[i]:SetHidden(true) end
+    -- 2026.12.13.02: a place can be counted before its control is made (see "in chunks" below)
+    for i = 1, zo_min(usedLabels, #labels) do labels[i]:SetHidden(true) end
+    for i = 1, zo_min(usedTextures, #textures) do textures[i]:SetHidden(true) end
     usedLabels, usedTextures, y = 0, 0, 0
+    FIL.SummaryNewDraw()
 end
 
 -- 1.8.18: the labels and fills are made by these two, either while drawing or ahead of time
@@ -236,9 +238,49 @@ local function MakeRect(i)
     return t
 end
 
-local function NewLabel(x, top, width, height, text, font, color, align)
-    usedLabels = usedLabels + 1
-    local l = labels[usedLabels] or MakeLabel(usedLabels)
+-- 2026.12.13.02: in chunks. On a character where the rows were not made ahead, drawing the
+-- Summary had to make about a thousand controls in one frame (a freeze of a second or more).
+-- Now one drawing makes at most MAKE_FIRST new controls. Every row past that is noted and made
+-- a few each frame, top to bottom, so the page fills in over about a second. Controls that
+-- already exist are used at once, as before, so a later drawing is complete in one go.
+local MAKE_FIRST = 40
+local MAKE_PER_FRAME = 20
+local CHUNKS = "FurysInventoryLedgerSummaryChunks"
+local waiting, nextWaiting = {}, 1
+local mayMake = MAKE_FIRST
+local SetLabel, SetRect
+
+local function MakeWaiting()
+    for _ = 1, MAKE_PER_FRAME do
+        local w = waiting[nextWaiting]
+        if not w then
+            EVENT_MANAGER:UnregisterForUpdate(CHUNKS)
+            waiting, nextWaiting = {}, 1
+            FIL.NotePool()
+            return
+        end
+        nextWaiting = nextWaiting + 1
+        if w.label then
+            SetLabel(labels[w.i] or MakeLabel(w.i), w[1], w[2], w[3], w[4], w[5], w[6], w[7], w[8])
+        else
+            SetRect(textures[w.i] or MakeRect(w.i), w[1], w[2], w[3], w[4], w[5])
+        end
+    end
+end
+
+-- A new drawing starts: what the last one still had waiting is dropped.
+function FIL.SummaryNewDraw()
+    EVENT_MANAGER:UnregisterForUpdate(CHUNKS)
+    waiting, nextWaiting = {}, 1
+    mayMake = MAKE_FIRST
+end
+
+local function Wait(w)
+    if #waiting == 0 then EVENT_MANAGER:RegisterForUpdate(CHUNKS, 0, MakeWaiting) end
+    waiting[#waiting + 1] = w
+end
+
+function SetLabel(l, x, top, width, height, text, font, color, align)
     l:ClearAnchors()
     l:SetAnchor(TOPLEFT, child, TOPLEFT, x, top)
     l:SetDimensions(width, height)
@@ -247,18 +289,42 @@ local function NewLabel(x, top, width, height, text, font, color, align)
     l:SetHorizontalAlignment(align or TEXT_ALIGN_LEFT)
     l:SetText(text or "")
     l:SetHidden(false)
-    return l
 end
 
-local function NewRect(x, top, width, height, color)
-    usedTextures = usedTextures + 1
-    local t = textures[usedTextures] or MakeRect(usedTextures)
+local function NewLabel(x, top, width, height, text, font, color, align)
+    usedLabels = usedLabels + 1
+    local l = labels[usedLabels]
+    if not l then
+        if mayMake <= 0 or #waiting > 0 then
+            Wait({ label = true, i = usedLabels, x, top, width, height, text, font, color, align })
+            return
+        end
+        mayMake = mayMake - 1
+        l = MakeLabel(usedLabels)
+    end
+    SetLabel(l, x, top, width, height, text, font, color, align)
+end
+
+function SetRect(t, x, top, width, height, color)
     t:ClearAnchors()
     t:SetAnchor(TOPLEFT, child, TOPLEFT, x, top)
     t:SetDimensions(width, height)
     t:SetColor(color:UnpackRGBA())
     t:SetHidden(false)
-    return t
+end
+
+local function NewRect(x, top, width, height, color)
+    usedTextures = usedTextures + 1
+    local t = textures[usedTextures]
+    if not t then
+        if mayMake <= 0 or #waiting > 0 then
+            Wait({ i = usedTextures, x, top, width, height, color })
+            return
+        end
+        mayMake = mayMake - 1
+        t = MakeRect(usedTextures)
+    end
+    SetRect(t, x, top, width, height, color)
 end
 
 local function Section(title, note)

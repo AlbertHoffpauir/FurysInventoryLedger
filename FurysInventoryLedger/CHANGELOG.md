@@ -1,8 +1,11 @@
 # Changelog
 
+## 2026.12.13.02
+- **Summary opens without the freeze:** on a character where the Summary's rows were not made ahead, opening it used to freeze the game for a second or more while about a thousand rows were made. Now the window opens at once and the rows fill in from the top over about a second. On a character that uses the Summary often it opens complete, as before.
+
 ## 2026.12.13.01
 - **Lighter item tooltips:** with the tooltip line on, the first tooltip after any change to your bags, your gold or a guild bank used to read your bags again and rebuild one list of every item on every account, all inside that tooltip. Now each bag, bank and character keeps its own small list, a tooltip only looks up the one item it shows, and what changed is read a moment later in small steps. The line shows the same as before. Right after you move an item, the count can be one hover behind.
-- **Summary rows are no longer made on every character:** the rows the Summary needs were made ahead after every login. Now that only happens on characters that opened the Summary in the last seven days. On any other character the first opening takes a moment longer.
+- **Summary rows are no longer made on every character:** the rows the Summary needs were made ahead after every login. Now that only happens on characters that opened the Summary in the last seven days. On any other character the rows are made when you open it.
 - **Keep the Excel file ready, switched off:** the saved list is removed at once (it used to stay for a day), so the saved file is small again from your next logout. Prepare the Excel file makes it when you want it.
 - **The reading five minutes after a change** is done in small steps, never in a fight. It was done in one go.
 
