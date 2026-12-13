@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.13.02"
+FIL.version = "2026.12.13.05"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -70,10 +70,23 @@ local dirty = true
 -- read that found the same things. The saved Excel list is only rebuilt when it is set.
 local exportDirty = false
 
+-- 2026.12.13.04: making a container changes nothing by itself. Store (below) says what changed
+-- once the read is done. Before, every read counted as a change, also one that found the same things.
 local function NewContainer(owner, location, container)
-    dirty = true
-    FIL.dataRev = (FIL.dataRev or 0) + 1   -- lets the tooltip index know it is out of date
     return { owner = owner, location = location, container = container, updated = GetTimeStamp(), items = {} }
+end
+
+-- Counts up each time the saved items change; every list made from them remembers the count it
+-- was made at. 2026.12.13.05: it starts at 0, not at nothing. Since 2026.12.13.04 a login that
+-- finds nothing new no longer moves it, and the inventory window (which starts out remembering
+-- nothing) took "nothing" for "already shown" and stayed empty.
+FIL.dataRev = 0
+
+-- Something you own changed: the daily totals are due, and (unless only a wallet changed) every
+-- list made from the items is out of date.
+local function Changed(walletOnly)
+    dirty = true
+    if not walletOnly then FIL.dataRev = FIL.dataRev + 1 end
 end
 
 ------------------------------------------------------------------------------
@@ -86,6 +99,8 @@ end
 -- nothing there instead of failing. Readers always go through FIL.Items(cont).
 ------------------------------------------------------------------------------
 local unpacked = setmetatable({}, { __mode = "k" })   -- container -> its items as tables, this session only
+-- 1.8.0: each container's rows for the copy window and the Excel list (see ContainerRows)
+local rowCache = setmetatable({}, { __mode = "k" })   -- container -> { acct, rows, lines }
 
 local function PackItem(it)
     if it.l then
@@ -151,10 +166,21 @@ local function SameContents(a, b)
     return true
 end
 
-local function Store(tbl, key, cont)
+-- 2026.12.13.04: a read that found exactly what the saved container holds keeps that container
+-- (with the new time and sizes) and changes nothing else: its lists stay, the inventory window
+-- does not build its list again, the daily totals are not counted again. walletOnly: a wallet
+-- holds currencies, never items, so a change in one leaves the item lists alone.
+local function Store(tbl, key, cont, walletOnly)
     Seal(cont)
-    if not SameContents(tbl[key], cont) then exportDirty = true end
+    local old = tbl[key]
+    if SameContents(old, cont) then
+        old.updated, old.size, old.used = cont.updated, cont.size, cont.used
+        rowCache[old] = nil   -- its copy window rows carry the time of the read
+        return
+    end
+    exportDirty = true
     tbl[key] = cont
+    Changed(walletOnly)
 end
 
 -- Adds one stack to a container, merging identical items (same link, bound and stolen state).
@@ -249,7 +275,10 @@ local function ScanGuildBank()
     local slot = GetNextGuildBankSlotId(nil)
     while slot do
         local link = GetItemLink(BAG_GUILDBANK, slot, LINK_STYLE_DEFAULT)
-        if link ~= "" then AddItem(c, index, link, GetSlotStackSize(BAG_GUILDBANK, slot)) end
+        -- 2026.12.13.04: only the stack size. GetSlotStackSize also answers the largest stack, which
+        -- landed in AddItem's "bound" place: every guild bank item was marked bound and the bank
+        -- could not be packed.
+        if link ~= "" then AddItem(c, index, link, (GetSlotStackSize(BAG_GUILDBANK, slot))) end
         slot = GetNextGuildBankSlotId(slot)
     end
     -- Same rule as house storage: never replace a saved copy with an empty read (not loaded yet).
@@ -261,34 +290,62 @@ local function ScanGuildBank()
         if a ~= acct and a.guild and key:find("(" .. world .. ")", 1, true) then a.guild[guildId] = nil end
     end
     acct.guild = acct.guild or {}
+    -- 2026.12.13.04: the same things as last time: nothing changed, nothing to build again
+    local old = acct.guild[guildId]
+    if SameContents(old, c) then
+        old.updated = c.updated
+        return
+    end
     acct.guild[guildId] = c
+    FIL.dataRev = FIL.dataRev + 1
     -- 2026.12.12.01: the inventory window follows in steps, not in this same frame
     if FIL.QueueBrowserRefresh then FIL.QueueBrowserRefresh() end
 end
 
-local GUILD_BANK_EVENTS = { EVENT_GUILD_BANK_ITEMS_READY, EVENT_GUILD_BANK_ITEM_ADDED,
-                            EVENT_GUILD_BANK_ITEM_REMOVED, EVENT_GUILD_BANK_UPDATED_QUANTITY }
+local GUILD_BANK_EVENTS = { EVENT_GUILD_BANK_ITEM_ADDED, EVENT_GUILD_BANK_ITEM_REMOVED, EVENT_GUILD_BANK_UPDATED_QUANTITY }
 local GUILD_BANK_NAME = FIL.name .. "GuildBank"
+-- 2026.12.13.04: true once the game says this guild's bank has loaded (EVENT_GUILD_BANK_ITEMS_READY),
+-- false again when the bank opens or another guild is picked. Nothing is read before that; the
+-- game's own bank window waits for the same sign. Before, a read started one second after the
+-- bank opened, loaded or not.
+local guildBankReady = false
 
 -- Items moving in and out while it is open: one read a second after the last change
 -- (2026.12.12.01: was half a second; a run of deposits or withdrawals is read once, at its end).
 local function OnGuildBankChanged()
     EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
+    if not guildBankReady then return end
     EVENT_MANAGER:RegisterForUpdate(GUILD_BANK_NAME, 1000, function()
         EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
-        ScanGuildBank()
+        if guildBankReady then ScanGuildBank() end
     end)
 end
 
+local function OnGuildBankReady()
+    guildBankReady = true
+    OnGuildBankChanged()
+end
+
+-- Another guild picked in the open bank: its items load next, so wait for the sign again.
+local function OnGuildBankLoading()
+    guildBankReady = false
+    EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
+end
+
 local function OnOpenGuildBank()
+    guildBankReady = false
     for _, event in ipairs(GUILD_BANK_EVENTS) do
         EVENT_MANAGER:RegisterForEvent(GUILD_BANK_NAME, event, OnGuildBankChanged)
     end
-    OnGuildBankChanged()   -- in case the game already has this guild's bank loaded
+    EVENT_MANAGER:RegisterForEvent(GUILD_BANK_NAME, EVENT_GUILD_BANK_ITEMS_READY, OnGuildBankReady)
+    EVENT_MANAGER:RegisterForEvent(GUILD_BANK_NAME, EVENT_GUILD_BANK_SELECTED, OnGuildBankLoading)
 end
 
 local function OnCloseGuildBank()
+    guildBankReady = false
     for _, event in ipairs(GUILD_BANK_EVENTS) do EVENT_MANAGER:UnregisterForEvent(GUILD_BANK_NAME, event) end
+    EVENT_MANAGER:UnregisterForEvent(GUILD_BANK_NAME, EVENT_GUILD_BANK_ITEMS_READY)
+    EVENT_MANAGER:UnregisterForEvent(GUILD_BANK_NAME, EVENT_GUILD_BANK_SELECTED)
     EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
 end
 
@@ -307,7 +364,7 @@ end
 function FIL.SetGuildBanks(value)
     SV.settings.guildBanks = value or nil
     ApplyGuildBanks()
-    FIL.dataRev = (FIL.dataRev or 0) + 1
+    FIL.dataRev = FIL.dataRev + 1
     if FIL.RefreshBrowser then FIL.RefreshBrowser() end
 end
 
@@ -353,14 +410,33 @@ local function ScanStorageIfReadable()
     end
 end
 
-local function ScanPlacedFurniture()
+-- 2026.12.13.04: placed furniture can be read in steps (HOUSE_PER_STEP pieces every tenth of a
+-- second) as well as all at once. A house can hold 700 pieces, and all of them were read in one
+-- frame four seconds after every arrival in a house of your own.
+local HOUSE_STEPS = FIL.name .. "HouseSteps"
+local HOUSE_PER_STEP = 100
+local houseJob   -- the reading in steps that is under way: { houseId, houseName, c, index, count, last }
+
+local function StopHouseSteps()
+    EVENT_MANAGER:UnregisterForUpdate(HOUSE_STEPS)
+    houseJob = nil
+end
+
+-- A new reading of the house you are in, or nil when it is not a house of your own.
+local function NewHouseJob()
     local houseId = GetCurrentZoneHouseId()
-    if not houseId or houseId == 0 or not IsOwnerOfCurrentHouse() then return false end
+    if not houseId or houseId == 0 or not IsOwnerOfCurrentHouse() then return nil end
     local houseName = CollectibleLabel(GetCollectibleIdForHouse(houseId))
-    local c = NewContainer(ACCOUNT_OWNER, "Placed in House", houseName)
-    local index = {}
-    local count = 0
-    local fid = GetNextPlacedHousingFurnitureId(nil)
+    return { houseId = houseId, houseName = houseName, index = {}, count = 0,
+             c = NewContainer(ACCOUNT_OWNER, "Placed in House", houseName) }
+end
+
+-- Reads up to `limit` more pieces (all that are left without one). Returns true when the last
+-- piece has been read.
+local function ReadFurniture(job, limit)
+    local c, index = job.c, job.index
+    local read = 0
+    local fid = GetNextPlacedHousingFurnitureId(job.last)
     while fid do
         local itemLink, collectibleLink = GetPlacedFurnitureLink(fid, LINK_STYLE_DEFAULT)
         if itemLink and itemLink ~= "" then
@@ -379,11 +455,41 @@ local function ScanPlacedFurniture()
                 end
             end
         end
-        count = count + 1
+        job.count = job.count + 1
+        job.last = fid
+        read = read + 1
+        if limit and read >= limit then return false end
         fid = GetNextPlacedHousingFurnitureId(fid)
     end
-    Store(acct.shared, "house_" .. houseId, c)
-    return true, houseName, count
+    return true
+end
+
+-- All at once: for /ledger scan, and when something needs the data now (FlushPending).
+local function ScanPlacedFurniture()
+    StopHouseSteps()
+    local job = NewHouseJob()
+    if not job then return false end
+    ReadFurniture(job)
+    Store(acct.shared, "house_" .. job.houseId, job.c)
+    return true, job.houseName, job.count
+end
+
+-- In steps: for the readings nobody is waiting on (a moment after you arrive, or move a piece).
+-- Leaving the house, or placing or taking a piece while it runs, drops the reading; nothing
+-- half-read is ever saved.
+local function HouseStep()
+    local job = houseJob
+    if not job or GetCurrentZoneHouseId() ~= job.houseId then StopHouseSteps() return end
+    if ReadFurniture(job, HOUSE_PER_STEP) then
+        StopHouseSteps()
+        Store(acct.shared, "house_" .. job.houseId, job.c)
+    end
+end
+
+local function ScanPlacedFurnitureInSteps()
+    StopHouseSteps()
+    houseJob = NewHouseJob()
+    if houseJob then EVENT_MANAGER:RegisterForUpdate(HOUSE_STEPS, 100, HouseStep) end
 end
 
 local CURRENCIES = {
@@ -412,9 +518,9 @@ local function ScanCurrencies()
             end
         end
     end
-    Store(charRec.containers, "wallet", charC)
-    Store(acct.shared, "bankwallet", bankC)
-    Store(acct.shared, "acctwallet", acctC)
+    Store(charRec.containers, "wallet", charC, true)
+    Store(acct.shared, "bankwallet", bankC, true)
+    Store(acct.shared, "acctwallet", acctC, true)
 end
 
 local function ScanEverythingReadable()
@@ -451,6 +557,8 @@ local function FlushPending()
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Steps")
     EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
     flushing = false
+    -- 2026.12.13.04: a reading of the house in steps that is under way is finished here, in one go
+    if houseJob then pending.house = true end
     if not HasPending() then return end
     if pending.char then ScanCharacterBags(); ScanCurrencies() end
     if pending.cur and not pending.char then ScanCurrencies() end
@@ -488,7 +596,7 @@ local function FlushOnePart()
     elseif pending.house then
         pending.house = nil
         EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
-        ScanPlacedFurniture()
+        ScanPlacedFurnitureInSteps()   -- 2026.12.13.04: in steps of its own
     else
         pending = {}
         return false
@@ -574,12 +682,13 @@ end
 -- Placed furniture can only be read while you are in the house, so it still gets a short timer.
 local function QueueHouse(delay)
     pending.house = true
+    StopHouseSteps()   -- 2026.12.13.04: a piece was placed or taken while a reading ran: start over
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
     EVENT_MANAGER:RegisterForUpdate(FIL.name .. "Debounce", delay, function()
         EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
         if pending.house then
             pending.house = nil
-            ScanPlacedFurniture()
+            ScanPlacedFurnitureInSteps()   -- 2026.12.13.04: 100 pieces a step, it was all in one frame
         end
     end)
 end
@@ -704,8 +813,6 @@ end
 
 -- 1.8.0: each container's rows are built once per session and kept until the container is
 -- read again with different contents, so a later rebuild only redoes what changed.
-local rowCache = setmetatable({}, { __mode = "k" })   -- container -> { acct, scanned, rows, lines }
-
 local function ContainerRows(acctKey, cont)
     local cached = rowCache[cont]
     if cached and cached.acct == acctKey then return cached end
@@ -803,12 +910,14 @@ local function SaveExport()
     return #out - 1
 end
 
--- The saved Excel list doubles the size of the saved file, so it is only kept when the
--- player asked for it: "Keep the Excel file ready" in the settings, or "Prepare the Excel file".
+-- The saved Excel list doubles the size of the saved file, so it is only made when the
+-- player asks for it with "Prepare the Excel file".
+-- 2026.12.13.03 (Albert): the "Keep the Excel file ready" switch is gone. It rebuilt and saved
+-- the whole list at every logout; the button is now the only way.
 local exportPrepared = false
 
 local function WantsExport()
-    return SV.settings.autoExport or exportPrepared
+    return exportPrepared
 end
 
 -- 1.7.5: the Excel list and the daily totals are built only on the way out of the game
@@ -821,19 +930,20 @@ local function SaveBeforeExit()
     local today = os.date("%Y-%m-%d", GetTimeStamp())
     local needTotals = dirty or not (acct.history and acct.history[today])
     if exportDirty and WantsExport() then SaveExport() end
-    if needTotals then FIL.RecordSnapshot() end
+    if needTotals then FIL.RecordTotals() end   -- 2026.12.13.04: no vendor value here (Summary.lua)
     dirty = false
 end
 
--- Runs at every loading screen. 1.8.1: no reading here at all, the game is busy loading. Only
--- furniture you just moved is read, because it can't be read once you have left the house.
+-- Runs at every loading screen. 1.8.1: no reading here at all, the game is busy loading.
+-- 2026.12.13.04: not the furniture either. It used to be read here when you left a house within
+-- a few seconds of arriving or of moving a piece, while the game was already taking the house
+-- down. Now a furniture reading that is waiting or under way is dropped; the house is read again
+-- a few seconds after your next arrival.
 -- Today's totals are written on the way out of the game (SaveBeforeExit).
 local function OnDeactivated()
-    if pending.house then
-        EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
-        pending.house = nil
-        ScanPlacedFurniture()
-    end
+    EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
+    pending.house = nil
+    StopHouseSteps()
 end
 
 local RELOAD_TEXT = "<<1>> rows are ready for Excel. The game only writes them to your PC when the interface reloads or you log out.\n\nReload the interface now? You get a short loading screen. After it, run ExportToExcel.cmd from the Windows tools."
@@ -1100,18 +1210,6 @@ function FIL.SetBrowserDock(key, value)
     FIL.ApplyBrowserDock()
 end
 
-function FIL.SetAutoExport(value)
-    SV.settings.autoExport = value
-    if value then
-        dirty = true; exportDirty = true
-    elseif not exportPrepared then
-        -- 2026.12.13.01: switched off, the saved list goes at once (it waited a day before), so
-        -- the saved file is small again from the next logout on. Prepare the Excel file makes it anew.
-        SV.export, SV.exportBuilt = nil, nil
-        exportDirty = true
-    end
-end
-
 -- Every feature sits in its own box that opens and closes. 1.8.7: done by the shared file
 -- (LibFury, T.Boxes), which also sorts the boxes A to Z.
 local function Boxes(options)
@@ -1218,15 +1316,11 @@ local function BuildSettings()
     local windowsTools = {
         { type = "header", name = "Windows tools", fixed = true, tip = "One spreadsheet file with every item, made with the separate Windows tools." },
         { type = "description",
-          text = "For one spreadsheet file with every item: click Prepare the Excel file, then run ExportToExcel.cmd from the Windows tools. " ..
+          text = "For one spreadsheet file with every item: click Prepare the Excel file each time you want a fresh file, then run ExportToExcel.cmd from the Windows tools. " ..
                  "The tools run outside the game, so ESOUI's rules keep them out of the addon download: they're a separate free zip. Unzip it into any folder." },
         { type = "button", name = "Prepare the Excel file",
-          tooltip = "Builds the full list for the Windows tools, then asks before it reloads the interface so the game writes it to your PC.",
+          tooltip = "Builds the full list for the Windows tools, then asks before it reloads the interface so the game writes it to your PC. Click it each time you want a fresh file. The list leaves the saved file again a day later.",
           func = function() FIL.PrepareExport() end },
-        { type = "checkbox", name = "Keep the Excel file ready",
-          tooltip = "On: when you log out or reload, the full list is saved again if anything you own changed, so the Windows tools always have it. This about doubles the size of the addon's saved file. Off: the list is only saved when you click Prepare the Excel file. Starts turned off on new installs.",
-          getFunc = function() return SV.settings.autoExport end,
-          setFunc = function(value) FIL.SetAutoExport(value) end },
         { type = "button", name = "Get the Windows tools",
           tooltip = "Opens the download page on GitHub in your browser. The game asks before it opens.",
           func = function() RequestOpenUnsafeURL(FIL.toolsUrl) end },
@@ -1309,7 +1403,7 @@ local START = {
         "For the full file, use Prepare the Excel file on the summary or in the settings (or /ledger export) and the free Windows tools (/ledger tools).",
     } },
     { title = "5. Settings", lines = {
-        "The gear at the top right opens the settings. Everything that can be turned off starts turned off, such as the line on item tooltips and keeping the Excel file ready.",
+        "The gear at the top right opens the settings. Everything that can be turned off starts turned off, such as the line on item tooltips and the window beside the bag.",
         "Type /ledger help any time for every command.",
     } },
 }
@@ -1387,10 +1481,9 @@ local function StepExcel()
               choices = { "Tab", "Comma" }, choicesValues = { "tab", "comma" },
               getFunc = function() return SV.settings.sep end,
               setFunc = function(value) SV.settings.sep = value end },
-            { type = "checkbox", name = "Keep the Excel file ready",
-              tooltip = "On: when you log out or reload, the full list is saved again if anything you own changed, so the Windows tools always have it. This about doubles the size of the addon's saved file. Off: the list is only saved when you click Prepare the Excel file.",
-              getFunc = function() return SV.settings.autoExport end,
-              setFunc = function(value) FIL.SetAutoExport(value) end },
+            { type = "button", name = "Prepare the Excel file",
+              tooltip = "Builds the full list for the Windows tools, then asks before it reloads the interface so the game writes it to your PC. Click it each time you want a fresh file.",
+              func = function() FIL.PrepareExport() end },
             { type = "button", name = "Get the Windows tools",
               tooltip = "Opens the download page on GitHub in your browser. The game asks before it opens.",
               func = function() RequestOpenUnsafeURL(FIL.toolsUrl) end },
@@ -1401,8 +1494,8 @@ local function StepDone()
     return { title = "You're set", note = NOTE_LAST,
         controls = {
             { type = "description", text = function()
-                return string.format("Inventory tooltips: %s. Copy separator: %s. Excel file kept ready: %s. Nothing here needs a reload.",
-                    SV.settings.tooltip and "on" or "off", SV.settings.sep == "comma" and "comma" or "tab", SV.settings.autoExport and "on" or "off")
+                return string.format("Inventory tooltips: %s. Copy separator: %s. Nothing here needs a reload.",
+                    SV.settings.tooltip and "on" or "off", SV.settings.sep == "comma" and "comma" or "tab")
               end },
             { type = "button", name = "Open the summary", width = "half",
               tooltip = "Opens the summary of everything you own.\n(also /ledger, or a key you bind)",
@@ -1537,19 +1630,31 @@ local function OnLoaded(_, addonName)
         end
     end
     SV.dataVersion = 2
+    -- 2026.12.13.04: guild banks read by earlier builds had every item marked bound (the largest
+    -- stack size sat in that place) and so were never packed. Put right once, here.
+    for _, a in pairs(SV.accounts or {}) do
+        for _, cont in pairs(a.guild or {}) do
+            if not cont.p and cont.items then
+                for _, it in ipairs(cont.items) do it.b = nil end
+                Seal(cont)
+            end
+        end
+    end
     SV.settings = SV.settings or { sep = "tab" }
-    -- New in 1.5.0. Installs from before it always kept the Excel list, so they keep doing so;
-    -- new installs start with it turned off.
-    if SV.settings.autoExport == nil then SV.settings.autoExport = not newInstall end
+    -- 2026.12.13.03: "Keep the Excel file ready" is gone. Where it was on, the list it kept leaves
+    -- the saved file now; Prepare the Excel file makes one when it is wanted.
+    if SV.settings.autoExport then SV.export, SV.exportBuilt = nil, nil end
+    SV.settings.autoExport = nil
     -- 1.8.22: the Start here walkthrough opens with the summary the first time, on a new install only.
     if newInstall then SV.walkthroughPending = true end
     -- A list prepared by hand is dropped a day later, so it does not stay in the file for good.
-    if not SV.settings.autoExport and SV.export and GetTimeStamp() - (SV.exportBuilt or 0) > 86400 then
+    if SV.export and GetTimeStamp() - (SV.exportBuilt or 0) > 86400 then
         SV.export, SV.exportBuilt = nil, nil
     end
     SV.accounts = SV.accounts or {}
-    -- No saved Excel list yet: build one at the next logout if it is wanted.
-    exportDirty = (SV.export == nil)
+    -- The Excel list is only built by Prepare the Excel file (and again at logout if something
+    -- changed after it was prepared in this session).
+    exportDirty = false
 
     local acctKey = GetDisplayName() .. " (" .. GetWorldName() .. ")"
     FIL.accountKey = acctKey

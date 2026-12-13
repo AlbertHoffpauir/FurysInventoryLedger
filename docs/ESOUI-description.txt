@@ -92,7 +92,7 @@ A list of every item you own on every account, in the style of Inventory Insight
 [COLOR="#B4B0D8"][I][FONT="Courier New"][B]/ledger[/B][/FONT][/I][/COLOR]
 [LIST]
 [*][B]Find:[/B] type part of an item or set name in the Find box to see how many you own and where, on every character and account read so far. Clear the box to go back. [FONT="Courier New"][B]/ledger find <words>[/B][/FONT] does the same in chat.
-[*][B]Tiles:[/B] total items, different items, stacks, gold, vendor value and characters read, with the change since yesterday.
+[*][B]Tiles:[/B] total items, different items, stacks, gold, vendor value and characters read, with the change since yesterday. Vendor value counts its change from the last day you opened the summary.
 [*][B]Currencies:[/B] every currency on characters and in the bank (account-wide ones count as bank), with the total and how much it changed since yesterday and over the last 7 days. Currencies update the moment they change.
 [*][B]Where it is:[/B] items, stacks, vendor value and share for each place: characters, companions, bank, craft bag, house storage, Furniture Vault and placed furniture.
 [*][B]Gold over time:[/B] a bar for each saved day, up to 120.
@@ -121,7 +121,7 @@ The change columns compare against a total saved once a day (at logout, reload, 
 [*]Download the [B][URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/raw/main/downloads/FurysInventoryLedger-WindowsTools-1.5.0.zip"]Windows tools zip[/URL][/B] and unzip it anywhere, for example Documents\Elder Scrolls Online. It is a separate download because ESOUI addon zips may only hold addon files. In game, the [B]Get the Windows tools[/B] button under [FONT="Courier New"][B]/ledger settings[/B][/FONT] (or [FONT="Courier New"][B]/ledger tools[/B][/FONT]) opens the download page in your browser.
 [*]Double-click [B]ExportToExcel.cmd[/B]. It writes [B]ESO Inventory <date time>.csv[/B] to your Desktop and opens it.
 [/LIST]
-[B]Keep the Excel file ready[/B] is a setting that starts turned off. When it is on, the full list is saved again when you log out, switch characters or reload and anything you own changed, so step 1 is not needed; it about doubles the size of the addon's saved file. If you used the addon before 1.5.0 it is on for you, as before.
+Do step 1 each time you want a fresh file. The list only stays in the addon's saved file for a day, so that file stays small.
 Tip: right-click [B]ExportToExcel.cmd[/B] > Send to > Desktop (create shortcut) to run it from your desktop.
 [B]What the script does[/B]
 [SPOILER]
@@ -132,7 +132,7 @@ The .cmd and .ps1 files in the Windows tools zip are plain-text scripts (batch a
 Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Settings, commands and keys[/B][/COLOR][/FONT][/SIZE]
-[B]Settings:[/B] the gear on the summary or the copy window, Settings > Addons > Fury's Inventory Ledger, or [FONT="Courier New"][B]/ledger settings[/B][/FONT]. Open the summary, pick the copy window separator (tab or comma), open the copy window, rescan now, prepare the Excel file, keep the Excel file ready, or show what you own on item tooltips (one line such as "You own 412: Bank 200, Craft Bag 212"; starts turned off).
+[B]Settings:[/B] the gear on the summary or the copy window, Settings > Addons > Fury's Inventory Ledger, or [FONT="Courier New"][B]/ledger settings[/B][/FONT]. Open the summary, pick the copy window separator (tab or comma), open the copy window, rescan now, prepare the Excel file, or show what you own on item tooltips (one line such as "You own 412: Bank 200, Craft Bag 212"; starts turned off).
 [B]Keys:[/B] Controls > Addon Keybinds > Fury's Inventory Ledger has "Open/close the summary" and "Open/close the copy window" and "Open/close the inventory window". All start unbound.
 [LIST]
 [*][FONT="Courier New"][B]/ledger[/B][/FONT] open the summary

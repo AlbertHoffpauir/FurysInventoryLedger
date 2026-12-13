@@ -165,13 +165,8 @@ end
 ------------------------------------------------------------------------------
 -- Daily snapshots for the change columns
 ------------------------------------------------------------------------------
-function FIL.RecordSnapshot(r)
-    local acct = FIL.GetAccount()
-    if not acct then return end
-    r = r or FIL.SummaryAggregate()
+local function SaveSnapshot(acct, snap)
     acct.history = acct.history or {}
-    local snap = { items = r.qty, value = r.value, cur = {} }
-    for name, c in pairs(r.cur) do snap.cur[name] = c.total end
     acct.history[Day(0)] = snap
     local cutoff = Day(HISTORY_DAYS)
     for day in pairs(acct.history) do
@@ -179,11 +174,49 @@ function FIL.RecordSnapshot(r)
     end
 end
 
--- Latest snapshot dated on or before the given day.
-local function Baseline(history, onOrBefore)
+-- Today's totals with the vendor value, from the Summary's own count (it has it all anyway).
+function FIL.RecordSnapshot(r)
+    local acct = FIL.GetAccount()
+    if not acct then return end
+    r = r or FIL.SummaryAggregate()
+    local snap = { items = r.qty, value = r.value, cur = {} }
+    for name, c in pairs(r.cur) do snap.cur[name] = c.total end
+    SaveSnapshot(acct, snap)
+end
+
+-- 2026.12.13.04: today's totals on the way out of the game (logout, character switch, quit,
+-- reload): how many items and how much of each currency, counted from the saved lists alone.
+-- The vendor value is left to the Summary (FIL.RecordSnapshot, each time it is drawn): adding it
+-- up means asking the game about every different item you own, and that was done here, in one
+-- frame, at every logout. A value the Summary saved earlier today is kept.
+function FIL.RecordTotals()
+    local acct = FIL.GetAccount()
+    if not acct then return end
+    local snap = { items = 0, cur = {} }
+    local function add(cont)
+        for _, it in ipairs(FIL.Items(cont)) do
+            if it.cur then
+                snap.cur[it.n] = (snap.cur[it.n] or 0) + it.q
+            else
+                snap.items = snap.items + it.q
+            end
+        end
+    end
+    for _, ch in pairs(acct.chars) do
+        for _, cont in pairs(ch.containers) do add(cont) end
+    end
+    for _, cont in pairs(acct.shared) do add(cont) end
+    local today = acct.history and acct.history[Day(0)]
+    snap.value = today and today.value
+    SaveSnapshot(acct, snap)
+end
+
+-- Latest snapshot dated on or before the given day. With `field`, the latest one that holds
+-- that total (2026.12.13.04: a day the Summary was not opened has no vendor value).
+local function Baseline(history, onOrBefore, field)
     local best
-    for day in pairs(history) do
-        if day <= onOrBefore and (not best or day > best) then best = day end
+    for day, snap in pairs(history) do
+        if day <= onOrBefore and (not best or day > best) and (not field or snap[field] ~= nil) then best = day end
     end
     return best and history[best], best
 end
@@ -535,6 +568,9 @@ local function Draw()
     local history = acct.history or {}
     local yesterday, yDay = Baseline(history, Day(1))
     local lastWeek, wDay  = Baseline(history, Day(7))
+    -- 2026.12.13.04: the vendor value is only saved on days the Summary is opened, so its change
+    -- is counted from the last such day (the tile names the day when it is not yesterday).
+    local valueBase, vDay = Baseline(history, Day(1), "value")
 
     -- Characters on this account right now, to tell scanned, missing and deleted ones apart.
     local onAccount, numOnAccount = {}, GetNumCharacters()
@@ -567,16 +603,17 @@ local function Draw()
 
     -- Tiles
     -- Returns the "+12 since yesterday" text and the change itself (for its color).
-    local function vsYesterday(now, field, curName)
-        if not yesterday then return "" end
-        local before = curName and yesterday.cur and yesterday.cur[curName] or (not curName and yesterday[field])
+    local function vsYesterday(now, field, curName, base, baseDay)
+        base, baseDay = base or yesterday, baseDay or yDay
+        if not base then return "" end
+        local before = curName and base.cur and base.cur[curName] or (not curName and base[field])
         if not before then return "" end
-        return Signed(now - before) .. " since " .. SinceLabel(yDay, Day(1), "yesterday"), now - before
+        return Signed(now - before) .. " since " .. SinceLabel(baseDay, Day(1), "yesterday"), now - before
     end
     local itemsText, itemsDelta = vsYesterday(r.qty, "items")
     local goldText,  goldDelta  = vsYesterday(r.gold, nil, r.goldName)
     if LibFury:HidesGold() then goldText, goldDelta = "", nil end   -- 1.8.20: Stealth mode
-    local valueText, valueDelta = vsYesterday(r.value, "value")
+    local valueText, valueDelta = vsYesterday(r.value, "value", nil, valueBase, vDay)
     Tile(1, Num(r.qty),    "Items",           itemsText, itemsDelta)
     Tile(2, Num(r.unique), "Different items", "")
     Tile(3, Num(r.stacks), "Stacks",          "")

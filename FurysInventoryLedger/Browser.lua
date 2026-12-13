@@ -554,7 +554,7 @@ end
 local STEPS = FIL.name .. "BrowserSteps"
 local OPEN_DELAY_MS = 300     -- after the window shows, before the first step
 local STEP_MS = 30            -- between steps
-local ITEMS_PER_STEP = 1000   -- about this many items are added to the list per step
+local ITEMS_PER_STEP = 250    -- about this many items are added to the list per step (2026.12.13.04: was 1000)
 local job                     -- the refresh in progress: { build =, warm = }
 local shownRev                -- the data the rows on screen were filled from
 
@@ -759,8 +759,10 @@ local function GoldTip()
             end
         end
     end, true)
+    -- 2026.12.13.04: gold first, the rest A to Z. The old test said "gold comes before gold",
+    -- which the game's sort can refuse with an error.
     table.sort(names, function(a, b)
-        if a == gold or b == gold then return a == gold end
+        if (a == gold) ~= (b == gold) then return a == gold end
         return a < b
     end)
     local lines = {}

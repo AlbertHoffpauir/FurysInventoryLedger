@@ -51,7 +51,7 @@ Identical stacks in the same place are added together. Stolen copies get their o
   on every character and account read so far. Clear the box to go back. `/ledger find <words>` does the same in chat.
 
 - **Tiles:** total items, different items, stacks, gold, vendor value and characters scanned, with the
-  change since yesterday.
+  change since yesterday. Vendor value counts its change from the last day you opened the summary.
 - **Currencies:** every currency on characters and in the bank (account-wide ones count as bank), with the total and how much it
   changed since yesterday and over the last 7 days. Currencies update the moment they change.
 - **Where it is:** items, stacks, vendor value and share for each place (characters, companions, bank,
@@ -84,9 +84,8 @@ Changes are shown in green when they went up and in rose when they went down. Go
    zips may only hold addon files.
 3. Double-click `ExportToExcel.cmd`. It writes `ESO Inventory <date time>.csv` to your Desktop and opens it.
 
-**Keep the Excel file ready** (a setting, starts turned off): when on, the full list is saved again when you
-log out, switch characters or reload and anything you own changed, so step 1 is not needed. It about doubles the size of the addon's saved file.
-If you used the addon before 1.5.0 it is on for you, as before.
+Do step 1 each time you want a fresh file. The list is only kept in the addon's saved file for a day, so that file stays small.
+(Until 2026.12.13.02 a **Keep the Excel file ready** switch saved the list at every logout. It is gone: the button is the only way now.)
 
 **In game:** `/ledger copy` (or **Export / Copy** on the summary) opens the copy window. Click **Select All**, press Ctrl+C, paste into Excel.
 The **List** picker narrows it to this account, one character or one kind of place, and **Type** to one item type.
@@ -127,7 +126,7 @@ or open on its own with `/ledger window` or a key you bind.
 
 The gear on the summary or the copy window, Settings > Addons > Fury's Inventory Ledger, `/ledger settings`
 or `/ledgersettings`: open the summary, copy window separator (tab or comma), open the copy window, rescan now,
-Prepare the Excel file, Keep the Excel file ready, Get the Windows tools, and **Show what I own on item tooltips**
+Prepare the Excel file, Get the Windows tools, and **Show what I own on item tooltips**
 (starts turned off): one line on item tooltips such as "You own 412: Bank 200, Craft Bag 212".
 Each feature sits in its own box: click a box to open it.
 

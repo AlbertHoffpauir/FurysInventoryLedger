@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.13.05
+- **Fixed:** the inventory window stayed empty (no items, blank Account and Trait drop-downs) in 2026.12.13.04 until something you own changed. That build was never released.
+
+## 2026.12.13.04
+- **Guild banks wait for the game:** with Read guild banks on, a guild bank is read once the game says that bank has loaded. It used to be read one second after the bank opened, loaded or not.
+- **Guild bank data fixed:** every guild bank item was saved in a bulky form and marked bound by mistake. New reads are saved right, and guild banks read by earlier builds are put right at your next login, which makes the saved file smaller.
+- **A read that finds nothing new changes nothing:** when your bags, a bank, your wallet or a guild bank are read again and hold the same things, the inventory window no longer builds its whole list again, the tooltip lists stay, and the daily totals are not counted again. A change in gold or another currency no longer makes the item lists build again either.
+- **Placed furniture in small steps:** the furniture in a house of your own is read 100 pieces at a time. It used to be read in one go (a large house can hold up to 700 pieces) a few seconds after you arrived.
+- **No furniture reading while you leave a house:** if you leave within a few seconds of arriving or of moving a piece, nothing is read during the loading screen any more. That house is read on your next visit.
+- **Lighter logout:** logging out, switching characters and reloading no longer add up the vendor value of everything you own. The item count and every currency total are still saved then, as before. The vendor value is saved each time you open the summary, and its change line now counts from the last day you opened the summary and names that day.
+- **Inventory window:** its list is built in smaller steps (250 items a step, it was 1,000).
+- **Fixed:** a possible error when you hover or click the coin in the inventory window.
+
+## 2026.12.13.03
+- **The Excel file is made only when you ask for it:** the **Keep the Excel file ready** switch is gone. It rebuilt the whole list and saved it every time you logged out, switched characters or reloaded, and it about doubled the addon's saved file. Click **Prepare the Excel file** (on the summary, in Inventory Ledger settings > Windows tools, or `/ledger export`) each time you want a fresh file, then run ExportToExcel.cmd as before.
+- **If you had the switch on:** the list it kept is removed from the saved file at your next login, so the file is about half the size from then on. Nothing else changes.
+
 ## 2026.12.13.02
 - **Summary opens without the freeze:** on a character where the Summary's rows were not made ahead, opening it used to freeze the game for a second or more while about a thousand rows were made. Now the window opens at once and the rows fill in from the top over about a second. On a character that uses the Summary often it opens complete, as before.
 
