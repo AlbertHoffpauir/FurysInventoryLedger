@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026.12.13.11
+- **The inventory window's list is rebuilt:** it no longer uses the game's scrolling list. With thousands of items that list became one very tall scrolling area (about 250,000 pixels for 5,500 items). The window now has only as many rows as fit on screen; they stay in place and scrolling changes which items they show. Same rows, same hover tooltip, double-click and right-click. The scroll bar is a plain slider without the small arrow buttons, and the mouse wheel moves three rows at a time. This is aimed at the game crashes some players with large collections reported. Thanks to Dack for the pointer.
+- **Tidy (thanks to Dack):** two code clean-ups that change nothing in what the addon does.
+
+## 2026.12.13.10
+- **No more reading five minutes after a change:** the addon used to read your bags again five minutes after the first item or currency change, even while you stood still. That timed read is gone. What changed is read when an item tooltip or one of the addon's windows asks for it, and when you log out, switch character or reload.
+- **What you may notice:** nothing in normal play. If the game closes without a logout (Alt+F4, a lost connection), that character's last changes show up at its next login.
+
+## 2026.12.13.09
+- **Reads only when it is calm:** the addon no longer reads your bags, bank, craft bag or wallet while a crafting station is open, or within two seconds of an item or currency change or of a bank or storage chest opening. Those are the moments the game itself is busiest with your items, and a reading could start right in the middle of them (the tooltip line asked for one a tenth of a second after a hover, the list beside the bank in the frame the bank opened). The reading now waits and runs in small steps once things are quiet. This is aimed at the game crashes some players reported at banks and crafting stations.
+- **What you may notice:** the "You own" tooltip line can be behind while you craft and catches up two seconds after you leave the station. The list beside the bag, bank, guild bank or house storage catches up two seconds after the last item moved. Logging out, switching character and reloading still read everything at once, so nothing is lost.
+- **House storage:** a chest is read two seconds after it opens (or when it closes), not in the frame it opens, and no longer a second time at closing when nothing changed.
+
+## 2026.12.13.08
+- **Review fixes (ESOUI addon check):** the addon icon is now a compressed texture (4 KB instead of 16 KB; it looks the same). The guild store listings reader is now switched on from the addon's own load step instead of from the moment its file is read. Nothing changes in what the addon does.
+- **Needs LibFury 2026.12.12.08** (the current one). In Minion, update LibFury too.
+
+## 2026.12.13.07
+- **Companion gear counted once:** a companion's equipped gear is the same on every character, but it was saved once for each character that had that companion out, so one ring could count three times in the inventory window, the tooltip line and the summary. It is now kept once per account, and the extra copies are removed at your next login.
+
+## 2026.12.13.06
+- **Fixed:** in the inventory window, Worn (gray) in the quality drop-down could not be unticked and showed as picked next to Any quality. Gray can now be picked and unpicked like the others.
+
 ## 2026.12.13.05
 - **Fixed:** the inventory window stayed empty (no items, blank Account and Trait drop-downs) in 2026.12.13.04 until something you own changed. That build was never released.
 

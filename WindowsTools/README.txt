@@ -1,4 +1,4 @@
-Fury's Inventory Ledger - Windows Tools 1.5.0
+Fury's Inventory Ledger - Windows Tools 1.5.1
 ========================================
 
 Optional helper for the ESO addon Fury's Inventory Ledger. It runs outside the game, on Windows,
@@ -12,9 +12,10 @@ admin rights, or changes the game or the addon.
 
 Export to Excel
 ---------------
-1. In game: Settings > Addons > Fury's Inventory Ledger > Prepare the Excel file (or type /ledger export),
-   and let it reload the interface. The game only writes its saved data when it reloads or you log out.
-   If "Keep the Excel file ready" is switched on in the same settings, logging out or /reloadui is enough.
+1. In game: click Prepare the Excel file (on the summary, in Settings > Addons > Fury's Inventory Ledger >
+   Windows tools, or type /ledger export) and let it reload the interface. The game only writes its saved
+   data when it reloads or you log out. Do this each time you want a fresh file: the list is only made
+   when you ask for it, and it leaves the saved data file again a day later.
 2. Double-click ExportToExcel.cmd.
 
 ExportToExcel.cmd   Runs ExportToExcel.ps1.

@@ -16,7 +16,6 @@ local FIL = FurysInventoryLedger
 
 FIL.BROWSER_SCENE = "FurysInventoryLedgerBrowser"
 
-local ROW_TYPE   = 1
 local ROW_HEIGHT = 46
 local WHERE_MAX  = 4         -- places named on a row's second line before "+N more"
 local DOCK_GAP   = 30        -- space between the window and the game's bag panel
@@ -257,9 +256,9 @@ end
 
 -- Fills a picker with { name, value } choices. Ticks whose value is still offered stay.
 local function Fill(name, choices)
-    local list = { { id = 0, label = PICKERS[name].all } }
-    for _, choice in ipairs(choices) do list[#list + 1] = { id = choice.value, label = choice.name } end
-    choicesOf[name] = list
+    local offered = { { id = 0, label = PICKERS[name].all } }
+    for _, choice in ipairs(choices) do offered[#offered + 1] = { id = choice.value, label = choice.name } end
+    choicesOf[name] = offered
     PaintPicker(name)
 end
 
@@ -286,6 +285,10 @@ local function EnumChoices(prefix, values)
 end
 
 -- Quality names with the color the game draws them in, in words, so color is never the only sign.
+-- 2026.12.13.06: each quality's pick id is its number plus one. Gray (Worn) is number 0, the same
+-- id as "Any quality", so it could not be unticked and always showed as picked.
+local QUALITY_ID = 1
+
 local QUALITY_WORD = {
     [ITEM_DISPLAY_QUALITY_TRASH] = "gray", [ITEM_DISPLAY_QUALITY_NORMAL] = "white",
     [ITEM_DISPLAY_QUALITY_MAGIC] = "green", [ITEM_DISPLAY_QUALITY_ARCANE] = "blue",
@@ -446,12 +449,98 @@ local function SetupRow(row, data)
     row.data = data
 end
 
+-- 2026.12.13.11: the list no longer uses the game's scroll list. That one lays every item out in
+-- one tall scrolling area (5,000 items made it about 250,000 pixels high) and slides it behind a
+-- window. Here there is no scrolling area at all: only as many rows as fit the window exist,
+-- they never move, and scrolling changes which items they show. (Thanks to Dack for the pointer.)
+local BAR_W = 16
+local WHEEL_ROWS = 3
+local shown = {}          -- the items to show, filtered and sorted
+local rowControls = {}    -- the rows on screen, top to bottom
+local topIndex = 0        -- how many items are scrolled away above the first row
+local bar                 -- the scroll bar
+local settingBar = false  -- true while this file moves the scroll bar itself
+local hovered             -- the row under the mouse
+local painting = false
+
+local function RowsThatFit()
+    return zo_max(1, zo_floor(list:GetHeight() / ROW_HEIGHT))
+end
+
+local function PaintRows()
+    if painting or not list then return end
+    painting = true
+    local hoveredData = hovered and hovered.data
+    local fit = RowsThatFit()
+    for i = #rowControls + 1, fit do
+        local row = WINDOW_MANAGER:CreateControlFromVirtual(list:GetName() .. "Row" .. i, list, "FurysInventoryLedgerBrowserRow")
+        row:SetAnchor(TOPLEFT, list, TOPLEFT, 0, (i - 1) * ROW_HEIGHT)
+        row:SetAnchor(TOPRIGHT, list, TOPRIGHT, -BAR_W, (i - 1) * ROW_HEIGHT)
+        row.highlight = WINDOW_MANAGER:CreateControlFromVirtual(row:GetName() .. "Highlight", row, "ZO_ThinListHighlight")
+        row:SetHandler("OnMouseWheel", function(_, delta) FIL.BrowserWheel(delta) end)
+        rowControls[i] = row
+    end
+    local maxTop = zo_max(0, #shown - fit)
+    topIndex = zo_clamp(topIndex, 0, maxTop)
+    for i, row in ipairs(rowControls) do
+        local data = (i <= fit) and shown[topIndex + i] or nil
+        row.data = data
+        row:SetHidden(data == nil)
+        if data then SetupRow(row, data) end
+    end
+    settingBar = true
+    bar:SetHidden(maxTop == 0)
+    bar:SetMinMax(0, zo_max(1, maxTop))
+    bar:SetValue(topIndex)
+    settingBar = false
+    painting = false
+    -- the row under the mouse may show another item now
+    if hovered and hovered.data ~= hoveredData then
+        local row = hovered
+        FIL.BrowserRowExit(row)
+        if not row:IsHidden() then FIL.BrowserRowEnter(row) end
+    end
+end
+
+local function ScrollTo(index)
+    local was = topIndex
+    topIndex = zo_round(index)
+    PaintRows()
+    return topIndex ~= was
+end
+
+function FIL.BrowserWheel(delta)
+    if delta ~= 0 then ScrollTo(topIndex - (delta > 0 and WHEEL_ROWS or -WHEEL_ROWS)) end
+end
+
+local function MakeList()
+    list = win:GetNamedChild("List")
+    list:SetMouseEnabled(true)
+    list:SetHandler("OnMouseWheel", function(_, delta) FIL.BrowserWheel(delta) end)
+    bar = WINDOW_MANAGER:CreateControl(list:GetName() .. "Bar", list, CT_SLIDER)
+    bar:SetAnchor(TOPRIGHT, list, TOPRIGHT, 0, 0)
+    bar:SetAnchor(BOTTOMRIGHT, list, BOTTOMRIGHT, 0, 0)
+    bar:SetWidth(BAR_W)
+    bar:SetMouseEnabled(true)
+    bar:SetOrientation(ORIENTATION_VERTICAL)
+    bar:SetThumbTexture("EsoUI/Art/Miscellaneous/scrollbox_elevator.dds",
+        "EsoUI/Art/Miscellaneous/scrollbox_elevator_disabled.dds", nil, BAR_W, 32)
+    bar:SetValueStep(1)
+    bar:SetMinMax(0, 1)
+    bar:SetHandler("OnValueChanged", function(_, value)
+        if not settingBar then ScrollTo(value) end
+    end)
+    bar:SetHandler("OnMouseWheel", function(_, delta) FIL.BrowserWheel(delta) end)
+    -- the window was resized, or sits beside a game window of another height
+    list:SetHandler("OnRectHeightChanged", function() PaintRows() end)
+end
+
 local function Matches(entry, f)
     local info = entry.info
     if f.types and not f.types[info.cat] then return false end
     if f.slot and not f.slot[info.equip] then return false end
     if f.weight and not f.weight[info.armor] then return false end
-    if f.quality and not f.quality[info.quality] then return false end
+    if f.quality and not f.quality[info.quality + QUALITY_ID] then return false end
     if f.trait and not (info.traitName and f.trait[info.traitName]) then return false end
     if f.find then
         local inSet = info.lowSet ~= "" and info.lowSet:find(f.find, 1, true)
@@ -567,7 +656,11 @@ local function Step()
     if not built or not job or not (open or job.warm) then StopSteps() return end
     if not open and IsUnitInCombat("player") then return end   -- made ahead: never in a fight
     -- 1. what changed since the last read, one part per step
-    if FIL.HasPending() then FIL.FlushOnePart() return end
+    -- 2026.12.13.09: only when it is calm (two seconds after the last item change)
+    if FIL.HasPending() then
+        if FIL.Calm() then FIL.FlushOnePart() end
+        return
+    end
     -- 2. the list of everything
     if not entries or entriesRev ~= FIL.dataRev then
         local b = job.build
@@ -641,12 +734,8 @@ function FIL.RefreshBrowser()
         end
     end
     SortRows(rows)
-    local data = ZO_ScrollList_GetDataList(list)
-    ZO_ScrollList_Clear(list)
-    for _, r in ipairs(rows) do
-        data[#data + 1] = ZO_ScrollList_CreateDataEntry(ROW_TYPE, r)
-    end
-    ZO_ScrollList_Commit(list)
+    shown = rows
+    PaintRows()   -- 2026.12.13.11: fixed rows, no scrolling area (see PaintRows)
     win:GetNamedChild("Showing"):SetText(ShowingText(f))
     win:GetNamedChild("Footer"):SetText(zo_strformat("<<1>> items, <<2>> pieces.  Double-click: link in chat.  Right-click: more.",
         ZO_CommaDelimitNumber(#rows), ZO_CommaDelimitNumber(pieces)))
@@ -698,7 +787,8 @@ local function ChatLink(link)
 end
 
 function FIL.BrowserRowEnter(row)
-    ZO_ScrollList_MouseEnter(list, row)
+    hovered = row
+    if row.highlight then row.highlight:SetAlpha(1) end
     local data = row.data
     if not data then return end
     local link = data.entry.link
@@ -713,7 +803,8 @@ function FIL.BrowserRowEnter(row)
 end
 
 function FIL.BrowserRowExit(row)
-    ZO_ScrollList_MouseExit(list, row)
+    if hovered == row then hovered = nil end
+    if row.highlight then row.highlight:SetAlpha(0) end
     ClearTooltip(ItemTooltip)
     FIL.Theme.HideTip()
 end
@@ -901,9 +992,7 @@ local function Build()
     T.CloseTip(win:GetNamedChild("Close"))
     T.Resizable(win, { minW = MIN_W, minH = MIN_H, save = SaveSpot, moved = SaveSpot })
 
-    list = win:GetNamedChild("List")
-    ZO_ScrollList_AddDataType(list, ROW_TYPE, "FurysInventoryLedgerBrowserRow", ROW_HEIGHT, SetupRow)
-    ZO_ScrollList_EnableHighlight(list, "ZO_ThinListHighlight")
+    MakeList()
 
     -- 2026.12.11.01: the six pickers are Fury drop-downs (tick several), and stay as you left them.
     local settings = FIL.GetSettings()
@@ -913,6 +1002,17 @@ local function Build()
         if picks[name] == nil then picks[name] = 0 end
         MakePicker(name)
     end
+    -- 2026.12.13.06: quality picks saved by earlier builds move to the new ids, once
+    if not settings.qualityIds then
+        if type(picks.Quality) == "table" then
+            local moved = {}
+            for q in pairs(picks.Quality) do moved[q + QUALITY_ID] = true end
+            picks.Quality = next(moved) and moved or 0
+        elseif type(picks.Quality) == "number" and picks.Quality ~= 0 then
+            picks.Quality = picks.Quality + QUALITY_ID
+        end
+        settings.qualityIds = true
+    end
     FillPlaces()
     local slots = EnumChoices("SI_EQUIPTYPE", SLOTS)
     table.sort(slots, function(a, b) return a.name < b.name end)
@@ -920,7 +1020,7 @@ local function Build()
     Fill("Weight", EnumChoices("SI_ARMORTYPE", { ARMORTYPE_LIGHT, ARMORTYPE_MEDIUM, ARMORTYPE_HEAVY }))
     local qualities = {}
     for q = ITEM_DISPLAY_QUALITY_TRASH, ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE do
-        qualities[#qualities + 1] = { name = GetString("SI_ITEMDISPLAYQUALITY", q) .. " (" .. (QUALITY_WORD[q] or "") .. ")", value = q }
+        qualities[#qualities + 1] = { name = GetString("SI_ITEMDISPLAYQUALITY", q) .. " (" .. (QUALITY_WORD[q] or "") .. ")", value = q + QUALITY_ID }
     end
     Fill("Quality", qualities)
     T.Tip(win:GetNamedChild("Gold"), GoldTip)

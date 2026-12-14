@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.13.05"
+FIL.version = "2026.12.13.11"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -248,9 +248,12 @@ local function ScanCharacterBags()
     if HasActiveCompanion() then
         local defId = GetActiveCompanionDefId()
         local compName = zo_strformat("<<1>>", GetCompanionName(defId))
-        c = NewContainer(name, "Companion", compName .. " (equipped)")
+        -- 2026.12.13.07: a companion's gear is the same on every character of the account, so it is
+        -- kept once per account (it was kept once per character that had the companion out, and
+        -- one ring counted once for each of them).
+        c = NewContainer(ACCOUNT_OWNER, "Companion", compName .. " (equipped)")
         ReadBag(c, BAG_COMPANION_WORN)
-        Store(charRec.containers, "companion_" .. defId, c)
+        Store(acct.shared, "companion_" .. defId, c)
     end
 end
 
@@ -315,7 +318,8 @@ local guildBankReady = false
 local function OnGuildBankChanged()
     EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
     if not guildBankReady then return end
-    EVENT_MANAGER:RegisterForUpdate(GUILD_BANK_NAME, 1000, function()
+    -- 2026.12.13.09: two seconds after the last change (it was one)
+    EVENT_MANAGER:RegisterForUpdate(GUILD_BANK_NAME, 2000, function()
         EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
         if guildBankReady then ScanGuildBank() end
     end)
@@ -547,6 +551,20 @@ local function HasPending()
     return next(pending) ~= nil
 end
 
+-- 2026.12.13.09: read only when it is calm. While you play, nothing is read at a crafting
+-- station, in a fight, or within two seconds of the last item or currency change. The game is
+-- busy with your bags at exactly those moments (crafting, a run of deposits, selling), and that
+-- is when a reading used to start. The readings wait and run once things are quiet.
+local CALM_MS = 2000
+local lastChangeMs = 0
+local function Touch() lastChangeMs = GetGameTimeMilliseconds() end
+local function AtStation() return GetCraftingInteractionType() ~= CRAFTING_TYPE_INVALID end
+local function Calm()
+    if IsUnitInCombat("player") or AtStation() then return false end
+    return GetGameTimeMilliseconds() - lastChangeMs >= CALM_MS
+end
+FIL.Calm = Calm
+
 -- 2026.12.13.01: the timer of the reading in parts (FlushInParts below)
 local FLUSH_STEPS = FIL.name .. "FlushSteps"
 local FLUSH_STEP_MS = 100
@@ -609,7 +627,7 @@ end
 -- in a fight. For the readings nobody is waiting on: the one five minutes after a change, and
 -- the one an item tooltip asks for (the tooltip itself no longer reads anything).
 local function FlushStep()
-    if IsUnitInCombat("player") then return end
+    if not Calm() then return end   -- 2026.12.13.09: the timer stays and tries again
     if not FlushOnePart() then
         EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
         flushing = false
@@ -633,6 +651,7 @@ function FIL.FlushSoon() FlushInParts(FLUSH_STEP_MS) end
 local STEP_ORDER = { "bank", "char", "craft", "storageAll" }
 
 local function ReadOnePart()
+    if not Calm() then return end   -- 2026.12.13.09: tries again half a second later
     for _, what in ipairs(STEP_ORDER) do
         if pending[what] then
             pending[what] = nil
@@ -671,9 +690,14 @@ local function QuietRead()
     FlushInParts()   -- 2026.12.13.01: a part at a time (it was everything in one frame)
 end
 
+-- 2026.12.13.10: the five-minute read is switched off (QUIET_READ_ON). Crashes came about five
+-- minutes after an item change while the player stood still, which is when this timer ran.
+-- What changed is read when a tooltip or a Ledger window asks, and on the way out of the game.
+local QUIET_READ_ON = false
 local function Mark(what)
     pending[what] = true
-    if not quietArmed then
+    Touch()   -- 2026.12.13.09
+    if QUIET_READ_ON and not quietArmed then
         quietArmed = true
         EVENT_MANAGER:RegisterForUpdate(FIL.name .. "Quiet", QUIET_READ_MS, QuietRead)
     end
@@ -708,7 +732,9 @@ end
 local function OnOpenBank(_, bankBag)
     if bankBag == BAG_FURNITURE_VAULT or IsHouseBankBag(bankBag) then
         openStorageBag = bankBag
-        ScanStorageBag(bankBag)
+        -- 2026.12.13.09: noted here and read two seconds later by the calm reader (or when the
+        -- chest closes), not in the frame the chest opens
+        Mark("storage")
     else
         Mark("bank")
     end
@@ -716,7 +742,7 @@ end
 
 local function OnCloseBank()
     if openStorageBag then
-        ScanStorageBag(openStorageBag)
+        if pending.storage then ScanStorageBag(openStorageBag) end   -- 2026.12.13.09: only when not read yet
         openStorageBag = nil
         pending.storage = nil
     end
@@ -879,13 +905,13 @@ local function BuildRows()
     for _, entry in ipairs(SortedContainers()) do
         for _, r in ipairs(entry.rows) do
             if not (stealth and FIL.Theme.HiddenAccount(r[1])) then
+                local row = r
                 if gold and r[8] == "Currency" and r[5] == gold then
-                    local copy = {}
-                    for i = 1, #r do copy[i] = r[i] end
-                    copy[6] = LibFury.MASK
-                    r = copy
+                    row = {}
+                    for i = 1, #r do row[i] = r[i] end
+                    row[6] = LibFury.MASK
                 end
-                rows[#rows + 1] = r
+                rows[#rows + 1] = row
             end
         end
     end
@@ -1596,7 +1622,9 @@ function FIL.ShowTime(ts)
     if not ts then return "" end
     return FIL.Theme.DateTime(ts)
 end
-FIL.FlushPending  = FlushPending
+-- 2026.12.13.09: the other files ask through this. At a crafting station it reads nothing and
+-- they show what was known. Leaving the game (SaveBeforeExit) still reads everything.
+FIL.FlushPending  = function() if not AtStation() then FlushPending() end end
 FIL.FlushOnePart  = FlushOnePart
 FIL.HasPending    = HasPending
 FIL.Msg           = Msg
@@ -1637,6 +1665,23 @@ local function OnLoaded(_, addonName)
             if not cont.p and cont.items then
                 for _, it in ipairs(cont.items) do it.b = nil end
                 Seal(cont)
+            end
+        end
+    end
+    -- 2026.12.13.07: companion gear saved per character by earlier builds moves to the account, once:
+    -- the newest copy of each companion is kept, the others are dropped.
+    for _, a in pairs(SV.accounts or {}) do
+        a.shared = a.shared or {}
+        for _, ch in pairs(a.chars or {}) do
+            for key, cont in pairs(ch.containers or {}) do
+                if key:find("^companion_") then
+                    local have = a.shared[key]
+                    if not have or (cont.updated or 0) > (have.updated or 0) then
+                        cont.owner = ACCOUNT_OWNER
+                        a.shared[key] = cont
+                    end
+                    ch.containers[key] = nil
+                end
             end
         end
     end
