@@ -4,6 +4,7 @@
 [LIST]
 [*][COLOR="#B4B0D8"]Inventory Ledger's inventory window and tooltip are modeled on [B]Inventory Insight[/B] by manavortex, AssemblerManiac and Sharlikran. Inventory Insight is a perfect addon, only lacking the multi-account support I needed, and one of my top three favorite addons. I recreated these parts only for that support. All code is my own.[/COLOR]
 [*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
+[*][COLOR="#B4B0D8"]Background work runs on [B]LibAsync[/B] by votan, Sharlikran and Dack.[/COLOR]
 [*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
 [*][COLOR="#B4B0D8"]License: free to use and share for noncommercial purposes ([URL="https://polyformproject.org/licenses/noncommercial/1.0.0"]PolyForm Noncommercial 1.0.0[/URL]). Selling it, or any other commercial use, needs a separate license from me: send me a private message here on ESOUI.[/COLOR]
 [/LIST][/QUOTE]
@@ -21,12 +22,12 @@ You don't need to read this whole page to get going. On a new install, the Start
 [*]The ledger needs nothing turned on. One extra is tagged (suggested): a line on item tooltips that shows how many you own and where. It is your own click.
 [*]The steps: item tooltips, what to visit once so the list is complete (house coffers, the Furniture Vault, your houses), how to use the summary, and getting it into Excel.
 [*]The last step shows what is on, and has [B]How the ledger works[/B], one page on the whole addon.
-[*]Already using it? Click [B]Start here[/B] on the summary, or type [FONT="Courier New"][B]/ledger start[/B][/FONT].
+[*]Already using it? Click [B]Start here[/B] on the summary, or type [FONT="Courier New"][B]/fledger start[/B][/FONT].
 [/LIST][/QUOTE]
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Get your data out of the game[/B][/COLOR][/SIZE]
 ESO gives you no list of what you own. Here, the [B]copy window[/B] puts every item on every character, in the bank, craft bag, coffers, Furniture Vault and houses into text that pastes straight into Excel columns, and the [B]Excel export[/B] writes it all to one CSV with 24 columns.[/QUOTE]
 [LIST]
-[*][COLOR="#A08CFF"][B]Nothing to switch on.[/B][/COLOR]  It reads quietly in the background and never opens a window unless you ask (the Start here guide comes up once, with the first summary you open). The only chat line it posts by itself is a one-time welcome on a new install, pointing you to [FONT="Courier New"][B]/ledger[/B][/FONT].
+[*][COLOR="#A08CFF"][B]Nothing to switch on.[/B][/COLOR]  It reads quietly in the background and never opens a window unless you ask (the Start here guide comes up once, with the first summary you open). The only chat line it posts by itself is a one-time welcome on a new install, pointing you to [FONT="Courier New"][B]/fledger[/B][/FONT].
 [*][COLOR="#A08CFF"][B]Read only.[/B][/COLOR]  It never moves, sells or changes an item. It only reads what the game shows you.
 [*][COLOR="#A08CFF"][B]Your data stays home.[/B][/COLOR]  Saved per account and megaserver on your PC. Nothing leaves it.
 [/LIST]
@@ -34,6 +35,7 @@ ESO gives you no list of what you own. Here, the [B]copy window[/B] puts every i
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you). Without it, this addon will not load.
 [B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.12.08 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), a library by votan, Sharlikran and Dack. It spreads the addon's background work over frames, as much each frame as your computer has room for. In Minion, search for LibAsync (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] shows this addon's counts on its strip and a card in its window.
 
@@ -49,10 +51,10 @@ ESO gives you no list of what you own. Here, the [B]copy window[/B] puts every i
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Getting started[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
-[*]Install [B]LibAddonMenu-2.0[/B] and [B]LibFury[/B] (see Requires above).
+[*]Install [B]LibAddonMenu-2.0[/B], [B]LibFury[/B] and [B]LibAsync[/B] (see Requires above).
 [*]Log in on each character once. Open each house coffer and the Furniture Vault once, and visit the houses you own. The summary page lists what is [B]Still to read[/B], so you do not have to remember.
-[*]Type [FONT="Courier New"][B]/ledger[/B][/FONT] for the summary, or bind a key under Controls > Addon Keybinds > Fury's Inventory Ledger.
-[*]The first time, a short [B]Start here[/B] guide opens with the summary: item tooltips, filling the list and getting it into Excel, with the real settings in it. The Start here button on the summary (or [FONT="Courier New"][B]/ledger start[/B][/FONT]) brings it back, and its last step has [B]How the ledger works[/B], one page on the whole addon (also [FONT="Courier New"][B]/ledger guide[/B][/FONT]).
+[*]Type [FONT="Courier New"][B]/fledger[/B][/FONT] for the summary, or bind a key under Controls > Addon Keybinds > Fury's Inventory Ledger.
+[*]The first time, a short [B]Start here[/B] guide opens with the summary: item tooltips, filling the list and getting it into Excel, with the real settings in it. The Start here button on the summary (or [FONT="Courier New"][B]/fledger start[/B][/FONT]) brings it back, and its last step has [B]How the ledger works[/B], one page on the whole addon (also [FONT="Courier New"][B]/fledger guide[/B][/FONT]).
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What it lists[/B][/COLOR][/FONT][/SIZE]
@@ -74,7 +76,7 @@ ESO gives you no list of what you own. Here, the [B]copy window[/B] puts every i
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Inventory window[/B][/COLOR][/FONT][/SIZE]
-[COLOR="#B4B0D8"][I][FONT="Courier New"][B]/ledger window[/B][/FONT][/I][/COLOR]
+[COLOR="#B4B0D8"][I][FONT="Courier New"][B]/fledger window[/B][/FONT][/I][/COLOR]
 A list of every item you own on every account, in the style of Inventory Insight. It can sit beside the bag, the bank, the guild bank and house storage (each starts turned off: Inventory Ledger settings > Inventory window), or open on its own.
 [LIST]
 [*][B]Account and Place:[/B] pick accounts and places (bag, worn, companion, bank, craft bag, storage, vault, placed).
@@ -89,9 +91,9 @@ A list of every item you own on every account, in the style of Inventory Insight
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Summary page[/B][/COLOR][/FONT][/SIZE]
-[COLOR="#B4B0D8"][I][FONT="Courier New"][B]/ledger[/B][/FONT][/I][/COLOR]
+[COLOR="#B4B0D8"][I][FONT="Courier New"][B]/fledger[/B][/FONT][/I][/COLOR]
 [LIST]
-[*][B]Find:[/B] type part of an item or set name in the Find box to see how many you own and where, on every character and account read so far. Clear the box to go back. [FONT="Courier New"][B]/ledger find <words>[/B][/FONT] does the same in chat.
+[*][B]Find:[/B] type part of an item or set name in the Find box to see how many you own and where, on every character and account read so far. Clear the box to go back. [FONT="Courier New"][B]/fledger find <words>[/B][/FONT] does the same in chat.
 [*][B]Tiles:[/B] total items, different items, stacks, gold, vendor value and characters read, with the change since yesterday. Vendor value counts its change from the last day you opened the summary.
 [*][B]Currencies:[/B] every currency on characters and in the bank (account-wide ones count as bank), with the total and how much it changed since yesterday and over the last 7 days. Currencies update the moment they change.
 [*][B]Where it is:[/B] items, stacks, vendor value and share for each place: characters, companions, bank, craft bag, house storage, Furniture Vault and placed furniture.
@@ -106,7 +108,7 @@ A list of every item you own on every account, in the style of Inventory Insight
 The change columns compare against a total saved once a day (at logout, reload, zoning and when you open the summary), so they fill in from your second day. If there is no total from exactly yesterday or 7 days ago, the heading shows the date it compares to instead. Totals are kept for 120 days. Rises show in green, drops in rose, and gold in gold with the game's coin icon.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Copy window[/B][/COLOR][/FONT][/SIZE]
-[COLOR="#B4B0D8"][I][FONT="Courier New"][B]/ledger copy[/B][/FONT], or Export / Copy on the summary[/I][/COLOR]
+[COLOR="#B4B0D8"][I][FONT="Courier New"][B]/fledger copy[/B][/FONT], or Export / Copy on the summary[/I][/COLOR]
 [LIST]
 [*]Click [B]Select All[/B], press Ctrl+C, and paste into Excel. It is copied with tabs between the columns, so it pastes straight into columns (on screen the tabs are shown as | marks, which are not copied).
 [*]The [B]List[/B] picker narrows it to this account, one character or one kind of place, and [B]Type[/B] to one item type.
@@ -117,8 +119,8 @@ The change columns compare against a total saved once a day (at logout, reload, 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Export to Excel[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Windows, separate download. The addon works fully in game without it.[/I][/COLOR]
 [LIST=1]
-[*]In game, click [B]Prepare the Excel file[/B] on the summary or under [FONT="Courier New"][B]/ledger settings[/B][/FONT] (or type [FONT="Courier New"][B]/ledger export[/B][/FONT]). It builds the full list and asks before it reloads the interface, because the game only writes its saved data when it reloads or you log out.
-[*]Download the [B][URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/raw/main/downloads/FurysInventoryLedger-WindowsTools-1.5.1.zip"]Windows tools zip[/URL][/B] and unzip it anywhere, for example Documents\Elder Scrolls Online. It is a separate download because ESOUI addon zips may only hold addon files. In game, the [B]Get the Windows tools[/B] button under [FONT="Courier New"][B]/ledger settings[/B][/FONT] (or [FONT="Courier New"][B]/ledger tools[/B][/FONT]) opens the download page in your browser.
+[*]In game, click [B]Prepare the Excel file[/B] on the summary or under [FONT="Courier New"][B]/fledger settings[/B][/FONT] (or type [FONT="Courier New"][B]/fledger export[/B][/FONT]). It builds the full list and asks before it reloads the interface, because the game only writes its saved data when it reloads or you log out.
+[*]Download the [B][URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/raw/main/downloads/FurysInventoryLedger-WindowsTools-1.5.1.zip"]Windows tools zip[/URL][/B] and unzip it anywhere, for example Documents\Elder Scrolls Online. It is a separate download because ESOUI addon zips may only hold addon files. In game, the [B]Get the Windows tools[/B] button under [FONT="Courier New"][B]/fledger settings[/B][/FONT] (or [FONT="Courier New"][B]/fledger tools[/B][/FONT]) opens the download page in your browser.
 [*]Double-click [B]ExportToExcel.cmd[/B]. It writes [B]ESO Inventory <date time>.csv[/B] to your Desktop and opens it.
 [/LIST]
 Do step 1 each time you want a fresh file. The list only stays in the addon's saved file for a day, so that file stays small.
@@ -132,22 +134,22 @@ The .cmd and .ps1 files in the Windows tools zip are plain-text scripts (batch a
 Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Settings, commands and keys[/B][/COLOR][/FONT][/SIZE]
-[B]Settings:[/B] the gear on the summary or the copy window, Settings > Addons > Fury's Inventory Ledger, or [FONT="Courier New"][B]/ledger settings[/B][/FONT]. Open the summary, pick the copy window separator (tab or comma), open the copy window, rescan now, prepare the Excel file, or show what you own on item tooltips (one line such as "You own 412: Bank 200, Craft Bag 212"; starts turned off).
+[B]Settings:[/B] the gear on the summary or the copy window, Settings > Addons > Fury's Inventory Ledger, or [FONT="Courier New"][B]/fledger settings[/B][/FONT]. Open the summary, pick the copy window separator (tab or comma), open the copy window, rescan now, prepare the Excel file, or show what you own on item tooltips (one line such as "You own 412: Bank 200, Craft Bag 212"; starts turned off).
 [B]Keys:[/B] Controls > Addon Keybinds > Fury's Inventory Ledger has "Open/close the summary" and "Open/close the copy window" and "Open/close the inventory window". All start unbound.
 [LIST]
-[*][FONT="Courier New"][B]/ledger[/B][/FONT] open the summary
-[*][FONT="Courier New"][B]/ledger start[/B][/FONT] the Start here guide: the first setup, one step at a time
-[*][FONT="Courier New"][B]/ledger guide[/B][/FONT] how the ledger works, in one page
-[*][FONT="Courier New"][B]/ledger window[/B][/FONT] the inventory window
-[*][FONT="Courier New"][B]/ledger find <words>[/B][/FONT] where an item or set is, across every character and account
-[*][FONT="Courier New"][B]/ledger copy[/B][/FONT] open the copy window
-[*][FONT="Courier New"][B]/ledger export[/B][/FONT] prepare the full Excel file for the Windows tools (asks before it reloads)
-[*][FONT="Courier New"][B]/ledger scan[/B][/FONT] read everything that can be read right now
-[*][FONT="Courier New"][B]/ledger chars[/B][/FONT] characters scanned so far, and the ones still missing
-[*][FONT="Courier New"][B]/ledger forget <name>[/B][/FONT] remove a deleted character
-[*][FONT="Courier New"][B]/ledger sep tab[/B][/FONT] | [FONT="Courier New"][B]comma[/B][/FONT] separator for the copy window
-[*][FONT="Courier New"][B]/ledger settings[/B][/FONT] the settings page
-[*][FONT="Courier New"][B]/ledger tools[/B][/FONT] opens the Windows tools download page in your browser
+[*][FONT="Courier New"][B]/fledger[/B][/FONT] open the summary
+[*][FONT="Courier New"][B]/fledger start[/B][/FONT] the Start here guide: the first setup, one step at a time
+[*][FONT="Courier New"][B]/fledger guide[/B][/FONT] how the ledger works, in one page
+[*][FONT="Courier New"][B]/fledger window[/B][/FONT] the inventory window
+[*][FONT="Courier New"][B]/fledger find <words>[/B][/FONT] where an item or set is, across every character and account
+[*][FONT="Courier New"][B]/fledger copy[/B][/FONT] open the copy window
+[*][FONT="Courier New"][B]/fledger export[/B][/FONT] prepare the full Excel file for the Windows tools (asks before it reloads)
+[*][FONT="Courier New"][B]/fledger scan[/B][/FONT] read everything that can be read right now
+[*][FONT="Courier New"][B]/fledger chars[/B][/FONT] characters scanned so far, and the ones still missing
+[*][FONT="Courier New"][B]/fledger forget <name>[/B][/FONT] remove a deleted character
+[*][FONT="Courier New"][B]/fledger sep tab[/B][/FONT] | [FONT="Courier New"][B]comma[/B][/FONT] separator for the copy window
+[*][FONT="Courier New"][B]/fledger settings[/B][/FONT] the settings page
+[*][FONT="Courier New"][B]/fledger tools[/B][/FONT] opens the Windows tools download page in your browser
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Questions[/B][/COLOR][/FONT][/SIZE]

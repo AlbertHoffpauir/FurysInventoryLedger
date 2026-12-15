@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.13.11"
+FIL.version = "2026.12.13.13"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -22,8 +22,7 @@ local ACCOUNT_OWNER = "(Account)"
 local ROW_MARKER    = "FIL|"     -- prefix on each saved export row, so the PowerShell exporter can find them
 local PAGE_CHARS    = 28000      -- in-game copy window page size (the edit box tops out around 32k)
 local HOUSE_DELAY_MS = 4000      -- give placed furniture time to load after zoning into a house
-local STEP_MS = 500              -- 1.8.1: the login read does one part, then waits this long before the next
-local FIRST_STEP_MS = 2000       -- and starts this long after the loading screen
+local FIRST_STEP_MS = 2000       -- 1.8.1: the login read starts this long after the loading screen
 
 local TAG = "|cA08CFF"   -- Fury Night violet (LibFury)
 local function Msg(text, ...)
@@ -33,6 +32,13 @@ end
 local function Help(text)
     FIL.Theme.Chat(text)
 end
+
+-- 2026.12.13.12: LibAsync (a required library) runs every piece of work nobody is waiting on:
+-- the readings of your bags, the inventory window's list, the Summary's rows, the tooltip
+-- lists. The work is cut into very small steps (one bag slot, one item, one row), and LibAsync
+-- runs as many steps each frame as this computer's frame time has room for. Before, each of
+-- them had its own timer and a fixed amount per turn, sized for a slow computer.
+local async = LibAsync
 
 local SV         -- whole saved-variable table
 local acct       -- this account+server's data
@@ -98,9 +104,22 @@ end
 -- them. cont.items is then left as an empty list, so a build from before 1.5.1 finds
 -- nothing there instead of failing. Readers always go through FIL.Items(cont).
 ------------------------------------------------------------------------------
-local unpacked = setmetatable({}, { __mode = "k" })   -- container -> its items as tables, this session only
+-- 2026.12.13.12: these three were weak tables (the game's memory cleaner emptied them by itself
+-- some time after a container was gone). They are plain tables now, and Drop empties them at the
+-- moment a container is replaced or thrown away. Nothing in the game's own code uses weak tables.
+local unpacked = {}   -- container -> its items as tables, this session only
 -- 1.8.0: each container's rows for the copy window and the Excel list (see ContainerRows)
-local rowCache = setmetatable({}, { __mode = "k" })   -- container -> { acct, rows, lines }
+local rowCache = {}   -- container -> { acct, rows, lines }
+local idLists = {}    -- container -> { [item ID] = quantity }, for the tooltip line (Features.lua)
+FIL.idLists = idLists
+
+-- A container that is no longer kept: forget everything remembered for it.
+local function Drop(cont)
+    if not cont then return end
+    unpacked[cont] = nil
+    rowCache[cont] = nil
+    idLists[cont] = nil
+end
 
 local function PackItem(it)
     if it.l then
@@ -176,9 +195,11 @@ local function Store(tbl, key, cont, walletOnly)
     if SameContents(old, cont) then
         old.updated, old.size, old.used = cont.updated, cont.size, cont.used
         rowCache[old] = nil   -- its copy window rows carry the time of the read
+        Drop(cont)            -- 2026.12.13.12: the new copy is thrown away
         return
     end
     exportDirty = true
+    Drop(old)                 -- 2026.12.13.12: the old copy is replaced
     tbl[key] = cont
     Changed(walletOnly)
 end
@@ -197,28 +218,45 @@ local function AddItem(cont, index, link, qty, bound, stolen)
     end
 end
 
--- Reads a real bag into a container record.
-local function ReadBag(cont, bagId, index)
-    index = index or {}
-    local function readSlot(slot)
-        local link = GetItemLink(bagId, slot, LINK_STYLE_DEFAULT)
-        if link ~= "" then
-            local stack = GetSlotStackSize(bagId, slot)
-            AddItem(cont, index, link, stack, IsItemBound(bagId, slot), IsItemStolen(bagId, slot))
-        end
+-- Reads one slot of a real bag into a container record.
+local function ReadSlot(cont, index, bagId, slot)
+    local link = GetItemLink(bagId, slot, LINK_STYLE_DEFAULT)
+    if link ~= "" then
+        local stack = GetSlotStackSize(bagId, slot)
+        AddItem(cont, index, link, stack, IsItemBound(bagId, slot), IsItemStolen(bagId, slot))
     end
+end
+
+------------------------------------------------------------------------------
+-- 2026.12.13.12: a reading is a list of steps. A step is a function that does one small thing
+-- (reads one bag slot or one furniture piece, puts one finished container in place) and answers
+-- true once it has nothing left to do. RunAll does a whole list here and now, for the moments
+-- something needs the data at once (logout, the copy window, /ledger scan). The reader further
+-- down hands the same steps to LibAsync one at a time.
+------------------------------------------------------------------------------
+local function RunAll(steps)
+    for _, step in ipairs(steps) do
+        while not step() do end
+    end
+end
+
+-- The step that reads a real bag into a container record, one slot per call.
+local function BagStep(cont, bagId, index)
     if bagId == BAG_VIRTUAL then
-        local slot = GetNextVirtualBagSlotId(nil)
-        while slot do
-            readSlot(slot)
-            slot = GetNextVirtualBagSlotId(slot)
-        end
-    else
-        for slot = 0, GetBagSize(bagId) - 1 do
-            readSlot(slot)
+        local last
+        return function()
+            last = GetNextVirtualBagSlotId(last)
+            if not last then return true end
+            ReadSlot(cont, index, bagId, last)
         end
     end
-    return index
+    local slot, size = 0, nil
+    return function()
+        size = size or GetBagSize(bagId)
+        if slot >= size then return true end
+        ReadSlot(cont, index, bagId, slot)
+        slot = slot + 1
+    end
 end
 
 local function CollectibleLabel(collectibleId)
@@ -234,16 +272,22 @@ end
 ------------------------------------------------------------------------------
 -- Scanners
 ------------------------------------------------------------------------------
-local function ScanCharacterBags()
+local function CharSteps(steps)
     local name = charRec.name
-    local c = NewContainer(name, "Character", "Backpack")
-    ReadBag(c, BAG_BACKPACK)
-    c.size, c.used = GetBagSize(BAG_BACKPACK), GetNumBagUsedSlots(BAG_BACKPACK)
-    Store(charRec.containers, "backpack", c)
+    local bag = NewContainer(name, "Character", "Backpack")
+    steps[#steps + 1] = BagStep(bag, BAG_BACKPACK, {})
+    steps[#steps + 1] = function()
+        bag.size, bag.used = GetBagSize(BAG_BACKPACK), GetNumBagUsedSlots(BAG_BACKPACK)
+        Store(charRec.containers, "backpack", bag)
+        return true
+    end
 
-    c = NewContainer(name, "Character", "Equipped")
-    ReadBag(c, BAG_WORN)
-    Store(charRec.containers, "worn", c)
+    local worn = NewContainer(name, "Character", "Equipped")
+    steps[#steps + 1] = BagStep(worn, BAG_WORN, {})
+    steps[#steps + 1] = function()
+        Store(charRec.containers, "worn", worn)
+        return true
+    end
 
     if HasActiveCompanion() then
         local defId = GetActiveCompanionDefId()
@@ -251,58 +295,92 @@ local function ScanCharacterBags()
         -- 2026.12.13.07: a companion's gear is the same on every character of the account, so it is
         -- kept once per account (it was kept once per character that had the companion out, and
         -- one ring counted once for each of them).
-        c = NewContainer(ACCOUNT_OWNER, "Companion", compName .. " (equipped)")
-        ReadBag(c, BAG_COMPANION_WORN)
-        Store(acct.shared, "companion_" .. defId, c)
+        local comp = NewContainer(ACCOUNT_OWNER, "Companion", compName .. " (equipped)")
+        steps[#steps + 1] = BagStep(comp, BAG_COMPANION_WORN, {})
+        steps[#steps + 1] = function()
+            Store(acct.shared, "companion_" .. defId, comp)
+            return true
+        end
     end
+    return steps
 end
 
-local function ScanBank()
+local function ScanCharacterBags() RunAll(CharSteps({})) end
+
+local function BankSteps(steps)
     local c = NewContainer(ACCOUNT_OWNER, "Bank", "Bank")
-    local index = ReadBag(c, BAG_BANK)
-    ReadBag(c, BAG_SUBSCRIBER_BANK, index)
-    c.size = GetBagUseableSize(BAG_BANK) + GetBagUseableSize(BAG_SUBSCRIBER_BANK)
-    c.used = GetNumBagUsedSlots(BAG_BANK) + GetNumBagUsedSlots(BAG_SUBSCRIBER_BANK)
-    Store(acct.shared, "bank", c)
+    local index = {}
+    steps[#steps + 1] = BagStep(c, BAG_BANK, index)
+    steps[#steps + 1] = BagStep(c, BAG_SUBSCRIBER_BANK, index)
+    steps[#steps + 1] = function()
+        c.size = GetBagUseableSize(BAG_BANK) + GetBagUseableSize(BAG_SUBSCRIBER_BANK)
+        c.used = GetNumBagUsedSlots(BAG_BANK) + GetNumBagUsedSlots(BAG_SUBSCRIBER_BANK)
+        Store(acct.shared, "bank", c)
+        return true
+    end
+    return steps
 end
+
+local function ScanBank() RunAll(BankSteps({})) end
 
 -- 2026.12.08.14: guild banks (opt-in, Inventory Ledger settings > Inventory window). Read when you
 -- open one, kept in acct.guild by guild id, apart from what you own: the summary, Find, tooltips
 -- and the Excel file never see them, only the inventory window does. A guild bank is the same for
 -- every member, so a read on one account replaces the copy another account on this server made.
-local function ScanGuildBank()
-    local guildId = GetSelectedGuildBankId()
-    if not guildId or guildId == 0 then return end
-    local c = NewContainer(ACCOUNT_OWNER, "Guild Bank", zo_strformat("<<1>>", GetGuildName(guildId)))
-    local index = {}
-    local slot = GetNextGuildBankSlotId(nil)
-    while slot do
-        local link = GetItemLink(BAG_GUILDBANK, slot, LINK_STYLE_DEFAULT)
-        -- 2026.12.13.04: only the stack size. GetSlotStackSize also answers the largest stack, which
-        -- landed in AddItem's "bound" place: every guild bank item was marked bound and the bank
-        -- could not be packed.
-        if link ~= "" then AddItem(c, index, link, (GetSlotStackSize(BAG_GUILDBANK, slot))) end
-        slot = GetNextGuildBankSlotId(slot)
-    end
+-- 2026.12.13.12: read a slot at a time through LibAsync, not all in one frame (a full guild
+-- bank is 500 slots). An item moving, another guild picked or the bank closing while it reads
+-- drops the reading (StopGuildRead); nothing half-read is ever saved.
+local guildTask = async:Create(FIL.name .. "GuildBankRead")
+local function StopGuildRead() guildTask:Cancel() end
+
+-- Puts a freshly read guild bank in place.
+local function StoreGuildBank(guildId, c)
     -- Same rule as house storage: never replace a saved copy with an empty read (not loaded yet).
     if #c.items == 0 then return end
     c.guildId = guildId
     Seal(c)
     local world = GetWorldName()
     for key, a in pairs(SV.accounts) do
-        if a ~= acct and a.guild and key:find("(" .. world .. ")", 1, true) then a.guild[guildId] = nil end
+        if a ~= acct and a.guild and key:find("(" .. world .. ")", 1, true) then
+            Drop(a.guild[guildId])   -- 2026.12.13.12
+            a.guild[guildId] = nil
+        end
     end
     acct.guild = acct.guild or {}
     -- 2026.12.13.04: the same things as last time: nothing changed, nothing to build again
     local old = acct.guild[guildId]
     if SameContents(old, c) then
         old.updated = c.updated
+        Drop(c)   -- 2026.12.13.12
         return
     end
+    Drop(old)     -- 2026.12.13.12
     acct.guild[guildId] = c
     FIL.dataRev = FIL.dataRev + 1
     -- 2026.12.12.01: the inventory window follows in steps, not in this same frame
     if FIL.QueueBrowserRefresh then FIL.QueueBrowserRefresh() end
+end
+
+local function ScanGuildBank()
+    StopGuildRead()
+    local guildId = GetSelectedGuildBankId()
+    if not guildId or guildId == 0 then return end
+    local c = NewContainer(ACCOUNT_OWNER, "Guild Bank", zo_strformat("<<1>>", GetGuildName(guildId)))
+    local index = {}
+    local last
+    guildTask:Call(function()
+        last = GetNextGuildBankSlotId(last)
+        if not last then
+            StoreGuildBank(guildId, c)
+            return false
+        end
+        local link = GetItemLink(BAG_GUILDBANK, last, LINK_STYLE_DEFAULT)
+        -- 2026.12.13.04: only the stack size. GetSlotStackSize also answers the largest stack, which
+        -- landed in AddItem's "bound" place: every guild bank item was marked bound and the bank
+        -- could not be packed.
+        if link ~= "" then AddItem(c, index, link, (GetSlotStackSize(BAG_GUILDBANK, last))) end
+        return true   -- LibAsync calls this again for the next slot
+    end)
 end
 
 local GUILD_BANK_EVENTS = { EVENT_GUILD_BANK_ITEM_ADDED, EVENT_GUILD_BANK_ITEM_REMOVED, EVENT_GUILD_BANK_UPDATED_QUANTITY }
@@ -317,6 +395,7 @@ local guildBankReady = false
 -- (2026.12.12.01: was half a second; a run of deposits or withdrawals is read once, at its end).
 local function OnGuildBankChanged()
     EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
+    StopGuildRead()   -- 2026.12.13.12: a reading under way is dropped; it starts over two seconds later
     if not guildBankReady then return end
     -- 2026.12.13.09: two seconds after the last change (it was one)
     EVENT_MANAGER:RegisterForUpdate(GUILD_BANK_NAME, 2000, function()
@@ -334,6 +413,7 @@ end
 local function OnGuildBankLoading()
     guildBankReady = false
     EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
+    StopGuildRead()
 end
 
 local function OnOpenGuildBank()
@@ -351,6 +431,7 @@ local function OnCloseGuildBank()
     EVENT_MANAGER:UnregisterForEvent(GUILD_BANK_NAME, EVENT_GUILD_BANK_ITEMS_READY)
     EVENT_MANAGER:UnregisterForEvent(GUILD_BANK_NAME, EVENT_GUILD_BANK_SELECTED)
     EVENT_MANAGER:UnregisterForUpdate(GUILD_BANK_NAME)
+    StopGuildRead()
 end
 
 -- Off means off: nothing is listened to until the switch is turned on.
@@ -374,11 +455,17 @@ end
 
 function FIL.GuildBanksOn() return SV.settings.guildBanks == true end
 
-local function ScanCraftBag()
+local function CraftSteps(steps)
     local c = NewContainer(ACCOUNT_OWNER, "Craft Bag", "Craft Bag")
-    ReadBag(c, BAG_VIRTUAL)
-    Store(acct.shared, "craftbag", c)
+    steps[#steps + 1] = BagStep(c, BAG_VIRTUAL, {})
+    steps[#steps + 1] = function()
+        Store(acct.shared, "craftbag", c)
+        return true
+    end
+    return steps
 end
+
+local function ScanCraftBag() RunAll(CraftSteps({})) end
 
 local function HouseBankBags()
     local bags = {}
@@ -388,43 +475,45 @@ local function HouseBankBags()
     return bags
 end
 
-local function ScanStorageBag(bagId)
+local function StorageBagSteps(steps, bagId)
+    local c, key
     if bagId == BAG_FURNITURE_VAULT then
-        local c = NewContainer(ACCOUNT_OWNER, "Furniture Vault", "Furniture Vault")
-        ReadBag(c, bagId)
-        c.size, c.used = GetBagSize(bagId), GetNumBagUsedSlots(bagId)
-        Store(acct.shared, "vault", c)
+        c, key = NewContainer(ACCOUNT_OWNER, "Furniture Vault", "Furniture Vault"), "vault"
     elseif IsHouseBankBag(bagId) then
         local label = CollectibleLabel(GetCollectibleForBag(bagId))
         if label == "" then label = "Storage " .. (bagId - BAG_HOUSE_BANK_ONE + 1) end
-        local c = NewContainer(ACCOUNT_OWNER, "House Storage", label)
-        ReadBag(c, bagId)
-        c.size, c.used = GetBagSize(bagId), GetNumBagUsedSlots(bagId)
-        Store(acct.shared, "housebank_" .. bagId, c)
+        c, key = NewContainer(ACCOUNT_OWNER, "House Storage", label), "housebank_" .. bagId
+    else
+        return steps
     end
+    steps[#steps + 1] = BagStep(c, bagId, {})
+    steps[#steps + 1] = function()
+        c.size, c.used = GetBagSize(bagId), GetNumBagUsedSlots(bagId)
+        Store(acct.shared, key, c)
+        return true
+    end
+    return steps
 end
+
+local function ScanStorageBag(bagId) RunAll(StorageBagSteps({}, bagId)) end
 
 -- House storage and the vault are only readable at certain times; never wipe a cache with an empty read.
-local function ScanStorageIfReadable()
+local function StorageSteps(steps)
     if GetNumBagUsedSlots(BAG_FURNITURE_VAULT) > 0 then
-        ScanStorageBag(BAG_FURNITURE_VAULT)
+        StorageBagSteps(steps, BAG_FURNITURE_VAULT)
     end
     for _, bag in ipairs(HouseBankBags()) do
-        if GetNumBagUsedSlots(bag) > 0 then ScanStorageBag(bag) end
+        if GetNumBagUsedSlots(bag) > 0 then StorageBagSteps(steps, bag) end
     end
+    return steps
 end
 
--- 2026.12.13.04: placed furniture can be read in steps (HOUSE_PER_STEP pieces every tenth of a
--- second) as well as all at once. A house can hold 700 pieces, and all of them were read in one
--- frame four seconds after every arrival in a house of your own.
-local HOUSE_STEPS = FIL.name .. "HouseSteps"
-local HOUSE_PER_STEP = 100
-local houseJob   -- the reading in steps that is under way: { houseId, houseName, c, index, count, last }
+local function ScanStorageIfReadable() RunAll(StorageSteps({})) end
 
-local function StopHouseSteps()
-    EVENT_MANAGER:UnregisterForUpdate(HOUSE_STEPS)
-    houseJob = nil
-end
+-- 2026.12.13.04: placed furniture can be read in steps as well as all at once. A house can hold
+-- 700 pieces, and all of them were read in one frame four seconds after every arrival in a
+-- house of your own. 2026.12.13.12: the steps are one piece each and run through the reader
+-- (LibAsync); it was 100 pieces every tenth of a second on a timer of its own.
 
 -- A new reading of the house you are in, or nil when it is not a house of your own.
 local function NewHouseJob()
@@ -468,32 +557,25 @@ local function ReadFurniture(job, limit)
     return true
 end
 
+-- The steps of a reading of the house you are in. Answers nil (and adds nothing) when it is
+-- not a house of your own, else the steps and the reading { houseId, houseName, count }.
+local function HouseSteps(steps)
+    local job = NewHouseJob()
+    if not job then return nil end
+    steps[#steps + 1] = function() return ReadFurniture(job, 1) end
+    steps[#steps + 1] = function()
+        Store(acct.shared, "house_" .. job.houseId, job.c)
+        return true
+    end
+    return steps, job
+end
+
 -- All at once: for /ledger scan, and when something needs the data now (FlushPending).
 local function ScanPlacedFurniture()
-    StopHouseSteps()
-    local job = NewHouseJob()
-    if not job then return false end
-    ReadFurniture(job)
-    Store(acct.shared, "house_" .. job.houseId, job.c)
+    local steps, job = HouseSteps({})
+    if not steps then return false end
+    RunAll(steps)
     return true, job.houseName, job.count
-end
-
--- In steps: for the readings nobody is waiting on (a moment after you arrive, or move a piece).
--- Leaving the house, or placing or taking a piece while it runs, drops the reading; nothing
--- half-read is ever saved.
-local function HouseStep()
-    local job = houseJob
-    if not job or GetCurrentZoneHouseId() ~= job.houseId then StopHouseSteps() return end
-    if ReadFurniture(job, HOUSE_PER_STEP) then
-        StopHouseSteps()
-        Store(acct.shared, "house_" .. job.houseId, job.c)
-    end
-end
-
-local function ScanPlacedFurnitureInSteps()
-    StopHouseSteps()
-    houseJob = NewHouseJob()
-    if houseJob then EVENT_MANAGER:RegisterForUpdate(HOUSE_STEPS, 100, HouseStep) end
 end
 
 local CURRENCIES = {
@@ -503,7 +585,7 @@ local CURRENCIES = {
     CURT_TRADE_BARS, CURT_UNDAUNTED_CRESTS, CURT_CROWNS, CURT_CROWN_GEMS,
 }
 
-local function ScanCurrencies()
+local function ReadCurrencies()
     local charC = NewContainer(charRec.name, "Character", "Wallet")
     local bankC = NewContainer(ACCOUNT_OWNER, "Bank", "Bank Wallet")
     local acctC = NewContainer(ACCOUNT_OWNER, "Account Wallet", "Account Wallet")
@@ -526,8 +608,21 @@ local function ScanCurrencies()
     Store(acct.shared, "bankwallet", bankC, true)
     Store(acct.shared, "acctwallet", acctC, true)
 end
+local ScanCurrencies = ReadCurrencies
+
+-- The wallets are sixteen quick questions to the game: one step.
+local function CurrencySteps(steps)
+    steps[#steps + 1] = function()
+        ReadCurrencies()
+        return true
+    end
+    return steps
+end
+
+local StopReader   -- the reader is further down
 
 local function ScanEverythingReadable()
+    StopReader()   -- 2026.12.13.12: a reading in steps that is under way makes room for this one
     ScanCharacterBags()
     ScanBank()
     ScanCraftBag()
@@ -547,8 +642,9 @@ local pending = {}
 -- on the way out of the game (logout, character switch, quit, reload). Before, every change (each
 -- writ hand-in, each loot) re-read the whole backpack, the craft bag and the wallet 1.5 seconds
 -- later, and again at every loading screen. On a writ run that was heavy work every few seconds.
+local reading   -- 2026.12.13.12: the part the reader is in the middle of (see "The reader" below)
 local function HasPending()
-    return next(pending) ~= nil
+    return reading ~= nil or next(pending) ~= nil
 end
 
 -- 2026.12.13.09: read only when it is calm. While you play, nothing is read at a crafting
@@ -565,18 +661,124 @@ local function Calm()
 end
 FIL.Calm = Calm
 
--- 2026.12.13.01: the timer of the reading in parts (FlushInParts below)
-local FLUSH_STEPS = FIL.name .. "FlushSteps"
-local FLUSH_STEP_MS = 100
-local flushing = false
+------------------------------------------------------------------------------
+-- The reader (2026.12.13.12)
+-- One LibAsync task reads whatever is noted in `pending`, for every reading nobody is waiting
+-- on: the one after login, the one an item tooltip asks for, the one the inventory window asks
+-- for, and placed furniture. LibAsync calls ReaderStep again and again, as many times each
+-- frame as this computer's frame time has room for, and each call does one small step (one
+-- bag slot). So a fast computer is done in a few frames and a slow one takes more frames, and
+-- neither drops frames for it. It replaces four timers that each did a fixed amount per turn
+-- (a whole bag every tenth or half of a second, 100 furniture pieces every tenth).
+-- A part is only begun when it is calm (see Calm above). An item or currency change, a fight
+-- or a crafting station while a part is being read drops what was read of it so far, and the
+-- part is read again from its start once it is calm: nothing half-read is ever saved.
+------------------------------------------------------------------------------
+local PARTS = { "char", "cur", "bank", "craft", "storage", "storageAll", "house" }
+local READ_WAIT_MS = 500     -- not calm: look again this much later
+local readTask = async:Create(FIL.name .. "Reader")
+local readerOn = false       -- the task is running, or waiting for calm
+-- Placed furniture needs a few seconds to load after you arrive in a house or move a piece
+-- (QueueHouse). Until then the reader leaves it alone.
+local houseSettling = false
 
+local function PartSteps(what)
+    local steps = {}
+    if what == "char" then
+        CharSteps(steps)
+        CurrencySteps(steps)
+    elseif what == "cur" then
+        CurrencySteps(steps)
+    elseif what == "bank" then
+        BankSteps(steps)
+    elseif what == "craft" then
+        CraftSteps(steps)
+    elseif what == "storage" then
+        if openStorageBag then StorageBagSteps(steps, openStorageBag) end
+    elseif what == "storageAll" then
+        StorageSteps(steps)
+    elseif what == "house" then
+        local _, job = HouseSteps(steps)
+        return steps, job and job.houseId
+    end
+    return steps
+end
+
+local function NextPart()
+    for _, what in ipairs(PARTS) do
+        if pending[what] and not (what == "house" and houseSettling) then return what end
+    end
+end
+
+-- Answers true while it wants to be called again (LibAsync's rule for a task function).
+local function ReaderStep(task)
+    local r = reading
+    if not r then
+        local what = NextPart()
+        if not what then
+            readerOn = false
+            return false
+        end
+        if not Calm() then
+            task:Delay(READ_WAIT_MS, ReaderStep)
+            return false
+        end
+        pending[what] = nil
+        if what == "char" then pending.cur = nil end   -- the wallets are read with the bags
+        r = { what = what, at = 1, busy = true }
+        reading = r
+        r.steps, r.houseId = PartSteps(what)
+        r.busy = nil
+        return true
+    end
+    if not Calm() then
+        pending[r.what] = true
+        reading = nil
+        return true
+    end
+    -- you left the house while its furniture was being read: dropped, read on your next visit
+    if r.houseId and GetCurrentZoneHouseId() ~= r.houseId then
+        reading = nil
+        return true
+    end
+    local step = r.steps[r.at]
+    if not step then
+        reading = nil
+        charRec.updated = GetTimeStamp()
+        return true
+    end
+    r.busy = true
+    local done = step()
+    r.busy = nil
+    if done then r.at = r.at + 1 end
+    return true
+end
+
+local function StartReader(delay)
+    -- A step failed (the game showed the error) and LibAsync stopped the task: that part is
+    -- dropped and the reader may start again for the others.
+    if reading and reading.busy then reading, readerOn = nil, false end
+    if readerOn or not HasPending() then return end
+    readerOn = true
+    readTask:Delay(delay or 0, ReaderStep)
+end
+function FIL.FlushSoon() StartReader(100) end
+
+-- Stops the reader. The part it was in the middle of is noted as still to read.
+function StopReader()
+    readTask:Cancel()
+    readerOn = false
+    if reading then
+        if not reading.busy then pending[reading.what] = true end
+        reading = nil
+    end
+end
+
+-- Everything that is noted, here and now. For the moments something needs the data at once.
 local function FlushPending()
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
-    EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Steps")
-    EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
-    flushing = false
-    -- 2026.12.13.04: a reading of the house in steps that is under way is finished here, in one go
-    if houseJob then pending.house = true end
+    houseSettling = false
+    StopReader()
     if not HasPending() then return end
     if pending.char then ScanCharacterBags(); ScanCurrencies() end
     if pending.cur and not pending.char then ScanCurrencies() end
@@ -589,91 +791,12 @@ local function FlushPending()
     pending = {}
 end
 
--- 2026.12.12.01: the same reading, one part per call, for the inventory window's steps (it no
--- longer reads everything in the frame the bag or bank opens). Returns true while more waits.
-local function FlushOnePart()
-    if not HasPending() then return false end
-    if pending.char then
-        pending.char, pending.cur = nil, nil
-        ScanCharacterBags(); ScanCurrencies()
-    elseif pending.cur then
-        pending.cur = nil
-        ScanCurrencies()
-    elseif pending.bank then
-        pending.bank = nil
-        ScanBank()
-    elseif pending.craft then
-        pending.craft = nil
-        ScanCraftBag()
-    elseif pending.storage then
-        pending.storage = nil
-        if openStorageBag then ScanStorageBag(openStorageBag) end
-    elseif pending.storageAll then
-        pending.storageAll = nil
-        ScanStorageIfReadable()
-    elseif pending.house then
-        pending.house = nil
-        EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
-        ScanPlacedFurnitureInSteps()   -- 2026.12.13.04: in steps of its own
-    else
-        pending = {}
-        return false
-    end
-    charRec.updated = GetTimeStamp()
-    return HasPending()
-end
-
--- 2026.12.13.01: reads what changed one part at a time, a part every tenth of a second and never
--- in a fight. For the readings nobody is waiting on: the one five minutes after a change, and
--- the one an item tooltip asks for (the tooltip itself no longer reads anything).
-local function FlushStep()
-    if not Calm() then return end   -- 2026.12.13.09: the timer stays and tries again
-    if not FlushOnePart() then
-        EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
-        flushing = false
-    end
-end
-
-local function FlushInParts(delay)
-    if flushing or not HasPending() then return end
-    flushing = true
-    EVENT_MANAGER:RegisterForUpdate(FLUSH_STEPS, delay or FLUSH_STEP_MS, function()
-        EVENT_MANAGER:UnregisterForUpdate(FLUSH_STEPS)
-        EVENT_MANAGER:RegisterForUpdate(FLUSH_STEPS, FLUSH_STEP_MS, FlushStep)
-        FlushStep()
-    end)
-end
-function FIL.FlushSoon() FlushInParts(FLUSH_STEP_MS) end
-
--- 1.8.1: the full read at login, in parts. One part (the bank, then your bags and wallet, then the
--- craft bag, then readable storage) every half second instead of all of it in one go. Anything
--- that needs the data before it is done (the summary, logout) reads the rest at once.
-local STEP_ORDER = { "bank", "char", "craft", "storageAll" }
-
-local function ReadOnePart()
-    if not Calm() then return end   -- 2026.12.13.09: tries again half a second later
-    for _, what in ipairs(STEP_ORDER) do
-        if pending[what] then
-            pending[what] = nil
-            if what == "bank" then ScanBank()
-            elseif what == "char" then ScanCharacterBags(); ScanCurrencies(); pending.cur = nil
-            elseif what == "craft" then ScanCraftBag()
-            else ScanStorageIfReadable() end
-            charRec.updated = GetTimeStamp()
-            return
-        end
-    end
-    EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Steps")
-end
-
+-- 1.8.1: the full read at login, in steps (the reader), starting two seconds after the loading
+-- screen. Anything that needs the data before it is done (the summary, logout) reads the rest
+-- at once.
 local function ReadInParts()
-    for _, what in ipairs(STEP_ORDER) do pending[what] = true end
-    EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Steps")
-    EVENT_MANAGER:RegisterForUpdate(FIL.name .. "Steps", FIRST_STEP_MS, function()
-        EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Steps")
-        ReadOnePart()
-        EVENT_MANAGER:RegisterForUpdate(FIL.name .. "Steps", STEP_MS, ReadOnePart)
-    end)
+    pending.char, pending.bank, pending.craft, pending.storageAll = true, true, true, true
+    StartReader(FIRST_STEP_MS)
 end
 
 -- Notes that something needs reading again. No reading here.
@@ -687,7 +810,7 @@ local function QuietRead()
     if IsUnitInCombat("player") then return end   -- the timer stays and tries again in five minutes
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Quiet")
     quietArmed = false
-    FlushInParts()   -- 2026.12.13.01: a part at a time (it was everything in one frame)
+    StartReader()   -- 2026.12.13.01: in steps (it was everything in one frame)
 end
 
 -- 2026.12.13.10: the five-minute read is switched off (QUIET_READ_ON). Crashes came about five
@@ -703,17 +826,22 @@ local function Mark(what)
     end
 end
 
--- Placed furniture can only be read while you are in the house, so it still gets a short timer.
+-- Placed furniture can only be read while you are in the house, so it still gets a short timer:
+-- the game needs a few seconds to load it. Then the reader reads it, a piece per step.
+-- A piece placed or taken while a reading runs starts this over.
+local function DropHouseRead()
+    if reading and reading.what == "house" then reading = nil end
+end
+
 local function QueueHouse(delay)
     pending.house = true
-    StopHouseSteps()   -- 2026.12.13.04: a piece was placed or taken while a reading ran: start over
+    houseSettling = true
+    DropHouseRead()
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
     EVENT_MANAGER:RegisterForUpdate(FIL.name .. "Debounce", delay, function()
         EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
-        if pending.house then
-            pending.house = nil
-            ScanPlacedFurnitureInSteps()   -- 2026.12.13.04: 100 pieces a step, it was all in one frame
-        end
+        houseSettling = false
+        StartReader()
     end)
 end
 
@@ -742,6 +870,11 @@ end
 
 local function OnCloseBank()
     if openStorageBag then
+        -- 2026.12.13.12: closed while the reader was in the middle of this chest: read it here
+        if reading and reading.what == "storage" then
+            reading = nil
+            pending.storage = true
+        end
         if pending.storage then ScanStorageBag(openStorageBag) end   -- 2026.12.13.09: only when not read yet
         openStorageBag = nil
         pending.storage = nil
@@ -768,7 +901,7 @@ local function OnPlayerActivated()
         zo_callLater(FIL.WarmOwned, WARM_DELAY_MS + 10000)
         -- 1.6.2: one line on a new install, like every Fury addon.
         if FIL.newInstall then
-            FIL.Theme.Welcome(SV, "welcomeShown", "Welcome! Type /ledger for the summary of everything you own. A short Start here guide opens with it the first time. Everything starts turned off.")
+            FIL.Theme.Welcome(SV, "welcomeShown", "Welcome! Type /fledger for the summary of everything you own. A short Start here guide opens with it the first time. Everything starts turned off.")
         end
     end
     if GetCurrentZoneHouseId() ~= 0 and IsOwnerOfCurrentHouse() then
@@ -968,8 +1101,9 @@ end
 -- Today's totals are written on the way out of the game (SaveBeforeExit).
 local function OnDeactivated()
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
+    houseSettling = false
     pending.house = nil
-    StopHouseSteps()
+    DropHouseRead()
 end
 
 local RELOAD_TEXT = "<<1>> rows are ready for Excel. The game only writes them to your PC when the interface reloads or you log out.\n\nReload the interface now? You get a short loading screen. After it, run ExportToExcel.cmd from the Windows tools."
@@ -1254,15 +1388,17 @@ local function BuildSettings()
         slashCommand = "/ledgersettings",
         registerForRefresh = true,   -- 2026.12.08.05: switches that depend on another one, and box on/off names, update at once
     })
+    -- 2026.12.13 (Albert, Z1/G3): f names for every slash command. The f name is only set when no other addon has it; the old name keeps working.
+    if SLASH_COMMANDS["/fledgersettings"] == nil then SLASH_COMMANDS["/fledgersettings"] = function() LAM:OpenToPanel(settingsPanel) end end
     local options = {
         { type = "description",
-          text = "Every item you own in one list. /ledger opens the summary. New here? Start here walks you through the first setup. " ..
+          text = "Every item you own in one list. /fledger opens the summary. New here? Start here walks you through the first setup. " ..
                  "Everything starts turned off. Each feature below sits in its own box: click a box to open it." },
         { type = "button", name = "Start here", width = "half",
-          tooltip = "A short guide through the first setup: item tooltips, filling the list and getting it into Excel.\n(also /ledger start)",
+          tooltip = "A short guide through the first setup: item tooltips, filling the list and getting it into Excel.\n(also /fledger start)",
           func = function() FIL.ShowWalkthrough() end },
         { type = "button", name = "Open the summary", width = "half",
-          tooltip = "Opens the summary window. /ledger does the same, and you can bind a key under Controls > Addon Keybinds.",
+          tooltip = "Opens the summary window. /fledger does the same, and you can bind a key under Controls > Addon Keybinds.",
           func = function() FIL.OpenSummary() end },
 
         { type = "header", name = "Copy window", tip = "The whole list as text to paste into Excel." },
@@ -1272,7 +1408,7 @@ local function BuildSettings()
           getFunc = function() return SV.settings.sep end,
           setFunc = function(value) SV.settings.sep = value end },
         { type = "button", name = "Open the copy window",
-          tooltip = "Opens the whole list as text you can copy and paste into Excel. /ledger copy does the same.",
+          tooltip = "Opens the whole list as text you can copy and paste into Excel. /fledger copy does the same.",
           func = function() FIL.OpenWindow() end },
 
         { type = "header", name = "Inventory tooltips", tip = "How many of an item you own, on its tooltip.",
@@ -1296,7 +1432,7 @@ local function BuildSettings()
         { type = "description",
           text = "A window with every item you own on every account read so far. Filter by account, place, item type, slot, weight, quality and trait. " ..
                  "Each filter takes several picks at once: Head and Shoulders, Heavy, Legendary shows heavy helms and shoulders of gold quality. " ..
-                 "Hover a row for the item, double-click to link it in chat, right-click for more. /ledger window opens it on its own, or bind a key under Controls > Addon Keybinds." },
+                 "Hover a row for the item, double-click to link it in chat, right-click for more. /fledger window opens it on its own, or bind a key under Controls > Addon Keybinds." },
         { type = "checkbox", name = "Show beside the bag",
           tooltip = "The window opens on the left of your inventory. Starts turned off.",
           getFunc = function() return (SV.settings.browserDock or {}).bag end,
@@ -1318,7 +1454,7 @@ local function BuildSettings()
           getFunc = function() return SV.settings.guildBanks end,
           setFunc = function(value) FIL.SetGuildBanks(value) end },
         { type = "button", name = "Open the window",
-          tooltip = "Opens the window on its own. /ledger window does the same.",
+          tooltip = "Opens the window on its own. /fledger window does the same.",
           func = function() FIL.ToggleBrowser() end },
         { type = "button", name = "Reset place and size",
           tooltip = "Drag the window by its title to move it, and by its edges or corners to resize it, beside the bag and on its own alike. This puts it back beside the bag panel, and in the middle of the screen when open on its own, at the first size.",
@@ -1333,7 +1469,7 @@ local function BuildSettings()
           end },
         { type = "description",
           text = "The addon reads the character you are on. Log in once on each character to add it. Open each storage coffer and the Furniture Vault once, and visit each house you own. " ..
-                 "The summary lists what is still to read. /ledger forget <name> drops a deleted character." },
+                 "The summary lists what is still to read. /fledger forget <name> drops a deleted character." },
 
     }
     -- 1.8.3: the Command Center tiles' settings, when the Command Center is installed (CommandCenter.lua)
@@ -1393,10 +1529,11 @@ end
 local function Forget(name)
     local typed = zo_strtrim(name or "")
     name = typed:lower()
-    if name == "" then Msg("Usage: /ledger forget <character name>") return end
+    if name == "" then Msg("Usage: /fledger forget <character name>") return end
     for id, ch in pairs(acct.chars) do
         if ch.name:lower() == name then
             if id == GetCurrentCharacterId() then Msg("Can't forget the character you're logged in on.") return end
+            for _, cont in pairs(ch.containers or {}) do Drop(cont) end   -- 2026.12.13.12
             acct.chars[id] = nil
             dirty = true
             exportDirty = true
@@ -1404,7 +1541,7 @@ local function Forget(name)
             return
         end
     end
-    Msg("No scanned character named <<1>>. /ledger chars lists them.", typed)
+    Msg("No scanned character named <<1>>. /fledger chars lists them.", typed)
 end
 
 ------------------------------------------------------------------------------
@@ -1421,16 +1558,16 @@ local START = {
         "Type part of an item or set name in the Find box (top right) to see how many you own and where, on every character and account.",
     } },
     { title = "3. The inventory window", lines = {
-        "A list of everything you own on every account, beside the bag or bank (turn it on in Inventory Ledger settings > Inventory window), or on its own with /ledger window or a key you bind.",
+        "A list of everything you own on every account, beside the bag or bank (turn it on in Inventory Ledger settings > Inventory window), or on its own with /fledger window or a key you bind.",
         "Filters take several picks at once: Ctrl+click type buttons, and tick more than one slot, weight, quality or trait. Hover a row for the item and where it is; double-click links it in chat; right-click for more.",
     } },
     { title = "4. Get it out of the game", lines = {
         "Export / Copy opens the whole list as text: Select All, Ctrl+C, paste into Excel, Google Sheets or anywhere else.",
-        "For the full file, use Prepare the Excel file on the summary or in the settings (or /ledger export) and the free Windows tools (/ledger tools).",
+        "For the full file, use Prepare the Excel file on the summary or in the settings (or /fledger export) and the free Windows tools (/fledger tools).",
     } },
     { title = "5. Settings", lines = {
         "The gear at the top right opens the settings. Everything that can be turned off starts turned off, such as the line on item tooltips and the window beside the bag.",
-        "Type /ledger help any time for every command.",
+        "Type /fledger help any time for every command.",
     } },
 }
 
@@ -1487,11 +1624,11 @@ end
 -- 1.8.23: how to use the summary, in four lines (the long version is "How the ledger works").
 local function StepUse()
     local lines = {
-        "1. /ledger opens the summary, or bind a key under Controls > Keybindings.",
+        "1. /fledger opens the summary, or bind a key under Controls > Keybindings.",
         "2. Totals by item type, quality and place, your most owned items and every character. The Find box (top right) tells you how many of an item you own and where.",
         "3. Currencies show what changed since yesterday and over the last 7 days.",
         "4. Export / Copy opens the whole list as text: Select All, Ctrl+C, paste into Excel.",
-        "5. The inventory window lists everything on every account with filters you can combine, beside the bag or on its own (/ledger window). Turn it on in Inventory Ledger settings > Inventory window.",
+        "5. The inventory window lists everything on every account with filters you can combine, beside the bag or on its own (/fledger window). Turn it on in Inventory Ledger settings > Inventory window.",
     }
     local controls = {}
     for _, line in ipairs(lines) do controls[#controls + 1] = { type = "description", text = line } end
@@ -1524,15 +1661,15 @@ local function StepDone()
                     SV.settings.tooltip and "on" or "off", SV.settings.sep == "comma" and "comma" or "tab")
               end },
             { type = "button", name = "Open the summary", width = "half",
-              tooltip = "Opens the summary of everything you own.\n(also /ledger, or a key you bind)",
+              tooltip = "Opens the summary of everything you own.\n(also /fledger, or a key you bind)",
               func = function() walk:Hide() FIL.OpenSummary() end },
             { type = "button", name = "Open settings", width = "half",
               tooltip = "Opens Inventory Ledger settings, where every feature has its own box with all its details.",
               func = function() walk:Hide() FIL.OpenSettings() end },
             { type = "button", name = "How the ledger works", width = "half",
-              tooltip = "One page on how the ledger works: what it lists, the summary and getting it out of the game.\n(also /ledger guide)",
+              tooltip = "One page on how the ledger works: what it lists, the summary and getting it out of the game.\n(also /fledger guide)",
               func = function() walk:Hide() FIL.ShowStart() end },
-            { type = "description", text = "Start here, in the summary's title bar, brings this guide back at any time (also /ledger start)." },
+            { type = "description", text = "Start here, in the summary's title bar, brings this guide back at any time (also /fledger start)." },
         } }
 end
 
@@ -1567,6 +1704,7 @@ local function Slash(args)
         FIL.FindToChat(rest)
     elseif cmd == "scan" then
         ScanEverythingReadable()
+        pending.house = nil   -- read here and now, on the next line
         local ok, house, count = ScanPlacedFurniture()
         Msg("Rescanned this character, bank, craft bag and readable storage.")
         if ok then Msg("Counted <<1>> placed furniture in <<2>>.", count, house) end
@@ -1587,23 +1725,23 @@ local function Slash(args)
             SV.settings.sep = rest
             Msg("In-game copy will use <<1>> separators.", rest)
         else
-            Msg("Usage: /ledger sep tab   or   /ledger sep comma")
+            Msg("Usage: /fledger sep tab   or   /fledger sep comma")
         end
     else
         Help(FIL.title .. " v" .. FIL.version .. " commands:")
-        Help("/ledger  open the summary")
-        Help("/ledger start  the Start here guide: the first setup, one step at a time")
-        Help("/ledger guide  how the ledger works, in one page")
-        Help("/ledger find WORDS  where an item or set is, across every character and account")
-        Help("/ledger window  the inventory window: every item on every account, with filters")
-        Help("/ledger copy  open the copy window (Excel-ready)")
-        Help("/ledger export  prepare the full Excel file for the Windows tools (asks before it reloads)")
-        Help("/ledger scan  rescan everything readable right now")
-        Help("/ledger chars  list scanned characters and who's still missing")
-        Help("/ledger forget NAME  drop a deleted character")
-        Help("/ledger sep tab, /ledger sep comma  separator for the copy window")
-        Help("/ledger settings  open the settings (or the gear on either window)")
-        Help("/ledger tools  get the Windows tools (Excel export) from GitHub")
+        Help("/fledger  open the summary")
+        Help("/fledger start  the Start here guide: the first setup, one step at a time")
+        Help("/fledger guide  how the ledger works, in one page")
+        Help("/fledger find WORDS  where an item or set is, across every character and account")
+        Help("/fledger window  the inventory window: every item on every account, with filters")
+        Help("/fledger copy  open the copy window (Excel-ready)")
+        Help("/fledger export  prepare the full Excel file for the Windows tools (asks before it reloads)")
+        Help("/fledger scan  rescan everything readable right now")
+        Help("/fledger chars  list scanned characters and who's still missing")
+        Help("/fledger forget NAME  drop a deleted character")
+        Help("/fledger sep tab, /fledger sep comma  separator for the copy window")
+        Help("/fledger settings  open the settings (or the gear on either window)")
+        Help("/fledger tools  get the Windows tools (Excel export) from GitHub")
     end
 end
 
@@ -1625,7 +1763,6 @@ end
 -- 2026.12.13.09: the other files ask through this. At a crafting station it reads nothing and
 -- they show what was known. Leaving the game (SaveBeforeExit) still reads everything.
 FIL.FlushPending  = function() if not AtStation() then FlushPending() end end
-FIL.FlushOnePart  = FlushOnePart
 FIL.HasPending    = HasPending
 FIL.Msg           = Msg
 function FIL.GetAccount() return acct end
@@ -1678,7 +1815,10 @@ local function OnLoaded(_, addonName)
                     local have = a.shared[key]
                     if not have or (cont.updated or 0) > (have.updated or 0) then
                         cont.owner = ACCOUNT_OWNER
+                        Drop(have)   -- 2026.12.13.12
                         a.shared[key] = cont
+                    else
+                        Drop(cont)   -- 2026.12.13.12
                     end
                     ch.containers[key] = nil
                 end
@@ -1762,7 +1902,7 @@ local function OnLoaded(_, addonName)
     T.SetTitle(FurysInventoryLedgerWindow, FIL.title .. " - Export / Copy", FIL.version)
     T.SetTitle(FurysInventoryLedgerSummary, FIL.title, FIL.version)
     T.StartButton(FurysInventoryLedgerSummary, FIL.ShowWalkthrough,
-        "New here? A short guide through the first setup: item tooltips, filling the list and getting it into Excel.\n(also /ledger start)")
+        "New here? A short guide through the first setup: item tooltips, filling the list and getting it into Excel.\n(also /fledger start)")
     T.CloseTip(FurysInventoryLedgerWindow:GetNamedChild("Close"))
     T.CloseTip(FurysInventoryLedgerSummary:GetNamedChild("Close"))
     -- The other Fury addons, one click each, in the title bar (LibFury).
@@ -1771,7 +1911,7 @@ local function OnLoaded(_, addonName)
     FIL.HookTooltips()
     FurysInventoryLedgerSummary:GetNamedChild("FindBg"):GetNamedChild("Edit"):SetDefaultText("Find an item or set")
 
-    FIL.Theme.Slash(Slash, "/furyledger", "/ledger")   -- 2026.12.08.01: /ledger only when it is free
+    FIL.Theme.Slash(Slash, "/furyledger", "/fledger", "/ledger")   -- 2026.12.08.01: /ledger only when it is free
     BuildSettings()
     FIL.newInstall = newInstall
 end

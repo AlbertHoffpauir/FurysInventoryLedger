@@ -140,58 +140,68 @@ end
 
 -- 2026.12.12.01: the list is built one container at a time, so it can be made in small steps
 -- after the window opens (see "Refreshing in steps" below) as well as all at once.
--- Adds one container to a build { byKey, out, traits }. Returns how many items it held.
-local function AddContainer(b, cont, acctKey)
-    local byKey, out = b.byKey, b.out
-    do
-        local kind = FIL.PlaceKind(cont)
-        if not kind then return 0 end
-        -- a guild bank is the same on every account, so it carries no @name
-        local label = (kind == "guildbank" and "" or FIL.AccountPrefix(acctKey)) .. FIL.PlaceLabel(cont)
-        for _, it in ipairs(FIL.Items(cont)) do
-            local info
-            if it.l then
-                info = ItemInfo(it.l)
-            elseif it.n and not it.cur then
-                -- placed furniture with no link: its name only
-                info = infoCache["name:" .. it.n]
-                if not info then
-                    info = { name = it.n, lowName = zo_strlower(it.n), lowSet = "", key = "n" .. it.n,
-                             cat = ITEM_TYPE_DISPLAY_CATEGORY_FURNISHING, quality = ITEM_DISPLAY_QUALITY_NORMAL }
-                    infoCache["name:" .. it.n] = info
-                end
-            end
-            if info then
-                local entry = byKey[info.key]
-                if not entry then
-                    entry = { info = info, link = it.l, places = {}, byLabel = {} }
-                    byKey[info.key] = entry
-                    out[#out + 1] = entry
-                end
-                local p = entry.byLabel[label]
-                if not p then
-                    p = { label = label, kind = kind, acct = acctKey, qty = 0 }
-                    entry.byLabel[label] = p
-                    entry.places[#entry.places + 1] = p
-                end
-                p.qty = p.qty + it.q
-                if info.traitName and info.traitName ~= "" then b.traits[info.traitName] = true end
-            end
+-- 2026.12.13.12: and a container one item at a time (AddOne), so a step is one item.
+-- What a container adds to every one of its items: { kind, label, acct }. nil for a container
+-- the window does not show.
+local function ContainerPlace(cont, acctKey)
+    local kind = FIL.PlaceKind(cont)
+    if not kind then return nil end
+    -- a guild bank is the same on every account, so it carries no @name
+    local label = (kind == "guildbank" and "" or FIL.AccountPrefix(acctKey)) .. FIL.PlaceLabel(cont)
+    return { kind = kind, label = label, acct = acctKey }
+end
+
+-- Adds one item of a container to a build { byKey, out, traits }.
+local function AddOne(b, place, it)
+    local info
+    if it.l then
+        info = ItemInfo(it.l)
+    elseif it.n and not it.cur then
+        -- placed furniture with no link: its name only
+        info = infoCache["name:" .. it.n]
+        if not info then
+            info = { name = it.n, lowName = zo_strlower(it.n), lowSet = "", key = "n" .. it.n,
+                     cat = ITEM_TYPE_DISPLAY_CATEGORY_FURNISHING, quality = ITEM_DISPLAY_QUALITY_NORMAL }
+            infoCache["name:" .. it.n] = info
         end
-        return #FIL.Items(cont)
     end
+    if not info then return end
+    local entry = b.byKey[info.key]
+    if not entry then
+        entry = { info = info, link = it.l, places = {}, byLabel = {} }
+        b.byKey[info.key] = entry
+        b.out[#b.out + 1] = entry
+    end
+    local label = place.label
+    local p = entry.byLabel[label]
+    if not p then
+        p = { label = label, kind = place.kind, acct = place.acct, qty = 0 }
+        entry.byLabel[label] = p
+        entry.places[#entry.places + 1] = p
+    end
+    p.qty = p.qty + it.q
+    if info.traitName and info.traitName ~= "" then b.traits[info.traitName] = true end
+end
+
+-- Adds one whole container to a build.
+local function AddContainer(b, cont, acctKey)
+    local place = ContainerPlace(cont, acctKey)
+    if not place then return end
+    for _, it in ipairs(FIL.Items(cont)) do AddOne(b, place, it) end
 end
 
 local function ByLowName(a, b) return a.info.lowName < b.info.lowName end
 
 -- The last step of a build: each item's places, most first, and the items in name order (the
 -- window's usual order, so showing them by name needs no sorting of the whole list again).
+local function MostFirst(x, y)
+    if x.qty ~= y.qty then return x.qty > y.qty end
+    return x.label < y.label
+end
+
 local function FinishBuild(b)
     for _, entry in ipairs(b.out) do
-        table.sort(entry.places, function(x, y)
-            if x.qty ~= y.qty then return x.qty > y.qty end
-            return x.label < y.label
-        end)
+        table.sort(entry.places, MostFirst)
     end
     table.sort(b.out, ByLowName)
     traitsSeen = b.traits
@@ -635,65 +645,100 @@ end
 ------------------------------------------------------------------------------
 -- 2026.12.12.01: refreshing in steps. When the window opens beside the bag or a bank, or an
 -- item moves while it shows, nothing is read or built in that same frame any more. A moment
--- later it works in small steps, one every few frames: first what changed since the last read
--- (one part per step), then the list of everything (a few containers per step), then the rows
--- on screen. When nothing changed since the rows were last filled, nothing is done at all.
--- A click in the window (a filter, a sort, Find) still answers at once.
+-- later it works in small steps: first what changed since the last read, then the list of
+-- everything, then the rows on screen. When nothing changed since the rows were last filled,
+-- nothing is done at all. A click in the window (a filter, a sort, Find) still answers at once.
+-- 2026.12.13.12: the steps run through LibAsync. A step is one item (it was about 250 items
+-- every 30 milliseconds), and LibAsync runs as many each frame as this computer's frame time
+-- has room for. Putting the list in name order is in steps as well (LibAsync's own sort); it
+-- was one sort of the whole list in one frame.
 ------------------------------------------------------------------------------
-local STEPS = FIL.name .. "BrowserSteps"
+local browserTask = LibAsync:Create(FIL.name .. "BrowserSteps")
 local OPEN_DELAY_MS = 300     -- after the window shows, before the first step
-local STEP_MS = 30            -- between steps
-local ITEMS_PER_STEP = 250    -- about this many items are added to the list per step (2026.12.13.04: was 1000)
+local WAIT_MS = 100           -- while the reader reads what changed: look again this much later
+local COMBAT_WAIT_MS = 1000   -- made ahead: never in a fight
 local job                     -- the refresh in progress: { build =, warm = }
 local shownRev                -- the data the rows on screen were filled from
 
 local function StopSteps()
     job = nil
-    EVENT_MANAGER:UnregisterForUpdate(STEPS)
+    browserTask:Cancel()
 end
 
-local function Step()
-    if not built or not job or not (open or job.warm) then StopSteps() return end
-    if not open and IsUnitInCombat("player") then return end   -- made ahead: never in a fight
-    -- 1. what changed since the last read, one part per step
-    -- 2026.12.13.09: only when it is calm (two seconds after the last item change)
+-- Answers true while it wants to be called again (LibAsync's rule for a task function).
+local function Step(task)
+    if not built or not job or not (open or job.warm) then
+        job = nil
+        return false
+    end
+    if not open and IsUnitInCombat("player") then
+        task:Delay(COMBAT_WAIT_MS, Step)
+        return false
+    end
+    -- 1. what changed since the last read: the reader reads it (when it is calm), this waits
     if FIL.HasPending() then
-        if FIL.Calm() then FIL.FlushOnePart() end
-        return
+        FIL.FlushSoon()
+        task:Delay(WAIT_MS, Step)
+        return false
     end
     -- 2. the list of everything
     if not entries or entriesRev ~= FIL.dataRev then
         local b = job.build
         if not b or b.rev ~= FIL.dataRev then   -- a new build, or the data changed under this one
             b = NewBuild()
-            b.rev, b.todo, b.at = FIL.dataRev, {}, 1
+            b.rev, b.todo, b.at, b.sortAt = FIL.dataRev, {}, 1, 1
             FIL.EachContainer(function(cont, acctKey) b.todo[#b.todo + 1] = { cont, acctKey } end, true, FIL.GuildBanksOn())
             job.build = b
-            return
+            return true
         end
-        local done = 0
-        while b.at <= #b.todo and done < ITEMS_PER_STEP do
-            local t = b.todo[b.at]
-            done = done + AddContainer(b, t[1], t[2])
+        -- one item of one container
+        if b.items then
+            local it = b.items[b.item]
+            if it then
+                AddOne(b, b.place, it)
+                b.item = b.item + 1
+            else
+                b.items, b.place = nil, nil
+            end
+            return true
+        end
+        local t = b.todo[b.at]
+        if t then
             b.at = b.at + 1
+            b.place = ContainerPlace(t[1], t[2])
+            if b.place then b.items, b.item = FIL.Items(t[1]), 1 end
+            return true
         end
-        if b.at <= #b.todo then return end
-        entries, entriesRev = FinishBuild(b), b.rev
+        -- each item's places, most first
+        local entry = b.out[b.sortAt]
+        if entry then
+            if #entry.places > 1 then table.sort(entry.places, MostFirst) end
+            b.sortAt = b.sortAt + 1
+            return true
+        end
+        -- the items in name order: LibAsync sorts in steps, then calls this function again
+        if not b.sorted then
+            b.sorted = true
+            task:Sort(b.out, ByLowName)
+            return true
+        end
+        traitsSeen = b.traits
+        entries, entriesRev = b.out, b.rev
         job.build = nil
-        return
+        return true
     end
     -- 3. the rows on screen, only when they are out of date
-    StopSteps()
+    job = nil
     if open and shownRev ~= FIL.dataRev then FIL.RefreshBrowser() end
+    return false
 end
 
+-- Starts the steps `delay` milliseconds from now. Steps under way stop first. A build that was
+-- in the middle of its sort does the sort again (a list half in order is still the whole list).
 local function StartSteps(delay)
-    EVENT_MANAGER:UnregisterForUpdate(STEPS)
-    EVENT_MANAGER:RegisterForUpdate(STEPS, delay, function()
-        EVENT_MANAGER:UnregisterForUpdate(STEPS)
-        if not job then return end
-        EVENT_MANAGER:RegisterForUpdate(STEPS, STEP_MS, Step)
-    end)
+    browserTask:Cancel()
+    if job and job.build then job.build.sorted = nil end
+    browserTask:Delay(delay, Step)
 end
 
 -- Brings the window up to date a moment from now, in steps. Does nothing while it is closed.
@@ -962,7 +1007,7 @@ local function OnItemsChanged()
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "BrowserRefresh")
     EVENT_MANAGER:RegisterForUpdate(FIL.name .. "BrowserRefresh", REFRESH_MS, function()
         EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "BrowserRefresh")
-        FIL.QueueBrowserRefresh(STEP_MS)   -- 2026.12.12.01: in steps, not all in one frame
+        FIL.QueueBrowserRefresh(0)   -- 2026.12.12.01: in steps, not all in one frame
     end)
 end
 
@@ -1097,5 +1142,5 @@ function FIL.WarmBrowser()
     -- 2026.12.12.01: in steps too, and never in a fight
     if not built or job then return end
     job = { warm = true }
-    StartSteps(STEP_MS)
+    StartSteps(0)
 end

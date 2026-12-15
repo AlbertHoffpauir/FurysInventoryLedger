@@ -149,7 +149,7 @@ local CHAT_ROWS = 12
 function FIL.FindToChat(text)
     text = zo_strtrim(text or "")
     if text == "" then
-        FIL.Msg("Usage: /ledger find <part of an item or set name>")
+        FIL.Msg("Usage: /fledger find <part of an item or set name>")
         return
     end
     local list = FIL.Find(text)
@@ -162,7 +162,7 @@ function FIL.FindToChat(text)
     FIL.Msg("<<1>> matches, <<2>> items for <<3>>:", #list, ZO_CommaDelimitNumber(total), text)
     for i, entry in ipairs(list) do
         if i > CHAT_ROWS then
-            FIL.Msg("  and <<1>> more. The Find box on the summary (/ledger) shows them all.", #list - CHAT_ROWS)
+            FIL.Msg("  and <<1>> more. The Find box on the summary (/fledger) shows them all.", #list - CHAT_ROWS)
             break
         end
         FIL.Msg("  <<1>> x<<2>>: <<3>>", entry.name, ZO_CommaDelimitNumber(entry.qty), PlacesText(entry, 5))
@@ -236,7 +236,9 @@ local function ItemIdOf(link)
     return link and link:match("^|H%d:item:(%d+)")
 end
 
-local idLists = setmetatable({}, { __mode = "k" })   -- container -> { [item ID] = quantity }
+-- 2026.12.13.12: a plain table kept in FurysInventoryLedger.lua (it was a weak table here); a
+-- container's list is dropped there when the container is replaced.
+local idLists = FIL.idLists   -- container -> { [item ID] = quantity }
 
 local function IdList(cont)
     local list = idLists[cont]
@@ -294,25 +296,27 @@ FIL.OwnedEntry = OwnedEntry
 -- 2026.12.08.22: made ahead after login (FurysInventoryLedger.lua, after the Summary's rows), a
 -- little each frame and never in combat, so the first item tooltip doesn't pay for all of it.
 -- 2026.12.13.01: what is made ahead is each container's own small list.
-local WARM_OWNED = "FurysInventoryLedgerWarmOwned"
-local WARM_OWNED_PER_FRAME = 2
+-- 2026.12.13.12: through LibAsync, one container per step (it was two a frame on a timer of
+-- its own, which kept running if a step failed).
+local warmOwnedTask = LibAsync:Create("FurysInventoryLedgerWarmOwned")
+local WARM_COMBAT_WAIT_MS = 1000
 function FIL.WarmOwned()
     if not FIL.TooltipWanted() then return end
     local todo = {}
     EachStored(function(cont) todo[#todo + 1] = cont end)
     local i = 0
-    EVENT_MANAGER:RegisterForUpdate(WARM_OWNED, 0, function()
-        if IsUnitInCombat("player") then return end
-        for _ = 1, WARM_OWNED_PER_FRAME do
-            i = i + 1
-            local cont = todo[i]
-            if not cont then
-                EVENT_MANAGER:UnregisterForUpdate(WARM_OWNED)
-                return
-            end
-            IdList(cont)
+    local function Step(task)
+        if IsUnitInCombat("player") then
+            task:Delay(WARM_COMBAT_WAIT_MS, Step)
+            return false
         end
-    end)
+        i = i + 1
+        local cont = todo[i]
+        if not cont then return false end
+        IdList(cont)
+        return true
+    end
+    warmOwnedTask:Call(Step)
 end
 
 local KIND_ICON = {

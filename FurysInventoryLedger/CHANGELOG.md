@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.13.13
+- **Slash commands have f names:** /fledger opens the summary and /fledgersettings the settings. Each one is only set when no other addon already uses it. The old /ledger and /ledgersettings still work. Chat lines, tips and the Start here guide now name the f commands.
+
+## 2026.12.13.12
+- **Now requires LibAsync:** a small library by votan, Sharlikran and Dack that many addons already use, so you may have it. In Minion, search for LibAsync (Minion 3 does not install libraries for you). Without it, this addon will not load.
+- **Background work sizes itself to your computer:** everything the addon does that nobody is waiting on (reading your bags, bank, craft bag and house storage after login and after changes, reading a guild bank, counting placed furniture, building the inventory window's list, making the Summary's rows ahead, the tooltip lists) now runs through LibAsync. The work is cut into very small steps (one bag slot, one item, one row), and LibAsync runs as many steps each frame as your computer's frame time has room for. Before, each of these had its own timer and did a fixed amount per turn (a whole bag, 250 items, 100 furniture pieces, 20 rows), sized for a slow computer.
+- **What you may notice:** nothing in normal play. The reading after login and the inventory window's list are ready sooner on a fast computer. LibAsync has one setting of its own, the frame rate it will not go below while work runs: /async stall followed by a number (its default is 15).
+- **A reading that is interrupted starts over:** an item or currency change, a fight or a crafting station opening in the middle of a reading drops what was read so far, and that part is read again from its start once it is calm. Nothing half-read is saved.
+- **Guild bank:** with Read guild banks on, the bank is read a slot at a time over a few frames (it was all 500 slots in one frame).
+- **Inventory window:** putting its list in name order is done in steps as well (it was one sort of the whole list in one frame).
+- **Sturdier:** if one of these background steps ever fails, it stops and the game shows the error once. The tooltip warm-up used to keep its timer running after a failure. Thanks to impda for the review.
+- **No more weak tables:** the addon kept some of its remembered work in "weak tables", a Lua feature where the game's memory cleaner removes entries by itself some time after a bag, bank or coffer was read again. Nothing in the game's own interface code uses that feature. The addon now clears those entries itself, at the moment a reading replaces an older one. Nothing you see changes. This is a possible cause of the game crashes some players reported, not a proven one.
+
 ## 2026.12.13.11
 - **The inventory window's list is rebuilt:** it no longer uses the game's scrolling list. With thousands of items that list became one very tall scrolling area (about 250,000 pixels for 5,500 items). The window now has only as many rows as fit on screen; they stay in place and scrolling changes which items they show. Same rows, same hover tooltip, double-click and right-click. The scroll bar is a plain slider without the small arrow buttons, and the mouse wheel moves three rows at a time. This is aimed at the game crashes some players with large collections reported. Thanks to Dack for the pointer.
 - **Tidy (thanks to Dack):** two code clean-ups that change nothing in what the addon does.

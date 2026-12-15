@@ -274,42 +274,42 @@ end
 -- 2026.12.13.02: in chunks. On a character where the rows were not made ahead, drawing the
 -- Summary had to make about a thousand controls in one frame (a freeze of a second or more).
 -- Now one drawing makes at most MAKE_FIRST new controls. Every row past that is noted and made
--- a few each frame, top to bottom, so the page fills in over about a second. Controls that
--- already exist are used at once, as before, so a later drawing is complete in one go.
+-- over the next frames, top to bottom. Controls that already exist are used at once, as before,
+-- so a later drawing is complete in one go.
+-- 2026.12.13.12: the noted rows are made through LibAsync, one control per step, as many each
+-- frame as this computer's frame time has room for. It was 20 a frame on every computer.
 local MAKE_FIRST = 40
-local MAKE_PER_FRAME = 20
-local CHUNKS = "FurysInventoryLedgerSummaryChunks"
+local chunkTask = LibAsync:Create("FurysInventoryLedgerSummaryChunks")
 local waiting, nextWaiting = {}, 1
 local mayMake = MAKE_FIRST
 local SetLabel, SetRect
 
+-- Answers true while it wants to be called again (LibAsync's rule for a task function).
 local function MakeWaiting()
-    for _ = 1, MAKE_PER_FRAME do
-        local w = waiting[nextWaiting]
-        if not w then
-            EVENT_MANAGER:UnregisterForUpdate(CHUNKS)
-            waiting, nextWaiting = {}, 1
-            FIL.NotePool()
-            return
-        end
-        nextWaiting = nextWaiting + 1
-        if w.label then
-            SetLabel(labels[w.i] or MakeLabel(w.i), w[1], w[2], w[3], w[4], w[5], w[6], w[7], w[8])
-        else
-            SetRect(textures[w.i] or MakeRect(w.i), w[1], w[2], w[3], w[4], w[5])
-        end
+    local w = waiting[nextWaiting]
+    if not w then
+        waiting, nextWaiting = {}, 1
+        FIL.NotePool()
+        return false
     end
+    nextWaiting = nextWaiting + 1
+    if w.label then
+        SetLabel(labels[w.i] or MakeLabel(w.i), w[1], w[2], w[3], w[4], w[5], w[6], w[7], w[8])
+    else
+        SetRect(textures[w.i] or MakeRect(w.i), w[1], w[2], w[3], w[4], w[5])
+    end
+    return true
 end
 
 -- A new drawing starts: what the last one still had waiting is dropped.
 function FIL.SummaryNewDraw()
-    EVENT_MANAGER:UnregisterForUpdate(CHUNKS)
+    chunkTask:Cancel()
     waiting, nextWaiting = {}, 1
     mayMake = MAKE_FIRST
 end
 
 local function Wait(w)
-    if #waiting == 0 then EVENT_MANAGER:RegisterForUpdate(CHUNKS, 0, MakeWaiting) end
+    if #waiting == 0 then chunkTask:Call(MakeWaiting) end
     waiting[#waiting + 1] = w
 end
 
@@ -821,7 +821,7 @@ local function Draw()
         if c.gone then
             -- Still counted in the totals until the player drops it.
             charRows[#charRows + 1] = { dim = true,
-                cells = { c.name, Num(c.carried), "", Num(c.equipped), Gold(c.gold), "Deleted? /ledger forget " .. c.name } }
+                cells = { c.name, Num(c.carried), "", Num(c.equipped), Gold(c.gold), "Deleted? /fledger forget " .. c.name } }
         else
             charRows[#charRows + 1] = {
                 cells  = { c.name, Num(c.carried), FreeText(c.size, c.used), Num(c.equipped), Gold(c.gold), FIL.ShowTime(c.updated) },
@@ -905,8 +905,9 @@ end
 -- 1.8.18: makes the Summary's labels and fills ahead, a few each frame and never in combat,
 -- so opening it later doesn't freeze the game while they are made. Only for players who have
 -- opened the Summary before: for anyone else this makes nothing.
-local WARM_NAME = "FurysInventoryLedgerWarm"
-local WARM_PER_FRAME = 8
+-- 2026.12.13.12: through LibAsync, one control per step (it was 8 a frame on every computer).
+local warmTask = LibAsync:Create("FurysInventoryLedgerWarm")
+local WARM_COMBAT_WAIT_MS = 1000
 local WARM_USED_S = 7 * 86400
 function FIL.WarmSummary()
     local pool = FIL.GetSV().summaryPool
@@ -920,19 +921,21 @@ function FIL.WarmSummary()
     local wantLabels, wantRects = pool.labels or 0, pool.rects or 0
     if #labels >= wantLabels and #textures >= wantRects then return end
     child = FurysInventoryLedgerSummary:GetNamedChild("Body"):GetNamedChild("ScrollChild")
-    EVENT_MANAGER:RegisterForUpdate(WARM_NAME, 0, function()
-        if IsUnitInCombat("player") then return end
-        for _ = 1, WARM_PER_FRAME do
-            if #labels < wantLabels then
-                MakeLabel(#labels + 1)
-            elseif #textures < wantRects then
-                MakeRect(#textures + 1)
-            else
-                EVENT_MANAGER:UnregisterForUpdate(WARM_NAME)
-                return
-            end
+    local function Step(task)
+        if IsUnitInCombat("player") then
+            task:Delay(WARM_COMBAT_WAIT_MS, Step)
+            return false
         end
-    end)
+        if #labels < wantLabels then
+            MakeLabel(#labels + 1)
+        elseif #textures < wantRects then
+            MakeRect(#textures + 1)
+        else
+            return false
+        end
+        return true
+    end
+    warmTask:Call(Step)
 end
 
 function FIL.CloseSummary()
