@@ -119,8 +119,8 @@ local function ItemInfo(link)
         -- One row per item, kept apart only where it matters: gear by quality, trait and level.
         local id = GetItemLinkItemId(link)
         if info.equip ~= EQUIP_TYPE_INVALID then
-            info.key = table.concat({ id, info.quality, info.trait or 0, GetItemLinkRequiredChampionPoints(link) or 0,
-                GetItemLinkRequiredLevel(link) or 0 }, ":")
+            info.key = table.concat({ id, info.quality, info.trait or 0, GetItemLinkRequiredChampionPoints(link),
+                GetItemLinkRequiredLevel(link) }, ":")
         else
             info.key = tostring(id)
         end

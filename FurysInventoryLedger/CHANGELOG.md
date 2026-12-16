@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.15.01
+- **Review fixes (ESOUI addon check):** small code tidy-ups the ESOUI checker asks for (no needless fallbacks after game calls, no checks for game parts that always exist, slash commands and long table fields set up the standard way). Nothing changes in what the addon does.
+
 ## 2026.12.13.13
 - **Slash commands have f names:** /fledger opens the summary and /fledgersettings the settings. Each one is only set when no other addon already uses it. The old /ledger and /ledgersettings still work. Chat lines, tips and the Start here guide now name the f commands.
 

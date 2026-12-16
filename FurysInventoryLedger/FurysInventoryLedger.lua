@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.13.13"
+FIL.version = "2026.12.15.01"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -963,7 +963,7 @@ local function LinkInfo(link)
         info.level   = (lvl and lvl > 0) and lvl or ""
         info.cp      = (cp and cp > 0) and cp or ""
         info.crafted = IsItemLinkCrafted(link) and "Yes" or ""
-        info.value   = GetItemLinkValue(link, false) or 0
+        info.value   = GetItemLinkValue(link, false)
         info.id      = GetItemLinkItemId(link)
     end
     infoCache[link] = info
