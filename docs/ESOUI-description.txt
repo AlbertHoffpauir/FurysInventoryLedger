@@ -38,12 +38,14 @@ ESO gives you no list of what you own. Here, the [B]copy window[/B] puts every i
 [B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), a library by votan, Sharlikran and Dack. It spreads the addon's background work over frames, as much each frame as your computer has room for. In Minion, search for LibAsync (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] shows this addon's counts on its strip and a card in its window.
+[B]Optional, for Market value:[/B] a price addon: Tamriel Trade Centre on its own, or LibPrice with Tamriel Trade Centre, Master Merchant or Arkadius' Trade Tools. In Minion, search for its name.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]At a glance[/B][/COLOR][/FONT][/SIZE]
 [QUOTE][LIST]
 [*][COLOR="#A08CFF"][B]Find:[/B][/COLOR]  Type part of an item or set name and see where every copy is, on every character and account.
 [*][COLOR="#A08CFF"][B]Inventory window:[/B][/COLOR]  Everything on every account in one list beside your bag or bank, with filters that take several picks at once.
 [*][COLOR="#A08CFF"][B]Summary:[/B][/COLOR]  Totals, currencies with day and week changes, where it all is, and your most-owned items.
+[*][COLOR="#A08CFF"][B]Market value:[/B][/COLOR]  What your items would sell for to other players, from your price addon (starts off).
 [*][COLOR="#A08CFF"][B]Copy window:[/B][/COLOR]  The whole list as text, ready to paste straight into Excel columns.
 [*][COLOR="#A08CFF"][B]Excel export:[/B][/COLOR]  One CSV with every item and 24 columns, from a separate Windows download.
 [*][COLOR="#A08CFF"][B]Every place:[/B][/COLOR]  Bags, gear, companions, bank, craft bag, coffers, Furniture Vault and placed furniture.
@@ -94,7 +96,7 @@ A list of every item you own on every account, in the style of Inventory Insight
 [COLOR="#B4B0D8"][I][FONT="Courier New"][B]/fledger[/B][/FONT][/I][/COLOR]
 [LIST]
 [*][B]Find:[/B] type part of an item or set name in the Find box to see how many you own and where, on every character and account read so far. Clear the box to go back. [FONT="Courier New"][B]/fledger find <words>[/B][/FONT] does the same in chat.
-[*][B]Tiles:[/B] total items, different items, stacks, gold, vendor value and characters read, with the change since yesterday. Vendor value counts its change from the last day you opened the summary.
+[*][B]Tiles:[/B] total items, different items, stacks, gold, vendor value, market value (when turned on) and characters read, with the change since yesterday. Vendor value counts its change from the last day you opened the summary.
 [*][B]Currencies:[/B] every currency on characters and in the bank (account-wide ones count as bank), with the total and how much it changed since yesterday and over the last 7 days. Currencies update the moment they change.
 [*][B]Where it is:[/B] items, stacks, vendor value and share for each place: characters, companions, bank, craft bag, house storage, Furniture Vault and placed furniture.
 [*][B]Gold over time:[/B] a bar for each saved day, up to 120.
@@ -106,6 +108,18 @@ A list of every item you own on every account, in the style of Inventory Insight
 [*][B]Characters:[/B] items carried and equipped, gold, and when each was last read. Characters not read yet are listed too, and a deleted character is marked with the command that removes it.
 [/LIST]
 The change columns compare against a total saved once a day (at logout, reload, zoning and when you open the summary), so they fill in from your second day. If there is no total from exactly yesterday or 7 days ago, the heading shows the date it compares to instead. Totals are kept for 120 days. Rises show in green, drops in rose, and gold in gold with the game's coin icon.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Market value[/B][/COLOR][/FONT][/SIZE]
+What your items would sell for to other players. Starts turned off: Inventory Ledger settings > Market value. Pick where prices come from under [B]Prices from[/B] (only the price addons you have are listed).
+[LIST]
+[*][B]Summary:[/B] a Market value tile next to Vendor value, with the change since the last day you opened the summary, and a Market value column in Where it is, By item type and By quality. The craft bag row tells you what your crafting materials are worth.
+[*][B]Inventory window:[/B] a Worth column you can sort by, and under the list what everything the filters show is worth. A second switch in the same box hides the column.
+[*][B]Which price:[/B] Tamriel Trade Centre's sale average, or its suggested price for items with no recent sales. Master Merchant and Arkadius' Trade Tools give their average sale price.
+[*][B]What counts:[/B] only items that are not bound and not stolen. Guild bank items never count.
+[*][B]Missing prices:[/B] items with no price show "no price" and are left out of the totals; the summary and the window say how many.
+[*][B]Old prices:[/B] when Tamriel Trade Centre prices were downloaded more than 2 days ago, the summary and the window say so. Run the TTC Client to update them.
+[*][B]Light on the game:[/B] prices are looked up only while the summary or the inventory window shows, a few at a time, never in a fight, at a crafting station or right after items move, and kept until you log out.
+[/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Copy window[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I][FONT="Courier New"][B]/fledger copy[/B][/FONT], or Export / Copy on the summary[/I][/COLOR]
