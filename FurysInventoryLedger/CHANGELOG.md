@@ -1,8 +1,5 @@
 # Changelog
 
-## 2026.12.17.01
-- **Keys in Controls:** this addon's keys now sit under one **Fury's Addons** header in Controls > Keybindings, together with the other Fury addons' keys, each named with its addon first (for example "Inventory Ledger - ..."). Keys you already set stay set.
-
 ## 2026.12.16.03
 - **New: Market value (starts turned off):** what your items would sell for to other players. Turn it on in Inventory Ledger settings > Market value. It needs a price addon you may already have: Tamriel Trade Centre on its own, or LibPrice with Tamriel Trade Centre, Master Merchant or Arkadius' Trade Tools (pick one under Prices from).
 - **Summary:** a Market value tile next to Vendor value, with the change since the last day you opened the summary, and a Market value column in Where it is, By item type and By quality. Your craft bag row answers "what are my crafting materials worth".
