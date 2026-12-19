@@ -427,7 +427,7 @@ local function MakeTypeButtons()
         prev = b
     end
     local hint = WINDOW_MANAGER:CreateControl(holder:GetName() .. "Hint", holder, CT_LABEL)
-    hint:SetFont("$(ANTIQUE_FONT)|14|soft-shadow-thin")
+    hint:SetFont(FIL.Theme.Font("$(ANTIQUE_FONT)|14|soft-shadow-thin"))
     T.Paint(hint, T.MUTED)
     hint:SetAnchor(LEFT, prev, RIGHT, 10, 0)
     hint:SetText(GetString(FURYSINVENTORYLEDGER_CLICK_ONE_TYPE_CTRL_CLICK_ADD))
@@ -548,6 +548,7 @@ local function PaintRows()
     local fit = RowsThatFit()
     for i = #rowControls + 1, fit do
         local row = WINDOW_MANAGER:CreateControlFromVirtual(list:GetName() .. "Row" .. i, list, "FurysInventoryLedgerBrowserRow")
+        FIL.ThemeRow(row, "FurysInventoryLedgerBrowserRow")
         row:SetAnchor(TOPLEFT, list, TOPLEFT, 0, (i - 1) * ROW_HEIGHT)
         row:SetAnchor(TOPRIGHT, list, TOPRIGHT, -BAR_W, (i - 1) * ROW_HEIGHT)
         row.highlight = WINDOW_MANAGER:CreateControlFromVirtual(row:GetName() .. "Highlight", row, "ZO_ThinListHighlight")

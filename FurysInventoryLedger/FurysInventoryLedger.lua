@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.19.01"
+FIL.version = "2026.12.19.02"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -21,7 +21,6 @@ local PAGE_CHARS    = 28000      -- in-game copy window page size (the edit box 
 local HOUSE_DELAY_MS = 4000      -- give placed furniture time to load after zoning into a house
 local FIRST_STEP_MS = 2000       -- 1.8.1: the login read starts this long after the loading screen
 
-local TAG = "|cA08CFF"   -- Fury Night violet (LibFury)
 local function Msg(text, ...)
     FIL.Theme.Chat(zo_strformat(text, ...))   -- 1.6.4: the shared chat line (LibFury)
 end
@@ -1318,7 +1317,7 @@ local function CopyBox(shown)
     if copyBox then return copyBox end
     local T = FIL.Theme
     copyBox = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerWindowCopyBox", FurysInventoryLedgerWindow, CT_EDITBOX)
-    copyBox:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
+    copyBox:SetFont(FIL.Theme.Font("$(ANTIQUE_FONT)|18|soft-shadow-thin"))
     copyBox:SetDimensions(1, 1)
     copyBox:SetAlpha(0)
     copyBox:SetAnchor(TOPLEFT, FurysInventoryLedgerWindow, TOPLEFT, 0, 0)
@@ -1378,7 +1377,7 @@ local function BuildSettings()
     settingsPanel = LAM:RegisterAddonPanel("FurysInventoryLedgerSettings", {
         type = "panel",
         name = FIL.title,
-        displayName = TAG .. FIL.title .. "|r",
+        displayName = "|c" .. FIL.Theme.HEX.VIOLET .. FIL.title .. "|r",
         author = "Furyous",
         version = FIL.version,
         website = "https://www.esoui.com/downloads/info5099.html",
@@ -1523,6 +1522,7 @@ local function BuildSettings()
     }
     for _, option in ipairs(windowsTools) do options[#options + 1] = option end
     for _, o in ipairs(FIL.Theme.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
+    for _, o in ipairs(FIL.Theme.ThemeOptions()) do options[#options + 1] = o end   -- 2026.12.19: Theme (Fury's theme / ESO theme)
     options = Boxes(options)   -- 1.8.5: each feature in its own box
     FIL.Theme.MoreOptions(options)   -- 1.6.3: the other Fury addons, at the very end (open)
     LAM:RegisterOptionControls("FurysInventoryLedgerSettings", options)
