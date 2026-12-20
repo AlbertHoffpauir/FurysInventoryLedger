@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.19.04
+- ESO theme: the Gold over time bars are the game's grey-tan instead of solid white (today stays gold).
+
 ## 2026.12.19.02
 - **New: Theme box.** Pick "Fury's theme" or the "ESO theme" (the game's own look) for all Fury addons at once, or for Inventory Ledger alone. Its windows, rows and chat lines follow it after a reload of the UI. Needs LibFury 2026.12.19.05.
 

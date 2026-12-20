@@ -582,7 +582,7 @@ local function GoldChart(history, goldName)
         local g = history[day].cur[goldName]
         -- the lowest day still gets a short bar, so every saved day is visible
         local h = 8 + ((span > 0) and math.floor((g - low) * (CHART_H - 8) / span) or 0)
-        NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD or T.VIOLET)
+        NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD or (T.ESO and T.MUTED or T.VIOLET))   -- 2026.12.19.04: the ESO theme's accent is white; its bars are the game's grey-tan
     end
     y = y + CHART_H + 6
     NewLabel(LABEL_W, y, plotW, 18, GetString(FURYSINVENTORYLEDGER_EACH_BAR_IS_ONE_SAVED_DAY), "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED)
