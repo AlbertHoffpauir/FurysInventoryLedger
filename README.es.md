@@ -10,7 +10,7 @@
 **Cada objeto que tienes, en una sola lista.**
 <!-- /md-only -->
 
-¿Te has preguntado alguna vez dónde acabó aquel objeto, o cuántos tienes de verdad de algo? El registro guarda una lista de cada objeto que tienes: en cada personaje, en el banco, la bolsa de artesanía, el almacén de tu casa, el Furniture Vault y los muebles colocados en tus casas. También guarda tu oro y cualquier otro tipo de dinero. Consúltalo todo en una sola página de resumen, encuentra cualquier objeto en segundos o lleva la lista a Excel.
+¿Te has preguntado alguna vez dónde acabó aquel objeto, o cuántos tienes de verdad de algo? El registro guarda una lista de cada objeto que tienes: en cada personaje, en el banco, el arcón de artesanía, el almacén de tu casa, la Cámara de mobiliario y los muebles colocados en tus casas. También guarda tu oro y cualquier otro tipo de dinero. Consúltalo todo en una sola página de resumen, encuentra cualquier objeto en segundos o lleva la lista a Excel.
 
 ## Lo que necesitas
 
@@ -30,7 +30,7 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 2. Inicia sesión con uno de tus personajes.
 3. Escribe `/fledger` en el chat y pulsa Enter. Se abre el resumen.
 4. La primera vez se abre también la guía **Empieza aquí**. Síguela. Lleva unos dos minutos.
-5. Inicia sesión una vez con cada uno de tus otros personajes. Abre una vez cada cofre de almacenamiento y el Furniture Vault. Entra una vez en cada casa que tengas.
+5. Inicia sesión una vez con cada uno de tus otros personajes. Abre una vez cada cofre de almacenamiento y la Cámara de mobiliario. Entra una vez en cada casa que tengas.
 
 Eso es todo. A partir de ahora la lista se mantiene al día sola mientras juegas.
 
@@ -44,7 +44,7 @@ Empieza aquí es un recorrido corto que te enseña el addon paso a paso. Cada pa
 - El último paso te dice lo que has encendido.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título del resumen, o escribe `/fledger start`.
 
-Los pasos: qué hace el registro, llenar la lista, abrir el resumen, qué muestra el resumen, buscar cualquier cosa que tengas, la ventana de inventario, los bancos de hermandad, el valor de mercado y Excel.
+Los pasos: qué hace el registro, llenar la lista, abrir el resumen, qué muestra el resumen, buscar cualquier cosa que tengas, la ventana de inventario, los bancos del gremio, el valor de mercado y Excel.
 
 ## Cómo abrir cada cosa
 
@@ -55,16 +55,16 @@ Los pasos: qué hace el registro, llenar la lista, abrir el resumen, qué muestr
 ## Qué lista
 
 - **Cada personaje:** sus bolsas, el equipo que lleva, el equipo de su compañero y su dinero (oro, Puntos de Alianza, Tel Var, vales de encargos).
-- **Toda tu cuenta:** el banco, la bolsa de artesanía, el dinero del banco y el dinero compartido por la cuenta, como los Cristales de transmutación y las Llaves de los Intrépidos.
-- **Almacén de casa:** cada cofre, por su nombre o apodo, y el **Furniture Vault**.
+- **Toda tu cuenta:** el banco, el arcón de artesanía, el dinero del banco y el dinero compartido por la cuenta, como los Cristales de transmutación y las Llaves de los Intrépidos.
+- **Almacén de casa:** cada cofre, por su nombre o apodo, y la **Cámara de mobiliario**.
 - **Muebles colocados:** contados por casa, en las casas que tienes.
 
 El mismo objeto en el mismo lugar se suma. Las copias robadas tienen su propia fila.
 
 ## Cuándo lee
 
-- Cuando inicias sesión, y un momento después de que cambie algo en tus bolsas, el banco o la bolsa de artesanía.
-- Almacén de casa y Furniture Vault: cuando los abres y los cierras.
+- Cuando inicias sesión, y un momento después de que cambie algo en tus bolsas, el banco o el arcón de artesanía.
+- Almacén de casa y Cámara de mobiliario: cuando los abres y los cierras.
 - Muebles colocados: cuando entras en una casa que tienes, y después de colocar o recoger muebles allí.
 - Tus otros personajes solo se actualizan cuando inicias sesión con ellos.
 - ¿Falta algo? La lista **Por leer** del resumen te dice qué falta y cómo añadirlo. Desaparece cuando no queda nada.
@@ -76,9 +76,9 @@ Escribe `/fledger`. Es una sola página larga. Desplázate hacia abajo para verl
 - **Buscar (arriba a la derecha):** escribe parte del nombre de un objeto o set. La página muestra cada coincidencia, cuántos tienes y dónde, en todos los personajes y cuentas. Vacía la casilla para volver. En el chat, `/fledger find dreugh wax` hace lo mismo.
 - **Fichas:** total de objetos, objetos distintos, montones, oro, lo que valen vendidos en una tienda (valor en tienda) y personajes leídos. Los números pequeños muestran el cambio desde ayer.
 - **Monedas:** cada tipo de dinero de tus personajes y del banco, con el total y cuánto ha cambiado hoy y en los últimos 7 días. El dinero compartido por toda la cuenta cuenta como banco.
-- **Dónde está:** objetos, montones y valor de cada lugar: personajes, compañeros, banco, bolsa de artesanía, almacén de casa, Furniture Vault y muebles colocados.
+- **Dónde está:** objetos, montones y valor de cada lugar: personajes, compañeros, banco, arcón de artesanía, almacén de casa, Cámara de mobiliario y muebles colocados.
 - **Oro a lo largo del tiempo:** una barra por cada día guardado, hasta 120 días.
-- **Espacio libre:** huecos usados y libres en el banco, cada cofre y el Furniture Vault. Casi lleno se ve en ámbar, lleno en rosa. Los huecos libres en la bolsa de cada personaje están en la lista Personajes.
+- **Espacio libre:** huecos usados y libres en el banco, cada cofre y la Cámara de mobiliario. Casi lleno se ve en ámbar, lleno en rosa. Los huecos libres en la bolsa de cada personaje están en la lista Personajes.
 - **Por tipo de objeto** y **Por calidad:** cuántos tienes de cada uno.
 - **Montones repartidos:** el mismo objeto guardado en más de un lugar, y cuántos hay en cada uno. Útil para ordenar.
 - **Equipo por set:** tus sets por número de piezas, y quién los tiene.
@@ -91,19 +91,19 @@ Los números verdes subieron. Los números en rosa bajaron. El oro se ve en dora
 
 ## Descripciones emergentes de objetos
 
-Activa **Mostrar lo que tengo en las descripciones emergentes** (ajustes de Inventory Ledger > Descripciones emergentes, o en la guía Empieza aquí). Luego deja el ratón sobre cualquier objeto. Verás una línea como «Tienes 412: Banco 200, Bolsa de artesanía 212». Cuenta todos los personajes y cuentas que el addon ha leído.
+Activa **Mostrar lo que tengo en las descripciones emergentes** (ajustes de Inventory Ledger > Descripciones emergentes, o en la guía Empieza aquí). Luego deja el ratón sobre cualquier objeto. Verás una línea como «Tienes 412: Banco 200, Arcón de artesanía 212». Cuenta todos los personajes y cuentas que el addon ha leído.
 
-Activa también **Una línea por lugar**, y cada lugar tiene su propia línea con un pequeño icono (bolsa, equipado, banco, bolsa de artesanía, casa) y su cuenta. Hasta 10 lugares.
+Activa también **Una línea por lugar**, y cada lugar tiene su propia línea con un pequeño icono (bolsa, equipado, banco, arcón de artesanía, casa) y su cuenta. Hasta 10 lugares.
 
 ## La ventana de inventario
 
-Una lista de cada objeto que tienes en todas las cuentas, con filtros. Puede ir junto a la bolsa, el banco, el banco de hermandad y el almacén de casa. Cada una empieza apagada: actívalas en ajustes de Inventory Ledger > Ventana de inventario. O ábrela por separado con `/fledger window` o una tecla.
+Una lista de cada objeto que tienes en todas las cuentas, con filtros. Puede ir junto a la bolsa, el banco, el banco del gremio y el almacén de casa. Cada una empieza apagada: actívalas en ajustes de Inventory Ledger > Ventana de inventario. O ábrela por separado con `/fledger window` o una tecla.
 
 Cómo usarla:
 
-1. Elige una **Cuenta** y un **Lugar** arriba (bolsa, equipado, compañero, banco, bolsa de artesanía, almacén, Furniture Vault, colocado).
+1. Elige una **Cuenta** y un **Lugar** arriba (bolsa, equipado, compañero, banco, arcón de artesanía, almacén, Cámara de mobiliario, colocado).
 2. Haz clic en un **botón de tipo**, como las pestañas de la bolsa del juego. Un clic elige un tipo. Ctrl+clic añade o quita uno.
-3. Acota con **Ranura**, **Peso**, **Calidad** y **Rasgo**. Cada lista admite varias elecciones. Las elecciones de una lista significan «cualquiera de estas». Las listas juntas significan «todas estas». Así, Cabeza + Hombros, Pesada, Legendaria muestra solo cascos y hombreras pesados dorados.
+3. Acota con **Ranura**, **Peso**, **Calidad** y **Rasgo**. Cada lista admite varias elecciones. Las elecciones de una lista significan «cualquiera de estas». Las listas juntas significan «todas estas». Así, Cabeza + Hombros, Pesada, Legendario muestra solo cascos y hombreras pesados dorados.
 4. Escribe en **Buscar** para buscar por nombre, o solo por nombre de set.
 5. La línea **Mostrando:** dice qué está filtrado. **Limpiar** lo devuelve todo.
 
@@ -113,16 +113,16 @@ Más:
 - Deja el ratón sobre la moneda, o haz clic en ella, para ver cada tipo de dinero en todas las cuentas y el oro por cuenta. Déjalo sobre la bolsa para ver el espacio de bolsa y banco.
 - Arrastra el título para mover la ventana. Arrastra un borde o una esquina para cambiar su tamaño. Junto a la bolsa y por separado, cada una recuerda su propio sitio. **Restablecer posición y tamaño** en los ajustes la devuelve a su sitio.
 
-**Bancos de hermandad (opcional):** activa ajustes de Inventory Ledger > Ventana de inventario > **Leer bancos de hermandad**. Luego abre una vez el banco de cada hermandad. Los bancos de hermandad aparecen en la lista Lugar. Se mantienen aparte de lo que tienes: las descripciones emergentes de objetos listan cada banco de hermandad en su propia línea, y el resumen, Buscar y el archivo de Excel los dejan fuera.
+**Bancos del gremio (opcional):** activa ajustes de Inventory Ledger > Ventana de inventario > **Leer bancos del gremio**. Luego abre una vez el banco de cada gremio. Los bancos del gremio aparecen en la lista Lugar. Se mantienen aparte de lo que tienes: las descripciones emergentes de objetos listan cada banco del gremio en su propia línea, y el resumen, Buscar y el archivo de Excel los dejan fuera.
 
 ## Valor de mercado (opcional)
 
 Lo que valdrían tus objetos vendidos a otros jugadores. Actívalo en ajustes de Inventory Ledger > Valor de mercado, y elige de dónde salen los precios en **Precios de**. Solo se listan los addons de precios que tienes activados.
 
-- **Resumen:** una ficha Valor de mercado junto a Valor en tienda, y una columna Valor de mercado en Dónde está, Por tipo de objeto y Por calidad. La fila de la bolsa de artesanía te dice cuánto valen tus materiales de artesanía.
+- **Resumen:** una ficha Valor de mercado junto a Valor en tienda, y una columna Valor de mercado en Dónde está, Por tipo de objeto y Por calidad. La fila del arcón de artesanía te dice cuánto valen tus materiales de artesanía.
 - **Ventana de inventario:** una columna Valor por la que puedes ordenar, y el valor total de lo que muestran los filtros. Un segundo interruptor en la misma casilla oculta la columna.
 - **Qué precio:** la media de ventas de Tamriel Trade Centre, o su precio sugerido para objetos sin ventas recientes. Master Merchant y Arkadius' Trade Tools dan su precio medio de venta.
-- **Qué cuenta:** solo los objetos que no están ligados ni son robados. Los objetos de bancos de hermandad nunca cuentan.
+- **Qué cuenta:** solo los objetos que no están ligados ni son robados. Los objetos de bancos del gremio nunca cuentan.
 - **Sin precio:** los objetos sin precio dicen «sin precio» y quedan fuera de los totales. El resumen y la ventana dicen cuántos son.
 - **Precios viejos:** cuando los precios de Tamriel Trade Centre tienen más de 2 días, el resumen y la ventana te lo dicen. Ejecuta el TTC Client para actualizarlos.
 - **Ligero para tu juego:** los precios solo se consultan mientras el resumen o la ventana están abiertos, de pocos en pocos, nunca en combate, en una estación de artesanía ni justo después de que se muevan objetos.
@@ -155,7 +155,7 @@ Los archivos .cmd y .ps1 son texto plano. Puedes abrirlos en el Bloc de notas pa
 
 - **Ventana de copia:** tabulador o coma entre columnas, y un botón para abrirla.
 - **Descripciones emergentes:** la línea «Tienes», y una línea por lugar.
-- **Ventana de inventario:** junto a la bolsa, el banco, el banco de hermandad y el almacén de casa, leer bancos de hermandad, abrirla, y restablecer su posición y tamaño.
+- **Ventana de inventario:** junto a la bolsa, el banco, el banco del gremio y el almacén de casa, leer bancos del gremio, abrirla, y restablecer su posición y tamaño.
 - **Valor de mercado:** activarlo, elegir de dónde salen los precios, y la columna Valor.
 - **Lectura:** volver a leer ahora mismo este personaje y tu almacenamiento.
 - **Herramientas de Windows:** preparar el archivo de Excel y obtener las herramientas.
@@ -193,7 +193,7 @@ Los nombres antiguos (`/ledger`, `/ledgersettings`) siguen funcionando.
 
 ## Opcional: Fury's Command Center
 
-Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) instalado, este addon añade fichas a la barra del Command Center y una tarjeta a su ventana: poco espacio en bolsa o banco, materiales que se agotan, oro en todos los personajes y ventas de la tienda de hermandad que acaban pronto. Ajústalas en ajustes de Inventory Ledger > Fichas del Command Center: cuántos huecos libres cuentan como poco espacio, y qué materiales mantener con existencias.
+Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) instalado, este addon añade fichas a la barra del Command Center y una tarjeta a su ventana: poco espacio en bolsa o banco, materiales que se agotan, oro en todos los personajes y ventas de la tienda del gremio que acaban pronto. Ajústalas en ajustes de Inventory Ledger > Fichas del Command Center: cuántos huecos libres cuentan como poco espacio, y qué materiales mantener con existencias.
 
 ## Datos guardados
 
@@ -201,12 +201,12 @@ Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) insta
 
 ## Más de Fury
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): iguala tus otras cuentas de este PC con la principal: ajustes, teclas, ajustes de addons y configuraciones.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más configuraciones que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): iguala tus otras cuentas de este PC con la principal: ajustes, teclas, ajustes de addons y arquetipos.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más arquetipos que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un tablero: líneas de habilidades, artesanía, investigación, encargos diarios, monedero y equipo.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): una pequeña barra con recuentos en vivo de todos tus addons de Fury (solicitudes, alertas del banco, encargos, espacio en la bolsa y más), y una ventana con una tarjeta para cada uno.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): el kit del oficial: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, rifas, inscripciones a eventos y reclutamiento.
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmontar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmantelar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): para tanques: un aviso cuando tu objetivo no está provocado, una lista de provocaciones con temporizadores, un medidor, una página con tu mitigación frente a los límites y un análisis completo de cada combate que puedes guardar.
 
 Todos gratis en ESOUI y en Minion.

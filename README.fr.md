@@ -10,7 +10,7 @@
 **Chaque objet que vous possédez, dans une seule liste.**
 <!-- /md-only -->
 
-Vous vous êtes déjà demandé où est passé un objet, ou combien vous en avez vraiment ? Le registre garde une liste de chaque objet que vous possédez : sur chaque personnage, en banque, dans le sac d'artisanat, dans le stockage de vos maisons, dans le Coffre à mobilier, et le mobilier placé dans vos maisons. Il garde aussi votre or et toutes les autres sortes de monnaie. Consultez tout sur une seule page de résumé, retrouvez n'importe quel objet en quelques secondes, ou emportez la liste dans Excel.
+Vous vous êtes déjà demandé où est passé un objet, ou combien vous en avez vraiment ? Le registre garde une liste de chaque objet que vous possédez : sur chaque personnage, en banque, dans le sac d'artisanat, dans le stockage de vos maisons, dans le Garde-meubles, et les meubles placés dans vos maisons. Il garde aussi votre or et toutes les autres sortes de monnaie. Consultez tout sur une seule page de résumé, retrouvez n'importe quel objet en quelques secondes, ou emportez la liste dans Excel.
 
 ## Ce qu'il vous faut
 
@@ -28,9 +28,9 @@ L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour
 
 1. Installez l'addon et les trois bibliothèques, puis lancez le jeu.
 2. Connectez-vous sur l'un de vos personnages.
-3. Tapez `/fledger` dans le chat et appuyez sur Enter. Le résumé s'ouvre.
+3. Tapez `/fledger` dans le chat et appuyez sur Entrée. Le résumé s'ouvre.
 4. La première fois, le guide **Commencer ici** s'ouvre aussi. Suivez-le. Il prend environ deux minutes.
-5. Connectez-vous une fois sur chacun de vos autres personnages. Ouvrez une fois chaque coffre de stockage et le Coffre à mobilier. Entrez une fois dans chaque maison que vous possédez.
+5. Connectez-vous une fois sur chacun de vos autres personnages. Ouvrez une fois chaque coffre de stockage et le Garde-meubles. Entrez une fois dans chaque maison que vous possédez.
 
 C'est tout. Désormais, la liste se tient à jour d'elle-même pendant que vous jouez.
 
@@ -48,24 +48,24 @@ Les étapes : ce que fait le registre, remplir la liste, ouvrir le résumé, ce 
 
 ## Comment ouvrir les fenêtres
 
-- **Résumé :** tapez `/fledger` et appuyez sur Enter.
+- **Résumé :** tapez `/fledger` et appuyez sur Entrée.
 - **Fenêtre d'inventaire :** tapez `/fledger window`, ou activez-la à côté du sac ou de la banque (voir plus bas).
-- **Touches :** appuyez sur Esc, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Inventory Ledger**, vous pouvez définir une touche pour ouvrir ou fermer le résumé, la fenêtre de copie et la fenêtre d'inventaire. Aucune n'a de touche au départ.
+- **Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Inventory Ledger**, vous pouvez définir une touche pour ouvrir ou fermer le résumé, la fenêtre de copie et la fenêtre d'inventaire. Aucune n'a de touche au départ.
 
 ## Ce qu'il liste
 
 - **Chaque personnage :** ses sacs, l'équipement qu'il porte, l'équipement de son compagnon, et sa monnaie (or, points d'Alliance, Tel Var, bons d'ordre).
 - **Tout votre compte :** la banque, le sac d'artisanat, la monnaie en banque, et la monnaie partagée par le compte, comme les cristaux de transmutation et les clés des Indomptables.
-- **Stockage de maison :** chaque coffre, par son nom ou son surnom, et le **Coffre à mobilier**.
-- **Mobilier placé :** compté par maison, pour les maisons que vous possédez.
+- **Stockage de maison :** chaque coffre, par son nom ou son surnom, et le **Garde-meubles**.
+- **Meubles placés :** comptés par maison, pour les maisons que vous possédez.
 
 Un même objet au même endroit est additionné. Les exemplaires volés ont leur propre ligne.
 
 ## Quand il lit
 
 - Quand vous vous connectez, et un instant après chaque changement dans vos sacs, votre banque ou votre sac d'artisanat.
-- Stockage de maison et Coffre à mobilier : quand vous les ouvrez et les fermez.
-- Mobilier placé : quand vous entrez dans une maison que vous possédez, et après avoir placé ou ramassé du mobilier dans celle-ci.
+- Stockage de maison et Garde-meubles : quand vous les ouvrez et les fermez.
+- Meubles placés : quand vous entrez dans une maison que vous possédez, et après avoir placé ou ramassé des meubles dans celle-ci.
 - Vos autres personnages ne se mettent à jour que quand vous vous connectez sur eux.
 - Quelque chose vous a échappé ? La liste **Reste à lire** du résumé vous dit ce qui manque et comment l'ajouter. Elle disparaît quand il ne reste rien.
 
@@ -76,9 +76,9 @@ Tapez `/fledger`. C'est une seule longue page. Faites défiler vers le bas pour 
 - **Recherche (en haut à droite) :** tapez une partie d'un nom d'objet ou d'ensemble. La page montre chaque résultat, combien vous en possédez, et où, sur chaque personnage et chaque compte. Videz la case pour revenir. Dans le chat, `/fledger find dreugh wax` fait de même.
 - **Tuiles :** total des objets, objets différents, piles, or, ce que le tout rapporte chez un marchand (valeur marchand) et personnages lus. Les petits nombres montrent l'évolution depuis hier.
 - **Monnaies :** chaque sorte de monnaie sur vos personnages et en banque, avec le total et de combien elle a changé aujourd'hui et sur les 7 derniers jours. La monnaie partagée par tout le compte compte comme banque.
-- **Où ça se trouve :** objets, piles et valeur pour chaque lieu : personnages, compagnons, banque, sac d'artisanat, stockage de maison, Coffre à mobilier et mobilier placé.
+- **Où ça se trouve :** objets, piles et valeur pour chaque lieu : personnages, compagnons, banque, sac d'artisanat, stockage de maison, Garde-meubles et meubles placés.
 - **Or au fil du temps :** une barre pour chaque jour enregistré, jusqu'à 120 jours.
-- **Place restante :** emplacements utilisés et libres dans la banque, chaque coffre et le Coffre à mobilier. Presque plein s'affiche en ambre, plein en rose. Les emplacements de sac libres de chaque personnage se trouvent dans la liste Personnages.
+- **Place restante :** emplacements utilisés et libres dans la banque, chaque coffre et le Garde-meubles. Presque plein s'affiche en ambre, plein en rose. Les emplacements de sac libres de chaque personnage se trouvent dans la liste Personnages.
 - **Par type d'objet** et **Par qualité :** combien vous possédez de chaque sorte.
 - **Piles réparties :** le même objet gardé à plusieurs endroits, et combien à chacun. Pratique pour faire du rangement.
 - **Équipement par ensemble :** vos ensembles par nombre de pièces, et qui les détient.
@@ -101,7 +101,7 @@ Une liste de chaque objet que vous possédez sur chaque compte, avec des filtres
 
 Mode d'emploi :
 
-1. Choisissez un **Compte** et un **Lieu** en haut (sac, porté, compagnon, banque, sac d'artisanat, stockage, coffre à mobilier, placé).
+1. Choisissez un **Compte** et un **Lieu** en haut (sac, porté, compagnon, banque, sac d'artisanat, stockage, Garde-meubles, placé).
 2. Cliquez sur un **bouton de type**, comme les onglets du sac du jeu. Un clic choisit un type. Ctrl+clic en ajoute ou en retire un.
 3. Affinez avec **Emplacement**, **Poids**, **Qualité** et **Trait**. Chaque liste accepte plusieurs choix. Les choix dans une liste signifient « l'un de ceux-ci ». Les listes ensemble signifient « tous ceux-ci ». Ainsi Tête + Épaules, Lourde, Légendaire ne montre que les casques et épaulières lourds dorés.
 4. Tapez dans **Recherche** pour chercher par nom, ou par nom d'ensemble seulement.
@@ -151,7 +151,7 @@ Les fichiers .cmd et .ps1 sont du texte simple. Vous pouvez les ouvrir dans le B
 
 ## Réglages
 
-Ouvrez-les avec l'engrenage du résumé ou de la fenêtre de copie, ou Paramètres > Extensions > Fury's Inventory Ledger, ou `/fledger settings`. Chaque fonction a son propre cadre. Cliquez sur un cadre pour l'ouvrir.
+Ouvrez-les avec l'engrenage du résumé ou de la fenêtre de copie, ou Réglages > Extensions > Fury's Inventory Ledger, ou `/fledger settings`. Chaque fonction a son propre cadre. Cliquez sur un cadre pour l'ouvrir.
 
 - **Fenêtre de copie :** tabulation ou virgule entre les colonnes, et un bouton pour l'ouvrir.
 - **Infobulles d'inventaire :** la ligne « Vous en possédez », et une ligne par lieu.
@@ -201,8 +201,8 @@ Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) inst
 
 ## Plus de Fury
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : paramètres, raccourcis, paramètres d'addons et builds.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus de builds que l'armurerie n'a d'emplacements : des variantes illimitées de compétences, barres, attributs, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : réglages, raccourcis, réglages des addons et archétypes.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus d'archétypes que l'armurerie n'a d'emplacements : des variantes illimitées de compétences, barres, caractéristiques, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html) : chaque personnage sur un seul tableau : lignes de compétences, artisanat, recherche, commandes quotidiennes, portefeuille et équipement.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) : une petite bande de compteurs en direct de tous vos addons de Fury (candidatures, alertes de banque, commandes, place dans le sac et plus), et une fenêtre avec une carte pour chacun.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html) : la boîte à outils de l'officier : alertes de banque, rapports sur les membres et l'inactivité, totaux de la semaine du marchand, tombolas, inscriptions aux événements et recrutement.

@@ -10,7 +10,7 @@
 **Jeder Gegenstand, den du besitzt, in einer Liste.**
 <!-- /md-only -->
 
-Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele du von etwas wirklich hast? Das Ledger führt eine Liste von jedem Gegenstand, den du besitzt: auf jedem Charakter, in der Bank, im Handwerksbeutel, in deinem Hauslager, im Einrichtungstresor und bei den Möbeln, die in deinen Häusern platziert sind. Es merkt sich auch dein Gold und jede andere Art von Geld. Sieh dir alles auf einer Übersichtsseite an, finde jeden Gegenstand in Sekunden, oder nimm die Liste mit nach Excel.
+Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele du von etwas wirklich hast? Das Ledger führt eine Liste von jedem Gegenstand, den du besitzt: auf jedem Charakter, in der Bank, im Handwerksbeutel, in deinem Hauslager, im Einrichtungsspeicher und bei den Möbeln, die in deinen Häusern platziert sind. Es merkt sich auch dein Gold und jede andere Art von Geld. Sieh dir alles auf einer Übersichtsseite an, finde jeden Gegenstand in Sekunden, oder nimm die Liste mit nach Excel.
 
 ## Was du brauchst
 
@@ -30,7 +30,7 @@ Das Addon ist für Tastatur und Maus gemacht. Es ist nicht für den Gamepad-Modu
 2. Logge dich mit einem deiner Charaktere ein.
 3. Gib `/fledger` im Chat ein und drücke Enter. Die Zusammenfassung öffnet sich.
 4. Beim ersten Mal öffnet sich auch die Anleitung **Hier starten**. Folge ihr. Sie dauert etwa zwei Minuten.
-5. Logge dich einmal mit jedem deiner anderen Charaktere ein. Öffne jede Lagertruhe und den Einrichtungstresor einmal. Betritt jedes Haus, das dir gehört, einmal.
+5. Logge dich einmal mit jedem deiner anderen Charaktere ein. Öffne jede Lagertruhe und den Einrichtungsspeicher einmal. Betritt jedes Haus, das dir gehört, einmal.
 
 Das ist alles. Ab jetzt hält sich die Liste beim Spielen von selbst auf dem neuesten Stand.
 
@@ -54,9 +54,9 @@ Die Schritte: was das Ledger macht, die Liste füllen, die Zusammenfassung öffn
 
 ## Was es auflistet
 
-- **Jeder Charakter:** sein Inventar, die Ausrüstung, die er trägt, die Ausrüstung seines Gefährten und sein Geld (Gold, Allianzpunkte, Tel-Var-Steine, Schriebscheine).
+- **Jeder Charakter:** sein Inventar, die Ausrüstung, die er trägt, die Ausrüstung seines Gefährten und sein Geld (Gold, Allianzpunkte, Tel'Var-Steine, Schriebscheine).
 - **Dein ganzer Account:** die Bank, der Handwerksbeutel, Geld in der Bank und Geld, das der Account teilt, wie Transmutationskristalle und Unerschrockenen-Schlüssel.
-- **Hauslager:** jede Lagertruhe, mit ihrem Namen oder Spitznamen, und der **Einrichtungstresor**.
+- **Hauslager:** jede Lagertruhe, mit ihrem Namen oder Spitznamen, und der **Einrichtungsspeicher**.
 - **Platzierte Möbel:** pro Haus gezählt, für Häuser, die dir gehören.
 
 Derselbe Gegenstand am selben Ort wird zusammengezählt. Gestohlene Exemplare bekommen eine eigene Zeile.
@@ -64,7 +64,7 @@ Derselbe Gegenstand am selben Ort wird zusammengezählt. Gestohlene Exemplare be
 ## Wann es einliest
 
 - Beim Einloggen, und kurz nachdem sich etwas in deinem Inventar, deiner Bank oder deinem Handwerksbeutel ändert.
-- Hauslager und Einrichtungstresor: wenn du sie öffnest und schließt.
+- Hauslager und Einrichtungsspeicher: wenn du sie öffnest und schließt.
 - Platzierte Möbel: wenn du ein Haus betrittst, das dir gehört, und nachdem du dort Möbel platzierst oder aufnimmst.
 - Deine anderen Charaktere werden nur aktualisiert, wenn du dich mit ihnen einloggst.
 - Etwas verpasst? Die Liste **Noch einzulesen** in der Zusammenfassung sagt dir, was fehlt und wie du es hinzufügst. Sie verschwindet, wenn nichts mehr übrig ist.
@@ -76,9 +76,9 @@ Gib `/fledger` ein. Sie ist eine lange Seite. Scrolle nach unten, um alles zu se
 - **Suchfeld (oben rechts):** gib einen Teil eines Gegenstands- oder Setnamens ein. Die Seite zeigt jeden Treffer, wie viele du besitzt und wo, auf jedem Charakter und Account. Leere das Feld, um zurückzugehen. Im Chat macht `/fledger find dreugh wax` dasselbe.
 - **Kacheln:** Gegenstände insgesamt, verschiedene Gegenstände, Stapel, Gold, was es bei einem Händler bringt (Händlerwert) und eingelesene Charaktere. Kleine Zahlen zeigen die Änderung seit gestern.
 - **Währungen:** jede Art von Geld auf deinen Charakteren und in der Bank, mit der Summe und wie sehr sie sich heute und in den letzten 7 Tagen geändert hat. Geld, das der ganze Account teilt, zählt als Bank.
-- **Wo es ist:** Gegenstände, Stapel und Wert für jeden Ort: Charaktere, Gefährten, Bank, Handwerksbeutel, Hauslager, Einrichtungstresor und platzierte Möbel.
+- **Wo es ist:** Gegenstände, Stapel und Wert für jeden Ort: Charaktere, Gefährten, Bank, Handwerksbeutel, Hauslager, Einrichtungsspeicher und platzierte Möbel.
 - **Gold im Zeitverlauf:** ein Balken für jeden gespeicherten Tag, bis zu 120 Tage.
-- **Freier Platz:** belegte und freie Plätze in der Bank, in jeder Lagertruhe und im Einrichtungstresor. Fast voll wird in Bernstein gezeigt, voll in Rosa. Die freien Inventarplätze jedes Charakters stehen in der Liste Charaktere.
+- **Freier Platz:** belegte und freie Plätze in der Bank, in jeder Lagertruhe und im Einrichtungsspeicher. Fast voll wird in Bernstein gezeigt, voll in Rosa. Die freien Inventarplätze jedes Charakters stehen in der Liste Charaktere.
 - **Nach Gegenstandsart** und **Nach Qualität:** wie viele du von jedem besitzt.
 - **Geteilte Stapel:** derselbe Gegenstand an mehr als einem Ort, und wie viele an jedem. Praktisch zum Aufräumen.
 - **Ausrüstung nach Set:** deine Sets nach Anzahl der Teile, und wer sie hat.
@@ -101,8 +101,8 @@ Eine Liste von jedem Gegenstand, den du auf jedem Account besitzt, mit Filtern. 
 
 So nutzt du es:
 
-1. Wähle oben einen **Account** und einen **Ort** (Inventar, getragen, Gefährte, Bank, Handwerksbeutel, Hauslager, Tresor, platziert).
-2. Klicke einen **Art-Knopf**, wie die Inventar-Reiter des Spiels. Ein Klick wählt eine Art. Ctrl+Klick fügt eine hinzu oder entfernt sie.
+1. Wähle oben einen **Account** und einen **Ort** (Inventar, getragen, Gefährte, Bank, Handwerksbeutel, Hauslager, Einrichtungsspeicher, platziert).
+2. Klicke einen **Art-Knopf**, wie die Inventar-Reiter des Spiels. Ein Klick wählt eine Art. Strg+Klick fügt eine hinzu oder entfernt sie.
 3. Grenze es mit **Slot**, **Gewicht**, **Qualität** und **Eigenschaft** ein. Jede Liste nimmt mehrere Angaben. Angaben in einer Liste bedeuten „eines davon“. Listen zusammen bedeuten „alle davon“. Kopf + Schultern, Schwer, Legendär zeigt also nur goldene schwere Helme und Schultern.
 4. Tippe ins **Suchfeld**, um nach Namen zu suchen, oder nur nach Setnamen.
 5. Die Zeile **Zeigt:** sagt, was gefiltert ist. **Leeren** setzt alles zurück.
@@ -133,7 +133,7 @@ Was deine Gegenstände bei anderen Spielern bringen würden. Schalte es unter In
 
 1. Klicke **Export / Kopieren** in der Zusammenfassung, oder gib `/fledger copy` ein. Das Kopierfenster öffnet sich.
 2. Grenze es mit **Liste** auf diesen Account, einen Charakter oder eine Art von Ort ein, und mit **Art** auf eine Gegenstandsart, wenn du willst.
-3. Klicke **Alles auswählen**, drücke Ctrl+C und füge dann in Excel ein.
+3. Klicke **Alles auswählen**, drücke Strg+C und füge dann in Excel ein.
 
 Große Listen werden in Seiten aufgeteilt. Füge jede Seite unter der letzten ein. Das Kopierfenster lässt die Spalte Item Link weg, damit die Seiten klein bleiben. Spalten werden durch Tabs getrennt (auf dem Bildschirm als |-Zeichen gezeigt). In den Einstellungen kannst du stattdessen Kommas wählen.
 
@@ -202,8 +202,8 @@ Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) inst
 ## Mehr von Fury
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): Bring deine anderen Accounts auf diesem PC auf den Stand deines Hauptaccounts: Einstellungen, Tastenbelegung, Addon-Einstellungen und Builds.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Builds, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Forschung, tägliche Schriebe, Geldbörse und Ausrüstung.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Zusammenstellungen, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
+- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zählern aus all deinen Fury-Addons (Bewerbungen, Bankwarnungen, Schriebe, Inventarplatz und mehr) und ein Fenster mit einer Karte für jedes.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): Kleine Annehmlichkeiten für jeden Tag: Alles auswählen beim Verwerten, ein Anbiss-Alarm beim Angeln mit dem richtigen Köder, ein Warteschlangen-Alarm und eine Sperre für alles, was du trägst.
