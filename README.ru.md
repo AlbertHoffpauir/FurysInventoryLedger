@@ -17,7 +17,7 @@
 Нужны три небольшие библиотеки. Они бесплатны, и без них аддон не загрузится. Найдите каждую в Minion и установите её.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (версия 43 или новее). Создаёт страницу настроек.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.01 или новее). Содержит оформление, всплывающие окна и окна настроек, общие для всех аддонов Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 или новее). Содержит оформление, всплывающие окна и окна настроек, общие для всех аддонов Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 или новее), авторы votan, Sharlikran и Dack. Распределяет работу аддона во времени, чтобы игра шла плавно.
 
 **Только для рыночной стоимости (по желанию):** аддон цен. Tamriel Trade Centre работает сам по себе. Или используйте LibPrice вместе с Tamriel Trade Centre, Master Merchant или Arkadius' Trade Tools.
