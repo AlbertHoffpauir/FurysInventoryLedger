@@ -14,7 +14,7 @@ Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele
 
 ## Was du brauchst
 
-Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und das Addon lädt nicht ohne sie. Minion 3 fügt Bibliotheken nicht für dich hinzu, also suche in Minion nach jeder einzelnen und installiere sie.
+Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und das Addon lädt nicht ohne sie. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
 - [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.17.06 oder neuer). Sie enthält das Aussehen, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
