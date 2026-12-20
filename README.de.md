@@ -17,7 +17,7 @@ Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele
 Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und das Addon lädt nicht ohne sie. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.17.06 oder neuer). Sie enthält das Aussehen, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.01 oder neuer). Sie enthält das Aussehen, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. Sie verteilt die Arbeit des Addons, damit dein Spiel flüssig bleibt.
 
 **Nur für den Marktwert (optional):** ein Preis-Addon. Tamriel Trade Centre funktioniert allein. Oder nutze LibPrice mit Tamriel Trade Centre, Master Merchant oder Arkadius' Trade Tools.
