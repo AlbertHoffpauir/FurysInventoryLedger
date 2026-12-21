@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.06
+- The same words work after every Fury command now: `/fledger move` unlocks every Fury window on the game screen so you can drag it, and `options` or `config` open the settings like `settings` does. The help list ends with the same two lines in every Fury addon.
+
 ## 2026.12.21.05
 - **Guild banks of guilds you left** are kept for a number of days, then removed so old banks never slow the addon down. New slider in Inventory Ledger settings > Inventory window: "Days to keep banks of guilds you left" (1 to 90, 30 recommended). The days count from the first login after you left; join again and the bank stays.
 - The copy window's List picker now has each saved guild bank, so you can copy one before it is removed.

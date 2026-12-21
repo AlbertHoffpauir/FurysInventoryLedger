@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.21.05"
+FIL.version = "2026.12.21.06"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1940,6 +1940,8 @@ local function Slash(args)
         else
             Msg(GetString(FURYSINVENTORYLEDGER_USAGE_FLEDGER_SEP_TAB_OR_FLEDGER))
         end
+    elseif FIL.Theme.SlashWord(cmd) then
+        -- 2026.12.21.06 (one-product review, B2): the same words after every Fury command (LibFury): move, options
     else
         Help(zo_strformat(GetString(LIBFURY_W_N_VN_COMMANDS), FIL.title, FIL.version))
         Help(GetString(FURYSINVENTORYLEDGER_FLEDGER_OPEN_THE_SUMMARY))
@@ -1955,6 +1957,7 @@ local function Slash(args)
         Help(GetString(FURYSINVENTORYLEDGER_FLEDGER_SEP_TAB_FLEDGER_SEP_COMMA))
         Help(GetString(FURYSINVENTORYLEDGER_FLEDGER_SETTINGS_OPEN_THE_SETTINGS_OR))
         Help(GetString(FURYSINVENTORYLEDGER_FLEDGER_TOOLS_GET_THE_WINDOWS_TOOLS))
+        FIL.Theme.SlashHelp("/fledger", "move", "help")
     end
 end
 
