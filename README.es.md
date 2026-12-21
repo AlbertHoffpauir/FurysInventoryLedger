@@ -1,3 +1,5 @@
+![Fury's Inventory Ledger](docs/images/banner.png)
+
 # Fury's Inventory Ledger
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español** | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -17,7 +19,7 @@
 Necesitas tres bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.04 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. Reparte el trabajo del addon para que el juego siga fluido.
 
 **Solo para el Valor de mercado (opcional):** un addon de precios. Tamriel Trade Centre funciona por sí solo. O usa LibPrice con Tamriel Trade Centre, Master Merchant o Arkadius' Trade Tools.
@@ -41,10 +43,21 @@ Empieza aquí es un recorrido corto que te enseña el addon paso a paso. Cada pa
 - Se abre sola la primera vez que abres el resumen.
 - Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
 - Nada se enciende solo. La línea en las descripciones emergentes de objetos lleva la marca **(recomendado)** como un buen primer intento, pero sigue apagada hasta que haces clic en ella.
-- El último paso te dice lo que has encendido.
+- El último paso enumera lo que está activado y lo que está desactivado.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título del resumen, o escribe `/fledger start`.
 
-Los pasos: qué hace el registro, llenar la lista, abrir el resumen, qué muestra el resumen, buscar cualquier cosa que tengas, la ventana de inventario, los bancos del gremio, el valor de mercado y Excel.
+Los diez pasos:
+
+1. **Bienvenida**: qué hace el registro.
+2. **Abrir el resumen**: `/fledger`, el botón o una tecla.
+3. **Llena la lista**: la lista Por leer del resumen te dice lo que falta.
+4. **Busca cualquier cosa que tengas**: la casilla Buscar y `/fledger find`.
+5. **Verlo en cada objeto**: la línea «Tienes» en la descripción emergente de los objetos.
+6. **Leer el resumen**: las partes que conviene conocer, y lo que empieza mañana.
+7. **La ventana de inventario**: junto a la bolsa o al banco, con un botón para abrirla.
+8. **¿Cuánto vale todo? (opcional)**: el valor de mercado, si tienes un addon que sigue los precios.
+9. **Copiarlo fuera (opcional)**: la ventana de copia, y dónde está el archivo completo de Excel.
+10. **Todo listo**: lo que está activado y desactivado, con botones al resumen, a los ajustes y a la guía de una página.
 
 ## Cómo abrir cada cosa
 
@@ -76,13 +89,13 @@ Escribe `/fledger`. Es una sola página larga. Desplázate hacia abajo para verl
 - **Buscar (arriba a la derecha):** escribe parte del nombre de un objeto o set. La página muestra cada coincidencia, cuántos tienes y dónde, en todos los personajes y cuentas. Vacía la casilla para volver. En el chat, `/fledger find dreugh wax` hace lo mismo.
 - **Fichas:** total de objetos, objetos distintos, montones, oro, lo que valen vendidos en una tienda (valor en tienda) y personajes leídos. Los números pequeños muestran el cambio desde ayer.
 - **Monedas:** cada tipo de dinero de tus personajes y del banco, con el total y cuánto ha cambiado hoy y en los últimos 7 días. El dinero compartido por toda la cuenta cuenta como banco.
-- **Dónde está:** objetos, montones y valor de cada lugar: personajes, compañeros, banco, arcón de artesanía, almacén de casa, Cámara de mobiliario y muebles colocados.
 - **Oro a lo largo del tiempo:** una barra por cada día guardado, hasta 120 días.
+- **Dónde está:** objetos, montones y valor de cada lugar: personajes, compañeros, banco, arcón de artesanía, almacén de casa, Cámara de mobiliario y muebles colocados.
 - **Espacio libre:** huecos usados y libres en el banco, cada cofre y la Cámara de mobiliario. Casi lleno se ve en ámbar, lleno en rosa. Los huecos libres en la bolsa de cada personaje están en la lista Personajes.
 - **Por tipo de objeto** y **Por calidad:** cuántos tienes de cada uno.
+- **Los que más tienes:** tus 25 objetos principales, y dónde los guardas.
 - **Montones repartidos:** el mismo objeto guardado en más de un lugar, y cuántos hay en cada uno. Útil para ordenar.
 - **Equipo por set:** tus sets por número de piezas, y quién los tiene.
-- **Los que más tienes:** tus 25 objetos principales, y dónde los guardas.
 - **Personajes:** lo que lleva y viste cada uno, su oro y cuándo se leyó por última vez. Los personajes aún sin leer también aparecen.
 
 Los números verdes subieron. Los números en rosa bajaron. El oro se ve en dorado con el icono de la moneda.
@@ -160,6 +173,8 @@ Los archivos .cmd y .ps1 son texto plano. Puedes abrirlos en el Bloc de notas pa
 - **Lectura:** volver a leer ahora mismo este personaje y tu almacenamiento.
 - **Herramientas de Windows:** preparar el archivo de Excel y obtener las herramientas.
 - **Mensajes del chat:** cuántas líneas de chat muestran los addons de Fury: Todo, Solo lo importante o Nada.
+- **Tema:** el tema de Fury (azul marino y violeta) o el tema de ESO (el aspecto del juego). Vale para todos los addons de Fury a la vez y se ve tras recargar.
+- **Fichas del Command Center:** solo con Fury's Command Center instalado. Con cuántos espacios libres se considera poco espacio, y qué materiales mantener en reserva.
 
 ## Comandos
 

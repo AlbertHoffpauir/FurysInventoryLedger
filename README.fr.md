@@ -1,3 +1,5 @@
+![Fury's Inventory Ledger](docs/images/banner.png)
+
 # Fury's Inventory Ledger
 
 [English](README.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -17,7 +19,7 @@ Vous vous êtes déjà demandé où est passé un objet, ou combien vous en avez
 Il vous faut trois petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.04 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. Elle étale le travail de l'addon pour que votre jeu reste fluide.
 
 **Seulement pour la Valeur de marché (facultatif) :** un addon de prix. Tamriel Trade Centre fonctionne seul. Ou utilisez LibPrice avec Tamriel Trade Centre, Master Merchant ou Arkadius' Trade Tools.
@@ -41,10 +43,21 @@ Commencer ici est une courte visite qui vous fait découvrir l'addon étape par 
 - Il s'ouvre de lui-même la première fois que vous ouvrez le résumé.
 - Vous pouvez faire **Retour**, **Suivant** ou **Passer** à tout moment.
 - Rien ne s'active de soi-même. La ligne dans l'infobulle d'objet porte la mention **(conseillé)** comme bon premier essai, mais elle reste désactivée tant que vous ne cliquez pas dessus.
-- La dernière étape vous dit ce que vous avez activé.
+- La dernière étape liste ce qui est activé et ce qui est désactivé.
 - Le revoir ? Cliquez sur **Commencer ici** dans la barre de titre du résumé, ou tapez `/fledger start`.
 
-Les étapes : ce que fait le registre, remplir la liste, ouvrir le résumé, ce que montre le résumé, retrouver tout ce que vous possédez, la fenêtre d'inventaire, les banques de guilde, la valeur de marché, et Excel.
+Les dix étapes :
+
+1. **Bienvenue** : ce que fait le registre.
+2. **Ouvrir le résumé** : `/fledger`, le bouton ou une touche.
+3. **Remplir la liste** : la liste Reste à lire du résumé vous dit ce qui manque.
+4. **Retrouver tout ce que vous possédez** : la case Recherche et `/fledger find`.
+5. **Le voir sur chaque objet** : la ligne « Vous en possédez » dans les infobulles d'objet.
+6. **Lire le résumé** : les parties à connaître, et ce qui ne commence que demain.
+7. **La fenêtre d'inventaire** : à côté du sac ou de la banque, avec un bouton pour l'ouvrir.
+8. **Combien vaut le tout ? (facultatif)** : la valeur de marché, si vous avez un addon qui suit les prix.
+9. **Le copier ailleurs (facultatif)** : la fenêtre de copie, et où se trouve le fichier Excel complet.
+10. **Tout est prêt** : ce qui est activé et désactivé, avec des boutons vers le résumé, les réglages et le guide en une page.
 
 ## Comment ouvrir les fenêtres
 
@@ -76,13 +89,13 @@ Tapez `/fledger`. C'est une seule longue page. Faites défiler vers le bas pour 
 - **Recherche (en haut à droite) :** tapez une partie d'un nom d'objet ou d'ensemble. La page montre chaque résultat, combien vous en possédez, et où, sur chaque personnage et chaque compte. Videz la case pour revenir. Dans le chat, `/fledger find dreugh wax` fait de même.
 - **Tuiles :** total des objets, objets différents, piles, or, ce que le tout rapporte chez un marchand (valeur marchand) et personnages lus. Les petits nombres montrent l'évolution depuis hier.
 - **Monnaies :** chaque sorte de monnaie sur vos personnages et en banque, avec le total et de combien elle a changé aujourd'hui et sur les 7 derniers jours. La monnaie partagée par tout le compte compte comme banque.
-- **Où ça se trouve :** objets, piles et valeur pour chaque lieu : personnages, compagnons, banque, sac d'artisanat, stockage de maison, Garde-meubles et meubles placés.
 - **Or au fil du temps :** une barre pour chaque jour enregistré, jusqu'à 120 jours.
+- **Où ça se trouve :** objets, piles et valeur pour chaque lieu : personnages, compagnons, banque, sac d'artisanat, stockage de maison, Garde-meubles et meubles placés.
 - **Place restante :** emplacements utilisés et libres dans la banque, chaque coffre et le Garde-meubles. Presque plein s'affiche en ambre, plein en rose. Les emplacements de sac libres de chaque personnage se trouvent dans la liste Personnages.
 - **Par type d'objet** et **Par qualité :** combien vous possédez de chaque sorte.
+- **Les plus possédés :** vos 25 objets principaux, et où vous les gardez.
 - **Piles réparties :** le même objet gardé à plusieurs endroits, et combien à chacun. Pratique pour faire du rangement.
 - **Équipement par ensemble :** vos ensembles par nombre de pièces, et qui les détient.
-- **Les plus possédés :** vos 25 objets principaux, et où vous les gardez.
 - **Personnages :** ce que chacun transporte et porte, son or, et quand il a été lu pour la dernière fois. Les personnages pas encore lus sont listés aussi.
 
 Les nombres verts ont augmenté. Les nombres roses ont baissé. L'or s'affiche en doré avec l'icône de pièce.
@@ -160,6 +173,8 @@ Ouvrez-les avec l'engrenage du résumé ou de la fenêtre de copie, ou Réglages
 - **Lecture :** relire maintenant ce personnage et votre stockage.
 - **Outils Windows :** préparer le fichier Excel et obtenir les outils.
 - **Messages du chat :** combien de lignes de chat les addons de Fury affichent : Tout, Important seulement, ou Aucun.
+- **Thème :** le thème de Fury (bleu marine et violet) ou le thème ESO (l'apparence du jeu). Il vaut pour tous les addons de Fury à la fois et s'affiche après un rechargement.
+- **Tuiles du Command Center :** seulement si Fury's Command Center est installé. À partir de combien d'emplacements libres la place est dite faible, et quels matériaux garder en stock.
 
 ## Commandes
 

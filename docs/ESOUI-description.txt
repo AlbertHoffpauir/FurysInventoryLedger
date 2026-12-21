@@ -1,101 +1,90 @@
-[QUOTE][B]AI disclosure:[/B] This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
+[SIZE="1"][COLOR="#A9A9A9"][B]AI disclosure:[/B] This addon's code was written with the help of an AI coding assistant (Claude by Anthropic), from my designs and instructions. I test every release in game on my own characters and maintain it. Please report any problem in the comments.[/COLOR][/SIZE]
 
-[COLOR="#A08CFF"][B]Credits[/B][/COLOR]
-[LIST]
-[*][COLOR="#B4B0D8"]Inventory Ledger's inventory window and tooltip are modeled on [B]Inventory Insight[/B] by manavortex, AssemblerManiac and Sharlikran. Inventory Insight is a perfect addon, only lacking the multi-account support I needed, and one of my top three favorite addons. I recreated these parts only for that support. All code is my own.[/COLOR]
-[*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
-[*][COLOR="#B4B0D8"]Background work runs on [B]LibAsync[/B] by votan, Sharlikran and Dack.[/COLOR]
-[*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
-[*][COLOR="#B4B0D8"]License: free to use and share for noncommercial purposes ([URL="https://polyformproject.org/licenses/noncommercial/1.0.0"]PolyForm Noncommercial 1.0.0[/URL]). Selling it, or any other commercial use, needs a separate license from me: send me a private message here on ESOUI.[/COLOR]
-[/LIST][/QUOTE]
-
-[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Inventory Ledger[/B][/COLOR][/FONT][/SIZE]
-[SIZE="3"][COLOR="#5CC2FF"][I]Everything you own, everywhere you keep it, in one ledger.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 [CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [COLOR="#A08CFF"][B]Inventory Ledger[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Toolset[/URL][/SIZE][/CENTER]
 
-Ever wonder where that one item went, or how many of something you really have? The ledger keeps a list of every item you own: on every character, in the bank, the craft bag, your house storage, the Furniture Vault, and the furniture placed in your houses. It also keeps your gold and every other kind of money. Look it all up on one summary page, find any item in seconds, or take the list to Excel.
+[CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/banner.png[/IMG][/CENTER]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you need[/B][/COLOR][/FONT][/SIZE]
-You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
-[LIST]
-[*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
-[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.20.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
-[*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack. It spreads the addon's work out so your game stays smooth.
-[/LIST]
-[B]Only for Market value (optional):[/B] a price addon. Tamriel Trade Centre works on its own. Or use LibPrice with Tamriel Trade Centre, Master Merchant or Arkadius' Trade Tools.
+[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43 or newer) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.21.04 or newer) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer). In Minion, search for each one.
+[SIZE="1"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
-The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
+[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md#the-start-here-guide"]Start here guide[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md#the-summary"]The summary[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md#item-tooltips"]Item tooltips[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md#the-inventory-window"]Inventory window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md#market-value-optional"]Market value[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md#getting-it-into-excel"]Excel[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysInventoryLedger/blob/main/README.md#questions"]Questions[/URL] [/CENTER]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Your first five minutes[/B][/COLOR][/FONT][/SIZE]
-[LIST=1]
-[*]Install the addon and the three libraries, then start the game.
-[*]Log in on one of your characters.
+Ever wonder where that one item went, or how many of something you really have? Type a name and the ledger tells you how many you own and where: on every character and account, in the bank, the craft bag, your houses and the Furniture Vault. You never type items in, and nothing leaves your PC.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/divider.png[/IMG]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/icon-search.png[/IMG] [COLOR="#A08CFF"][B]Find any item.[/B][/COLOR] Type part of a name. See how many you own and where, on every character and account.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/icon-eye.png[/IMG] [COLOR="#A08CFF"][B]A "You own" line on every tooltip.[/B][/COLOR] Rest your mouse on an item and see your count, place by place.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/icon-bag.png[/IMG] [COLOR="#A08CFF"][B]An inventory window beside your bag.[/B][/COLOR] Every item on every account, with filters, without leaving the bag or the bank.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/icon-chart.png[/IMG] [COLOR="#A08CFF"][B]Gold over time.[/B][/COLOR] A bar for every day, and what changed since yesterday and over the week.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/icon-coin.png[/IMG] [COLOR="#A08CFF"][B]Market value.[/B][/COLOR] What it all would sell for to other players, using a price addon you already have.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/icon-chest.png[/IMG] [COLOR="#A08CFF"][B]Split stacks and Space left.[/B][/COLOR] The same item in several places, and how full every bank and coffer is.
+
+[CENTER][IMG]https://cdn-eso.mmoui.com/preview/pvw19076.png[/IMG]
+[SIZE="1"][I]Fury's Inventory Ledger in game.[/I][/SIZE][/CENTER]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Start in one minute[/B][/COLOR][/FONT][/SIZE]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/divider.png[/IMG]
+[LIST=1][*]Install the addon and the three libraries, then log in on a character.
 [*]Type [FONT="Courier New"][B]/fledger[/B][/FONT] in chat and press Enter. The summary opens.
 [*]The first time, the [B]Start here[/B] guide opens too. Follow it. It takes about two minutes.
-[*]Log in on each of your other characters once. Open each storage coffer and the Furniture Vault once. Walk into each house you own once.
-[/LIST]
-That's all. From now on the list keeps itself up to date while you play.
+[*]Log in on each of your other characters once. The summary's [B]Still to read[/B] list tells you what else is missing.[/LIST]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The Start here guide[/B][/COLOR][/FONT][/SIZE]
-Start here is a short tour that walks you through the addon one step at a time. Each step has one idea and a few lines to read. Some steps have real switches and buttons, so you can try things as you go. What you set in the guide is really set.
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/divider.png[/IMG]
+[B]The Start here guide[/B]
+[SPOILER]Start here is a short tour, one step at a time. Each step has one subject and a few short lines. Most steps have a real switch or a button, so you try things as you read. What you set in the guide is really set.
 [LIST]
 [*]It opens by itself the first time you open the summary.
 [*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
 [*]Nothing turns on by itself. The item tooltip line is tagged [B](suggested)[/B] as a good first try, but it stays off until you click it.
-[*]The last step tells you what you turned on.
+[*]The last step lists what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the summary's title bar, or type [FONT="Courier New"][B]/fledger start[/B][/FONT].
 [/LIST]
-The steps: what the ledger does, filling the list, opening the summary, what the summary shows, finding anything you own, the inventory window, guild banks, market value, and Excel.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]How to open things[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*][B]Summary:[/B] type [FONT="Courier New"][B]/fledger[/B][/FONT] and press Enter.
-[*][B]Inventory window:[/B] type [FONT="Courier New"][B]/fledger window[/B][/FONT], or turn it on beside the bag or bank (see below).
-[*][B]Keys:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. Under [B]Fury's Inventory Ledger[/B] you can set a key to open or close the summary, the copy window and the inventory window. They all start with no key.
-[/LIST]
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What it lists[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*][B]Each character:[/B] its bags, the gear it wears, its companion's gear, and its money (gold, Alliance Points, Tel Var, writ vouchers).
-[*][B]Your whole account:[/B] the bank, the craft bag, money in the bank, and money shared by the account, like Transmute Crystals and Undaunted Keys.
-[*][B]House storage:[/B] each coffer, by its name or nickname, and the [B]Furniture Vault[/B].
-[*][B]Placed furniture:[/B] counted per house, for houses you own.
-[/LIST]
-The same item in the same place is added together. Stolen copies get their own row.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]When it reads[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*]When you log in, and a moment after anything in your bags, bank or craft bag changes.
-[*]House storage and the Furniture Vault: when you open and close them.
-[*]Placed furniture: when you walk into a house you own, and after you place or pick up furniture there.
-[*]Your other characters only update when you log in on them.
-[*]Missed something? The summary's [B]Still to read[/B] list tells you what is missing and how to add it. It goes away when nothing is left.
-[/LIST]
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The summary[/B][/COLOR][/FONT][/SIZE]
+The ten steps:
+[LIST=1]
+[*][B]Welcome[/B]: what the ledger does.
+[*][B]Open the summary[/B]: [FONT="Courier New"][B]/fledger[/B][/FONT], the button, or a key.
+[*][B]Fill the list[/B]: the summary's Still to read list tells you what is missing.
+[*][B]Find anything you own[/B]: the Find box and [FONT="Courier New"][B]/fledger find[/B][/FONT].
+[*][B]See it on every item[/B]: the "You own" line on item tooltips.
+[*][B]Read the summary[/B]: the parts worth knowing, and what starts tomorrow.
+[*][B]The inventory window[/B]: beside the bag or the bank, with a button to open it.
+[*][B]What is it all worth? (optional)[/B]: market value, when you have an addon that tracks prices.
+[*][B]Copy it out (optional)[/B]: the copy window, and where the full Excel file is.
+[*][B]You're all set[/B]: what is on and what is off, with buttons to the summary, the settings and the one-page guide.
+[/LIST][/SPOILER]
+[B]Every feature[/B]
+[SPOILER][COLOR="#5CC2FF"][B]The summary[/B][/COLOR]
 Type [FONT="Courier New"][B]/fledger[/B][/FONT]. It's one long page. Scroll down to see it all.
 [LIST]
 [*][B]Find (top right):[/B] type part of an item or set name. The page shows every match, how many you own, and where, on every character and account. Clear the box to go back. In chat, [FONT="Courier New"][B]/fledger find dreugh wax[/B][/FONT] does the same.
 [*][B]Tiles:[/B] total items, different items, stacks, gold, what it sells for at a store (vendor value) and characters read. Small numbers show the change since yesterday.
 [*][B]Currencies:[/B] every kind of money on your characters and in the bank, with the total and how much it changed today and over the last 7 days. Money shared by the whole account counts as bank.
-[*][B]Where it is:[/B] items, stacks and value for each place: characters, companions, bank, craft bag, house storage, Furniture Vault and placed furniture.
 [*][B]Gold over time:[/B] one bar for each saved day, up to 120 days.
+[*][B]Where it is:[/B] items, stacks and value for each place: characters, companions, bank, craft bag, house storage, Furniture Vault and placed furniture.
 [*][B]Space left:[/B] used and free slots in the bank, each coffer and the Furniture Vault. Almost full shows in amber, full in rose. Each character's free bag slots are in the Characters list.
 [*][B]By item type[/B] and [B]By quality:[/B] how many of each you own.
+[*][B]Most owned:[/B] your top 25 items, and where you keep them.
 [*][B]Split stacks:[/B] the same item kept in more than one place, and how many in each. Handy for tidying up.
 [*][B]Gear by set:[/B] your sets by number of pieces, and who has them.
-[*][B]Most owned:[/B] your top 25 items, and where you keep them.
 [*][B]Characters:[/B] what each one carries and wears, its gold, and when it was last read. Characters not read yet are listed too.
 [/LIST]
 Green numbers went up. Rose numbers went down. Gold shows in gold with the coin icon.
 
 [B]About the change columns:[/B] the addon saves your totals once a day (when you log out, reload, change zones or open the summary). So the change numbers start on your second day. If there is no total saved from exactly yesterday or 7 days ago, the heading shows the date it compares to. Saved totals are kept for 120 days.
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Item tooltips[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#5CC2FF"][B]Item tooltips[/B][/COLOR]
 Turn on [B]Show what I own on item tooltips[/B] (Inventory Ledger settings > Inventory tooltips, or in the Start here guide). Then rest your mouse on any item. You'll see a line like "You own 412: Bank 200, Craft Bag 212". It counts every character and account the addon has read.
 
 Turn on [B]One line per place[/B] too, and each place gets its own line with a small icon (bag, worn, bank, craft bag, house) and its account. Up to 10 places.
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The inventory window[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#5CC2FF"][B]The inventory window[/B][/COLOR]
 A list of every item you own on every account, with filters. It can sit beside the bag, the bank, the guild bank and house storage. Each starts off: turn them on in Inventory Ledger settings > Inventory window. Or open it on its own with [FONT="Courier New"][B]/fledger window[/B][/FONT] or a key.
 
 How to use it:
@@ -114,7 +103,7 @@ More:
 [/LIST]
 [B]Guild banks (optional):[/B] turn on Inventory Ledger settings > Inventory window > [B]Read guild banks[/B]. Then open each guild's bank once. Guild banks show up in the Place list. They are kept apart from what you own: item tooltips list each guild bank on its own line, and the summary, Find and the Excel file leave them out.
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Market value (optional)[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#5CC2FF"][B]Market value (optional)[/B][/COLOR]
 What your items would sell for to other players. Turn it on in Inventory Ledger settings > Market value, and pick where the prices come from under [B]Prices from[/B]. Only the price addons you have turned on are listed.
 [LIST]
 [*][B]Summary:[/B] a Market value tile next to Vendor value, and a Market value column in Where it is, By item type and By quality. The craft bag row tells you what your crafting materials are worth.
@@ -125,8 +114,44 @@ What your items would sell for to other players. Turn it on in Inventory Ledger 
 [*][B]Old prices:[/B] when Tamriel Trade Centre prices are more than 2 days old, the summary and the window tell you. Run the TTC Client to update them.
 [*][B]Easy on your game:[/B] prices are looked up only while the summary or the window is open, a few at a time, never in a fight, at a crafting station or right after items move.
 [/LIST]
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Getting it into Excel[/B][/COLOR][/FONT][/SIZE]
-[B]The quick way (in game):[/B]
+[B]Needs a price addon:[/B] Tamriel Trade Centre works on its own. Or use LibPrice with Tamriel Trade Centre, Master Merchant or Arkadius' Trade Tools.
+
+[COLOR="#5CC2FF"][B]What it lists[/B][/COLOR]
+[LIST]
+[*][B]Each character:[/B] its bags, the gear it wears, its companion's gear, and its money (gold, Alliance Points, Tel Var, writ vouchers).
+[*][B]Your whole account:[/B] the bank, the craft bag, money in the bank, and money shared by the account, like Transmute Crystals and Undaunted Keys.
+[*][B]House storage:[/B] each coffer, by its name or nickname, and the [B]Furniture Vault[/B].
+[*][B]Placed furniture:[/B] counted per house, for houses you own.
+[/LIST]
+The same item in the same place is added together. Stolen copies get their own row.
+
+[COLOR="#5CC2FF"][B]When it reads[/B][/COLOR]
+[LIST]
+[*]When you log in, and a moment after anything in your bags, bank or craft bag changes.
+[*]House storage and the Furniture Vault: when you open and close them.
+[*]Placed furniture: when you walk into a house you own, and after you place or pick up furniture there.
+[*]Your other characters only update when you log in on them.
+[*]Missed something? The summary's [B]Still to read[/B] list tells you what is missing and how to add it. It goes away when nothing is left.
+[/LIST]
+
+[COLOR="#5CC2FF"][B]Settings[/B][/COLOR]
+Open them with the gear on the summary or the copy window, or Settings > Addons > Fury's Inventory Ledger, or [FONT="Courier New"][B]/fledger settings[/B][/FONT]. Each feature has its own box. Click a box to open it.
+[LIST]
+[*][B]Copy window:[/B] tab or comma between columns, and a button to open it.
+[*][B]Inventory tooltips:[/B] the "You own" line, and one line per place.
+[*][B]Inventory window:[/B] beside the bag, bank, guild bank and house storage, read guild banks, open it, and reset its place and size.
+[*][B]Market value:[/B] turn it on, pick where prices come from, and the Worth column.
+[*][B]Scanning:[/B] read this character and your storage again right now.
+[*][B]Windows tools:[/B] prepare the Excel file and get the tools.
+[*][B]Chat messages:[/B] how many chat lines Fury addons print: All, Important only, or None.
+[*][B]Theme:[/B] Fury's theme (navy and violet) or the ESO theme (the game's own look). It is for every Fury addon at once and shows after a reload.
+[*][B]Command Center tiles:[/B] only with Fury's Command Center installed. How few free slots counts as low, and which materials to keep stocked.
+[/LIST]
+
+[COLOR="#5CC2FF"][B]Optional: Fury's Command Center[/B][/COLOR]
+With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] installed, this addon adds tiles to the Command Center strip and a card to its window: bag or bank space low, materials running low, gold on all characters, and guild store listings ending soon. Set them in Inventory Ledger settings > Command Center tiles: how few free slots counts as low, and which materials to keep stocked.[/SPOILER]
+[B]Getting it into Excel, and the Windows tools[/B]
+[SPOILER][B]The quick way (in game):[/B]
 [LIST=1]
 [*]Click [B]Export / Copy[/B] on the summary, or type [FONT="Courier New"][B]/fledger copy[/B][/FONT]. The copy window opens.
 [*]Use [B]List[/B] to narrow it to this account, one character or one kind of place, and [B]Type[/B] to one item type, if you want.
@@ -144,21 +169,9 @@ Do step 1 each time you want a fresh file. The list only stays in the saved file
 
 The .cmd and .ps1 files are plain text. You can open them in Notepad to see what they do. They only read the addon's own saved file and write one CSV file to your Desktop. They never go online, never touch the game's files, and only run when you start them.
 
-[B]Columns:[/B] Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Settings[/B][/COLOR][/FONT][/SIZE]
-Open them with the gear on the summary or the copy window, or Settings > Addons > Fury's Inventory Ledger, or [FONT="Courier New"][B]/fledger settings[/B][/FONT]. Each feature has its own box. Click a box to open it.
-[LIST]
-[*][B]Copy window:[/B] tab or comma between columns, and a button to open it.
-[*][B]Inventory tooltips:[/B] the "You own" line, and one line per place.
-[*][B]Inventory window:[/B] beside the bag, bank, guild bank and house storage, read guild banks, open it, and reset its place and size.
-[*][B]Market value:[/B] turn it on, pick where prices come from, and the Worth column.
-[*][B]Scanning:[/B] read this character and your storage again right now.
-[*][B]Windows tools:[/B] prepare the Excel file and get the tools.
-[*][B]Chat messages:[/B] how many chat lines Fury addons print: All, Important only, or None.
-[/LIST]
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands[/B][/COLOR][/FONT][/SIZE]
-The old names ([FONT="Courier New"][B]/ledger[/B][/FONT], [FONT="Courier New"][B]/ledgersettings[/B][/FONT]) still work.
+[B]Columns:[/B] Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link.[/SPOILER]
+[B]Commands and keys[/B]
+[SPOILER]The old names ([FONT="Courier New"][B]/ledger[/B][/FONT], [FONT="Courier New"][B]/ledgersettings[/B][/FONT]) still work.
 [LIST]
 [*][FONT="Courier New"][B]/fledger[/B][/FONT] open the summary
 [*][FONT="Courier New"][B]/fledger start[/B][/FONT] the Start here guide
@@ -174,7 +187,14 @@ The old names ([FONT="Courier New"][B]/ledger[/B][/FONT], [FONT="Courier New"][B
 [*][FONT="Courier New"][B]/fledger settings[/B][/FONT] the settings page
 [*][FONT="Courier New"][B]/fledger tools[/B][/FONT] the Windows tools download page
 [/LIST]
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Questions[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][B]Summary:[/B] type [FONT="Courier New"][B]/fledger[/B][/FONT] and press Enter.
+[*][B]Inventory window:[/B] type [FONT="Courier New"][B]/fledger window[/B][/FONT], or turn it on beside the bag or bank (see below).
+[*][B]Keys:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. Under [B]Fury's Inventory Ledger[/B] you can set a key to open or close the summary, the copy window and the inventory window. They all start with no key.
+[/LIST][/SPOILER]
+[B]Questions[/B]
+[SPOILER][B]Does it work with a gamepad?[/B] The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
+
 [B]An item is missing.[/B] Check [B]Still to read[/B] on the summary. The ledger can only list places it has seen. Log in on that character, or open that coffer once.
 
 [B]I deleted a character, but it's still listed.[/B] Type [FONT="Courier New"][B]/fledger forget[/B][/FONT] and its name.
@@ -183,13 +203,11 @@ The old names ([FONT="Courier New"][B]/ledger[/B][/FONT], [FONT="Courier New"][B
 
 [B]Playing two game windows at once?[/B] Each window writes its own copy of the saved file when it logs out or reloads, so the one that saves last wins. Let one window log out before the other logs in.
 
-[B]Does it work in my language?[/B] Yes. Item names, qualities and types come from the game in your language. Column headings are in English.
+[B]Does it work in my language?[/B] Yes. Item names, qualities and types come from the game in your language. Column headings are in English.[/SPOILER]
+[B]Saved data[/B]
+[SPOILER][FONT="Courier New"][B]SavedVariables\FurysInventoryLedger.lua[/B][/FONT]. One file for your whole PC, kept apart per account and megaserver. Nothing leaves your PC.[/SPOILER]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Optional: Fury's Command Center[/B][/COLOR][/FONT][/SIZE]
-With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] installed, this addon adds tiles to the Command Center strip and a card to its window: bag or bank space low, materials running low, gold on all characters, and guild store listings ending soon. Set them in Inventory Ledger settings > Command Center tiles: how few free slots counts as low, and which materials to keep stocked.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Saved data[/B][/COLOR][/FONT][/SIZE]
-[FONT="Courier New"][B]SavedVariables\FurysInventoryLedger.lua[/B][/FONT]. One file for your whole PC, kept apart per account and megaserver. Nothing leaves your PC.
+[SIZE="1"][COLOR="#A9A9A9"][B]Credits:[/B] Inventory Ledger's inventory window and tooltip are modeled on [B]Inventory Insight[/B] by manavortex, AssemblerManiac and Sharlikran. Inventory Insight is a perfect addon, only lacking the multi-account support I needed, and one of my top three favorite addons. I recreated these parts only for that support. All code is my own. The settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator. Background work runs on [B]LibAsync[/B] by votan, Sharlikran and Dack. Game API details come from the ESOUI wiki and ZeniMax's ESO UI source code. License: [URL="https://polyformproject.org/licenses/noncommercial/1.0.0"]PolyForm Noncommercial 1.0.0[/URL]. Free to use and share; selling it needs a separate license from the author.[/COLOR][/SIZE]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]

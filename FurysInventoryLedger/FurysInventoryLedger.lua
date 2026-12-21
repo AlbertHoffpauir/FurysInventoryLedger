@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.21.03"
+FIL.version = "2026.12.21.04"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1588,6 +1588,7 @@ local START = {
     { title = GetString(FURYSINVENTORYLEDGER_N2_THE_SUMMARY), lines = {
         GetString(FURYSINVENTORYLEDGER_TOTALS_WITH_THE_CHANGE_SINCE_YESTERDAY),
         GetString(FURYSINVENTORYLEDGER_TYPE_PART_OF_AN_ITEM_OR),
+        GetString(FURYSINVENTORYLEDGER_SH_START_TOMORROW),   -- 2026.12.21.04
     } },
     { title = GetString(FURYSINVENTORYLEDGER_N3_THE_INVENTORY_WINDOW), lines = {
         GetString(FURYSINVENTORYLEDGER_A_LIST_OF_EVERYTHING_YOU_OWN),
@@ -1599,6 +1600,7 @@ local START = {
     } },
     { title = GetString(FURYSINVENTORYLEDGER_N5_SETTINGS), lines = {
         GetString(FURYSINVENTORYLEDGER_THE_GEAR_AT_THE_TOP_RIGHT),
+        GetString(FURYSINVENTORYLEDGER_SH_START_EXTRAS),   -- 2026.12.21.04
         GetString(FURYSINVENTORYLEDGER_TYPE_FLEDGER_HELP_ANY_TIME_FOR),
     } },
 }
@@ -1616,6 +1618,9 @@ end
 -- summary, the settings page and /ledger start bring it back.
 -- 2026.12.18.01: rewritten in plain words, one idea per step, every feature covered; the real
 -- switches and buttons stay in the steps so you try things while you read.
+-- 2026.12.21.04: rebuilt after the review: open the summary first, then fill it from its Still to
+-- read list; Find and the tooltip line are a step each; guild banks and the full Excel file became
+-- pointer lines; the copy window has its own button; the last step lists what is on and what is off.
 ------------------------------------------------------------------------------
 local NOTE_FIRST = GetString(FURYSINVENTORYLEDGER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES)
 local NOTE_MIDDLE = GetString(FURYSINVENTORYLEDGER_HALFWAY_THERE_EVERYTHING_FROM_HERE_ON)
@@ -1628,73 +1633,64 @@ local function Lines(list)
     return controls
 end
 
-local function StepWelcome()
-    return { title = GetString(FURYSINVENTORYLEDGER_WELCOME_TO_FURY_S_INVENTORY_LEDGER), note = NOTE_FIRST,
-        intro = GetString(FURYSINVENTORYLEDGER_EVER_WONDER_WHERE_THAT_ONE_ITEM),
-        controls = Lines({
-            GetString(LIBFURY_W_HERE_IS_THE_WHOLE_IDEA_IN),
-            GetString(FURYSINVENTORYLEDGER_N1_PLAY_LIKE_YOU_ALWAYS_DO),
-            GetString(FURYSINVENTORYLEDGER_N2_TYPE_FLEDGER_IN_CHAT_AND),
-            GetString(FURYSINVENTORYLEDGER_N3_LOOK_UP_ANYTHING_YOU_OWN),
-            GetString(FURYSINVENTORYLEDGER_YOU_NEVER_HAVE_TO_TYPE_ITEMS),
-        }) }
+local function Add(controls, more)
+    for _, c in ipairs(more) do controls[#controls + 1] = c end
+    return controls
 end
 
-local function StepFill()
-    local controls = Lines({
-        GetString(FURYSINVENTORYLEDGER_N1_LOG_IN_ON_EACH_CHARACTER),
-        GetString(FURYSINVENTORYLEDGER_N2_OPEN_EACH_STORAGE_COFFER_IN),
-        GetString(FURYSINVENTORYLEDGER_N3_WALK_INTO_EACH_HOUSE_YOU),
-        GetString(FURYSINVENTORYLEDGER_DON_T_WORRY_ABOUT_FORGETTING_THE),
-    })
-    -- With Fury's Command Center: the bag and bank space tile's limit (CommandCenter.lua).
-    if FIL.CommandCenterOptions then
-        local cc = {}
-        FIL.CommandCenterOptions(cc)
-        for _, option in ipairs(cc) do
-            if option.type == "slider" then
-                controls[#controls + 1] = { type = "header", name = GetString(FURYSINVENTORYLEDGER_BAG_AND_BANK_SPACE_COMMAND_CENTER) }
-                controls[#controls + 1] = option
-            end
-        end
-    end
-    return { title = GetString(FURYSINVENTORYLEDGER_FILL_THE_LIST), intro = GetString(FURYSINVENTORYLEDGER_THE_LEDGER_READS_AS_YOU_PLAY), controls = controls }
+local function SummaryButton()
+    return { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU),
+        func = function() FIL.OpenSummary() end }
+end
+
+local function StepWelcome()
+    return { title = GetString(FURYSINVENTORYLEDGER_WELCOME_TO_FURY_S_INVENTORY_LEDGER), note = NOTE_FIRST,
+        intro = GetString(FURYSINVENTORYLEDGER_SH_WELCOME_INTRO),
+        controls = Lines({
+            GetString(FURYSINVENTORYLEDGER_SH_WELCOME_1),
+            GetString(FURYSINVENTORYLEDGER_SH_WELCOME_2),
+            GetString(FURYSINVENTORYLEDGER_SH_WELCOME_3),
+            GetString(FURYSINVENTORYLEDGER_SH_WELCOME_4),
+        }) }
 end
 
 local function StepOpen()
-    local controls = Lines({
-        GetString(FURYSINVENTORYLEDGER_N1_TYPE_FLEDGER_IN_CHAT_AND),
-        GetString(FURYSINVENTORYLEDGER_N2_OR_SET_A_KEY_PRESS),
-        GetString(FURYSINVENTORYLEDGER_N3_OR_CLICK_THE_BUTTON_BELOW),
-    })
-    controls[#controls + 1] = { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU),
-        func = function() FIL.OpenSummary() end }
-    return { title = GetString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), intro = GetString(FURYSINVENTORYLEDGER_THE_SUMMARY_IS_THE_LEDGER_S), controls = controls }
+    return { title = GetString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), intro = GetString(FURYSINVENTORYLEDGER_SH_OPEN_INTRO),
+        controls = Add(Lines({
+            GetString(FURYSINVENTORYLEDGER_N1_TYPE_FLEDGER_IN_CHAT_AND),
+            GetString(FURYSINVENTORYLEDGER_SH_OPEN_2),
+        }), {
+            SummaryButton(),
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_OPEN_KEY) },
+        }) }
 end
 
-local function StepRead()
-    return { title = GetString(FURYSINVENTORYLEDGER_WHAT_THE_SUMMARY_SHOWS),
-        intro = GetString(FURYSINVENTORYLEDGER_IT_S_ONE_LONG_PAGE_SCROLL),
-        controls = Lines({
-            GetString(FURYSINVENTORYLEDGER_TILES_AT_THE_TOP_HOW_MANY),
-            GetString(FURYSINVENTORYLEDGER_CURRENCIES_EVERY_KIND_OF_MONEY_YOU),
-            GetString(FURYSINVENTORYLEDGER_WHERE_IT_IS_HOW_MUCH_IS),
-            GetString(FURYSINVENTORYLEDGER_SPACE_LEFT_FREE_SLOTS_IN_THE),
-            GetString(FURYSINVENTORYLEDGER_BY_ITEM_TYPE_AND_BY_QUALITY),
-            GetString(FURYSINVENTORYLEDGER_SPLIT_STACKS_THE_SAME_ITEM_KEPT),
-            GetString(FURYSINVENTORYLEDGER_GEAR_BY_SET_YOUR_SETS_HOW),
-            GetString(FURYSINVENTORYLEDGER_CHARACTERS_EVERY_CHARACTER_HOW_MUCH_IT),
-            GetString(FURYSINVENTORYLEDGER_GREEN_NUMBERS_WENT_UP_ROSE_NUMBERS),
-        }) }
+-- 2026.12.21.04: the summary's own Still to read list leads; the Command Center slider left this step.
+local function StepFill()
+    return { title = GetString(FURYSINVENTORYLEDGER_FILL_THE_LIST), intro = GetString(FURYSINVENTORYLEDGER_SH_FILL_INTRO),
+        controls = Add(Lines({
+            GetString(FURYSINVENTORYLEDGER_SH_FILL_1),
+            GetString(FURYSINVENTORYLEDGER_SH_FILL_2),
+            GetString(FURYSINVENTORYLEDGER_SH_FILL_3),
+            GetString(FURYSINVENTORYLEDGER_SH_FILL_DONE),
+        }), { SummaryButton() }) }
 end
 
 local function StepFind()
     return { title = GetString(FURYSINVENTORYLEDGER_FIND_ANYTHING_YOU_OWN),
-        intro = GetString(FURYSINVENTORYLEDGER_THIS_IS_THE_BEST_PART_LOOKING),
+        intro = GetString(FURYSINVENTORYLEDGER_SH_FIND_INTRO),
+        controls = Add(Lines({
+            GetString(FURYSINVENTORYLEDGER_SH_FIND_1),
+            GetString(FURYSINVENTORYLEDGER_SH_FIND_2),
+            GetString(FURYSINVENTORYLEDGER_SH_FIND_3),
+            GetString(FURYSINVENTORYLEDGER_SH_FIND_CHAT),
+        }), { SummaryButton() }) }
+end
+
+local function StepTooltip()
+    return { title = GetString(FURYSINVENTORYLEDGER_SH_TIP_TITLE),
+        intro = GetString(FURYSINVENTORYLEDGER_SH_TIP_INTRO),
         controls = {
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_YOU_CAN_ALSO_TYPE_FLEDGER_FIND) },
-            { type = "header", name = GetString(FURYSINVENTORYLEDGER_ON_ITEM_TOOLTIPS) },
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_WANT_TO_SEE_HOW_MANY_YOU) },
             { type = "checkbox", name = GetString(FURYSINVENTORYLEDGER_SHOW_WHAT_I_OWN_ON_ITEM), suggested = true,
               tooltip = GetString(FURYSINVENTORYLEDGER_ADDS_ONE_LINE_TO_ITEM_TOOLTIPS_2),
               getFunc = function() return SV.settings.tooltip end,
@@ -1704,7 +1700,20 @@ local function StepFind()
               disabled = function() return not SV.settings.tooltip end,
               getFunc = function() return SV.settings.tooltipLines end,
               setFunc = function(value) SV.settings.tooltipLines = value end },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_TIP_TRY) },
         } }
+end
+
+local function StepRead()
+    return { title = GetString(FURYSINVENTORYLEDGER_SH_READ_TITLE), note = NOTE_MIDDLE,
+        intro = GetString(FURYSINVENTORYLEDGER_SH_READ_INTRO),
+        controls = Lines({
+            GetString(FURYSINVENTORYLEDGER_SH_READ_TILES),
+            GetString(FURYSINVENTORYLEDGER_SH_READ_WHERE),
+            GetString(FURYSINVENTORYLEDGER_SH_READ_SPLIT),
+            GetString(FURYSINVENTORYLEDGER_SH_READ_GOLD),
+            GetString(FURYSINVENTORYLEDGER_SH_READ_COLORS),
+        }) }
 end
 
 local function Dock(key, name, tip)
@@ -1714,39 +1723,30 @@ local function Dock(key, name, tip)
 end
 
 local function StepWindow()
-    return { title = GetString(FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW), note = NOTE_MIDDLE,
-        intro = GetString(FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW_IS_A_LIST),
+    return { title = GetString(FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW),
+        intro = GetString(FURYSINVENTORYLEDGER_SH_WINDOW_INTRO),
         controls = {
             Dock("bag", GetString(FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG), GetString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_5)),
             Dock("bank", GetString(FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK), GetString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_6)),
-            Dock("guildBank", GetString(FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_GUILD_BANK), GetString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_7)),
-            Dock("houseBank", GetString(FURYSINVENTORYLEDGER_SHOW_BESIDE_HOUSE_STORAGE), GetString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_8)),
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_HOW_TO_USE_IT_PICK_AN) },
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_REST_YOUR_MOUSE_ON_A_ROW) },
             { type = "button", name = GetString(LIBFURY_W_OPEN_THE_WINDOW), tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS),
               func = function() FIL.ToggleBrowser() end },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_WINDOW_1) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_WINDOW_2) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_WINDOW_3) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_WINDOW_MORE) },
         } }
 end
 
-local function StepGuildBanks()
-    return { title = GetString(FURYSINVENTORYLEDGER_GUILD_BANKS_OPTIONAL),
-        intro = GetString(FURYSINVENTORYLEDGER_THE_LEDGER_CAN_ALSO_REMEMBER_WHAT),
-        controls = {
-            { type = "checkbox", name = GetString(FURYSINVENTORYLEDGER_READ_GUILD_BANKS),
-              tooltip = GetString(FURYSINVENTORYLEDGER_ADDS_GUILD_BANKS_TO_THE_INVENTORY),
-              getFunc = function() return SV.settings.guildBanks end,
-              setFunc = function(value) FIL.SetGuildBanks(value) end },
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_AFTER_YOU_TURN_IT_ON_OPEN) },
-        } }
-end
-
+-- 2026.12.21.04: no price addon is named here; with none turned on the step says so and shows no controls.
 local function StepMarket()
     local names, keys = FIL.Price.Choices()
-    local none = #keys == 0
-    if none then names, keys = { GetString(FURYSINVENTORYLEDGER_NONE_INSTALLED) }, { "none" } end
+    if #keys == 0 then
+        return { title = GetString(FURYSINVENTORYLEDGER_WHAT_IS_IT_ALL_WORTH_OPTIONAL),
+            intro = GetString(FURYSINVENTORYLEDGER_SH_WORTH_INTRO),
+            controls = Lines({ GetString(FURYSINVENTORYLEDGER_SH_WORTH_NONE) }) }
+    end
     return { title = GetString(FURYSINVENTORYLEDGER_WHAT_IS_IT_ALL_WORTH_OPTIONAL),
-        intro = none and GetString(FURYSINVENTORYLEDGER_THE_LEDGER_CAN_SHOW_WHAT_YOUR_ITEMS_NONE_ON)
-                or GetString(FURYSINVENTORYLEDGER_THE_LEDGER_CAN_SHOW_WHAT_YOUR_ITEMS_HAVE_ONE),
+        intro = GetString(FURYSINVENTORYLEDGER_SH_WORTH_INTRO),
         controls = {
             { type = "checkbox", name = GetString(FURYSINVENTORYLEDGER_SHOW_MARKET_VALUE),
               tooltip = GetString(FURYSINVENTORYLEDGER_A_MARKET_VALUE_TILE_AND_COLUMN),
@@ -1759,65 +1759,81 @@ local function StepMarket()
             { type = "dropdown", name = GetString(FURYSINVENTORYLEDGER_PRICES_FROM),
               tooltip = GetString(FURYSINVENTORYLEDGER_WHICH_PRICE_ADDON_THE_PRICES_COME),
               choices = names, choicesValues = keys,
-              disabled = function() return not SV.settings.market or keys[1] == "none" end,
-              getFunc = function() return FIL.Price.Source() or "none" end,
+              disabled = function() return not SV.settings.market end,
+              getFunc = function() return FIL.Price.Source() or keys[1] end,
               setFunc = function(value)
-                  if value ~= "none" then SV.settings.marketSource = value end
+                  SV.settings.marketSource = value
                   FIL.MarketChanged()
               end },
             { type = "description", text = GetString(FURYSINVENTORYLEDGER_ITEMS_WITH_NO_PRICE_SAY_NO) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_WORTH_MORE) },
         } }
 end
 
-local function StepExcel()
-    return { title = GetString(FURYSINVENTORYLEDGER_GET_IT_INTO_EXCEL_OPTIONAL),
-        intro = GetString(FURYSINVENTORYLEDGER_WANT_YOUR_LIST_IN_A_SPREADSHEET),
+local function StepCopy()
+    return { title = GetString(FURYSINVENTORYLEDGER_SH_COPY_TITLE),
+        intro = GetString(FURYSINVENTORYLEDGER_SH_COPY_INTRO),
         controls = {
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_QUICK_WAY_CLICK_EXPORT_COPY_ON) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_COPY_1) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_COPY_2) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_COPY_3) },
+            { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_COPY_WINDOW),
+              tooltip = GetString(FURYSINVENTORYLEDGER_SH_COPY_BUTTON_TIP),
+              func = function() FIL.OpenWindow() end },
             { type = "dropdown", name = GetString(FURYSINVENTORYLEDGER_SEPARATOR),
               tooltip = GetString(FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE_2),
               choices = { GetString(FURYSINVENTORYLEDGER_TAB), GetString(FURYSINVENTORYLEDGER_COMMA) }, choicesValues = { "tab", "comma" },
               getFunc = function() return SV.settings.sep end,
               setFunc = function(value) SV.settings.sep = value end },
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_FULL_FILE_WINDOWS_GET_THE_FREE) },
-            { type = "button", name = GetString(FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE), width = "half",
-              tooltip = GetString(FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE_2),
-              func = function() FIL.PrepareExport() end },
-            { type = "button", name = GetString(LIBFURY_W_GET_THE_WINDOWS_TOOLS), width = "half",
-              tooltip = GetString(LIBFURY_W_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
-              func = function() RequestOpenUnsafeURL(FIL.toolsUrl) end },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_COPY_PICK) },
+            { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_COPY_MORE) },
         } }
 end
 
 local function StepDone()
-    return { title = GetString(LIBFURY_W_YOURE_ALL_SET), note = NOTE_LAST,
-        controls = {
-            { type = "description", text = function()
-                local on = {}
-                if SV.settings.tooltip then on[#on + 1] = GetString(FURYSINVENTORYLEDGER_ITEM_TOOLTIPS) end
-                for key, name in pairs({ bag = GetString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_BAG), bank = GetString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_BANK), guildBank = GetString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_GUILD_BANK), houseBank = GetString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_HOUSE_STORAGE) }) do
-                    if (SV.settings.browserDock or {})[key] then on[#on + 1] = name end
-                end
-                if SV.settings.guildBanks then on[#on + 1] = GetString(FURYSINVENTORYLEDGER_GUILD_BANKS_2) end
-                if SV.settings.market then on[#on + 1] = GetString(FURYSINVENTORYLEDGER_MARKET_VALUE_2) end
-                if #on == 0 then
-                    return GetString(FURYSINVENTORYLEDGER_YOU_TURNED_NO_EXTRAS_ON_AND)
-                end
-                table.sort(on)
-                return zo_strformat(GetString(FURYSINVENTORYLEDGER_YOU_TURNED_ON_NOTHING_NEEDS_A_RELOAD), table.concat(on, ", "))
-              end },
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_NEXT_LOG_IN_ON_EACH_CHARACTER) },
-            { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), width = "half",
-              tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU_2),
-              func = function() walk:Hide() FIL.OpenSummary() end },
-            { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
-              tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_INVENTORY_LEDGER_SETTINGS_WHERE_EVERY),
-              func = function() walk:Hide() FIL.OpenSettings() end },
-            { type = "button", name = GetString(FURYSINVENTORYLEDGER_HOW_THE_LEDGER_WORKS), width = "half",
-              tooltip = GetString(FURYSINVENTORYLEDGER_ONE_PAGE_ON_HOW_THE_LEDGER),
-              func = function() walk:Hide() FIL.ShowStart() end },
-            { type = "description", text = GetString(FURYSINVENTORYLEDGER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK) },
-        } }
+    -- What is on and what is off, by the names on the switches, in the order of the guide.
+    local function Summary()
+        local dock = SV.settings.browserDock or {}
+        local switches = {
+            { FURYSINVENTORYLEDGER_SHOW_WHAT_I_OWN_ON_ITEM, SV.settings.tooltip },
+            { FURYSINVENTORYLEDGER_ONE_LINE_PER_PLACE, SV.settings.tooltip and SV.settings.tooltipLines },
+            { FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG, dock.bag },
+            { FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK, dock.bank },
+            { FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_GUILD_BANK, dock.guildBank },
+            { FURYSINVENTORYLEDGER_SHOW_BESIDE_HOUSE_STORAGE, dock.houseBank },
+            { FURYSINVENTORYLEDGER_READ_GUILD_BANKS, SV.settings.guildBanks },
+            { FURYSINVENTORYLEDGER_SHOW_MARKET_VALUE, SV.settings.market },
+        }
+        local on, off = {}, {}
+        for _, switch in ipairs(switches) do
+            local list = switch[2] and on or off
+            list[#list + 1] = GetString(switch[1])
+        end
+        local nothing = GetString(FURYSINVENTORYLEDGER_SH_DONE_NOTHING)
+        return string.format(GetString(FURYSINVENTORYLEDGER_SH_DONE_ON), #on > 0 and table.concat(on, ", ") or nothing) .. "\n"
+            .. string.format(GetString(FURYSINVENTORYLEDGER_SH_DONE_OFF), #off > 0 and table.concat(off, ", ") or nothing) .. "\n"
+            .. GetString(FURYSINVENTORYLEDGER_SH_DONE_NOTE)
+    end
+    local controls = {
+        { type = "description", text = Summary },
+        { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), width = "half",
+          tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU_2),
+          func = function() walk:Hide() FIL.OpenSummary() end },
+        { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
+          tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_INVENTORY_LEDGER_SETTINGS_WHERE_EVERY),
+          func = function() walk:Hide() FIL.OpenSettings() end },
+        { type = "button", name = GetString(FURYSINVENTORYLEDGER_HOW_THE_LEDGER_WORKS), width = "half",
+          tooltip = GetString(FURYSINVENTORYLEDGER_ONE_PAGE_ON_HOW_THE_LEDGER),
+          func = function() walk:Hide() FIL.ShowStart() end },
+        { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_DONE_FORGET) },
+        { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_DONE_LOOKS) },
+    }
+    -- With Fury's Command Center: where this addon's tiles are set (the slider used to sit in "Fill the list").
+    if FIL.CommandCenterOptions then
+        controls[#controls + 1] = { type = "description", text = GetString(FURYSINVENTORYLEDGER_SH_DONE_TILES) }
+    end
+    controls[#controls + 1] = { type = "description", text = GetString(FURYSINVENTORYLEDGER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK) }
+    return { title = GetString(LIBFURY_W_YOURE_ALL_SET), note = NOTE_LAST, controls = controls }
 end
 
 function FIL.ShowWalkthrough()
@@ -1825,8 +1841,8 @@ function FIL.ShowWalkthrough()
     if not walk then
         walk = FIL.Theme.SettingsWindow(nil, {
             title = GetString(FURYSINVENTORYLEDGER_FURY_S_INVENTORY_LEDGER_START_HERE), version = FIL.version,
-            steps = { StepWelcome(), StepFill(), StepOpen(), StepRead(), StepFind(), StepWindow(),
-                      StepGuildBanks(), StepMarket(), StepExcel(), StepDone() },
+            steps = { StepWelcome(), StepOpen(), StepFill(), StepFind(), StepTooltip(), StepRead(),
+                      StepWindow(), StepMarket(), StepCopy(), StepDone() },
         })
     end
     walk:Show(1)

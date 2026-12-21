@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.21.04
+- **Start here guide rebuilt.** Ten short steps in plain words, one subject each: open the summary first, then fill the list from its Still to read list, Find, the "You own" line on tooltips, reading the summary (and what starts tomorrow), the inventory window, market value and the copy window (with its own button). Guild banks, the Worth column and the full Excel file are now one pointer line each. The last step lists what is on and what is off, by the names on the switches.
+- The market value step no longer names another author's addon; with no price addon turned on it says so and shows no controls. The Command Center slider left the "Fill the list" step.
+- Fixed: the button on the summary read " - Export / Copy". It reads "Export / Copy" again, in every language.
+- "How the ledger works" now says that Gold over time and the change numbers start on your second day, and that guild banks and market value are extras.
+- All seven languages. Texts the guide no longer uses were removed.
+
 ## 2026.12.21.03
 - The summary draws quicker: the Most owned list picks its top items without sorting everything you own.
 

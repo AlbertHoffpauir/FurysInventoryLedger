@@ -1,3 +1,5 @@
+![Fury's Inventory Ledger](docs/images/banner.png)
+
 # Fury's Inventory Ledger
 
 [English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -17,7 +19,7 @@ Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele
 Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und das Addon lädt nicht ohne sie. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 oder neuer). Sie enthält das Aussehen, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.04 oder neuer). Sie enthält das Aussehen, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. Sie verteilt die Arbeit des Addons, damit dein Spiel flüssig bleibt.
 
 **Nur für den Marktwert (optional):** ein Preis-Addon. Tamriel Trade Centre funktioniert allein. Oder nutze LibPrice mit Tamriel Trade Centre, Master Merchant oder Arkadius' Trade Tools.
@@ -41,10 +43,21 @@ Hier starten ist eine kurze Tour, die dich Schritt für Schritt durch das Addon 
 - Sie öffnet sich von selbst, wenn du die Zusammenfassung zum ersten Mal öffnest.
 - Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
 - Nichts schaltet sich von selbst ein. Die Zeile im Gegenstands-Tooltip ist als guter erster Versuch mit **(empfohlen)** markiert, bleibt aber aus, bis du sie anklickst.
-- Der letzte Schritt sagt dir, was du eingeschaltet hast.
+- Der letzte Schritt listet auf, was ein- und was ausgeschaltet ist.
 - Noch einmal? Klicke **Hier starten** in der Titelleiste der Zusammenfassung, oder gib `/fledger start` ein.
 
-Die Schritte: was das Ledger macht, die Liste füllen, die Zusammenfassung öffnen, was die Zusammenfassung zeigt, alles finden, was du besitzt, das Inventarfenster, Gildenbanken, Marktwert und Excel.
+Die zehn Schritte:
+
+1. **Willkommen**: was Inventory Ledger tut.
+2. **Zusammenfassung**: `/fledger`, der Knopf oder eine Taste.
+3. **Die Liste füllen**: die Liste Noch einzulesen in der Zusammenfassung sagt dir, was fehlt.
+4. **Finde alles, was du besitzt**: das Suchfeld und `/fledger find`.
+5. **Bei jedem Gegenstand sehen**: die Zeile „Du besitzt“ in Gegenstands-Tooltips.
+6. **Die Zusammenfassung lesen**: die wichtigen Teile, und was erst morgen beginnt.
+7. **Das Inventarfenster**: neben dem Inventar oder der Bank, mit einem Knopf zum Öffnen.
+8. **Was ist das alles wert? (optional)**: der Marktwert, wenn du ein Addon hast, das Preise verfolgt.
+9. **Herauskopieren (optional)**: das Kopierfenster, und wo die vollständige Excel-Datei zu finden ist.
+10. **Alles bereit**: was ein- und was ausgeschaltet ist, mit Knöpfen zur Zusammenfassung, zu den Einstellungen und zur einseitigen Anleitung.
 
 ## So öffnest du alles
 
@@ -76,13 +89,13 @@ Gib `/fledger` ein. Sie ist eine lange Seite. Scrolle nach unten, um alles zu se
 - **Suchfeld (oben rechts):** gib einen Teil eines Gegenstands- oder Setnamens ein. Die Seite zeigt jeden Treffer, wie viele du besitzt und wo, auf jedem Charakter und Account. Leere das Feld, um zurückzugehen. Im Chat macht `/fledger find dreugh wax` dasselbe.
 - **Kacheln:** Gegenstände insgesamt, verschiedene Gegenstände, Stapel, Gold, was es bei einem Händler bringt (Händlerwert) und eingelesene Charaktere. Kleine Zahlen zeigen die Änderung seit gestern.
 - **Währungen:** jede Art von Geld auf deinen Charakteren und in der Bank, mit der Summe und wie sehr sie sich heute und in den letzten 7 Tagen geändert hat. Geld, das der ganze Account teilt, zählt als Bank.
-- **Wo es ist:** Gegenstände, Stapel und Wert für jeden Ort: Charaktere, Gefährten, Bank, Handwerksbeutel, Hauslager, Einrichtungsspeicher und platzierte Möbel.
 - **Gold im Zeitverlauf:** ein Balken für jeden gespeicherten Tag, bis zu 120 Tage.
+- **Wo es ist:** Gegenstände, Stapel und Wert für jeden Ort: Charaktere, Gefährten, Bank, Handwerksbeutel, Hauslager, Einrichtungsspeicher und platzierte Möbel.
 - **Freier Platz:** belegte und freie Plätze in der Bank, in jeder Lagertruhe und im Einrichtungsspeicher. Fast voll wird in Bernstein gezeigt, voll in Rosa. Die freien Inventarplätze jedes Charakters stehen in der Liste Charaktere.
 - **Nach Gegenstandsart** und **Nach Qualität:** wie viele du von jedem besitzt.
+- **Am häufigsten:** deine 25 häufigsten Gegenstände, und wo du sie aufbewahrst.
 - **Geteilte Stapel:** derselbe Gegenstand an mehr als einem Ort, und wie viele an jedem. Praktisch zum Aufräumen.
 - **Ausrüstung nach Set:** deine Sets nach Anzahl der Teile, und wer sie hat.
-- **Am häufigsten:** deine 25 häufigsten Gegenstände, und wo du sie aufbewahrst.
 - **Charaktere:** was jeder bei sich hat und trägt, sein Gold und wann er zuletzt eingelesen wurde. Noch nicht eingelesene Charaktere werden auch aufgeführt.
 
 Grüne Zahlen sind gestiegen. Rosa Zahlen sind gesunken. Gold wird in Gold mit dem Münzsymbol gezeigt.
@@ -160,6 +173,8 @@ Die .cmd- und .ps1-Dateien sind reiner Text. Du kannst sie im Editor öffnen, um
 - **Einlesen:** diesen Charakter und dein Lager sofort neu einlesen.
 - **Windows-Tools:** die Excel-Datei vorbereiten und die Tools holen.
 - **Chatnachrichten:** wie viele Chatzeilen Fury-Addons ausgeben: Alle, Nur Wichtiges oder Keine.
+- **Design:** Fury-Design (Marineblau und Violett) oder ESO-Design (das Aussehen des Spiels). Es gilt für alle Fury-Addons zugleich und zeigt sich nach einem Neuladen.
+- **Command-Center-Kacheln:** nur mit installiertem Fury's Command Center. Ab wie wenigen freien Plätzen der Platz als knapp gilt, und welche Materialien vorrätig bleiben sollen.
 
 ## Befehle
 

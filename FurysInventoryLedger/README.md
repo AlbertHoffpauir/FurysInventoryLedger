@@ -13,7 +13,7 @@ Ever wonder where that one item went, or how many of something you really have? 
 You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. It spreads the addon's work out so your game stays smooth.
 
 **Only for Market value (optional):** a price addon. Tamriel Trade Centre works on its own. Or use LibPrice with Tamriel Trade Centre, Master Merchant or Arkadius' Trade Tools.
@@ -37,10 +37,21 @@ Start here is a short tour that walks you through the addon one step at a time. 
 - It opens by itself the first time you open the summary.
 - You can go **Back**, **Next** or **Skip** at any time.
 - Nothing turns on by itself. The item tooltip line is tagged **(suggested)** as a good first try, but it stays off until you click it.
-- The last step tells you what you turned on.
+- The last step lists what is on and what is off.
 - Want it again? Click **Start here** in the summary's title bar, or type `/fledger start`.
 
-The steps: what the ledger does, filling the list, opening the summary, what the summary shows, finding anything you own, the inventory window, guild banks, market value, and Excel.
+The ten steps:
+
+1. **Welcome**: what the ledger does.
+2. **Open the summary**: `/fledger`, the button, or a key.
+3. **Fill the list**: the summary's Still to read list tells you what is missing.
+4. **Find anything you own**: the Find box and `/fledger find`.
+5. **See it on every item**: the "You own" line on item tooltips.
+6. **Read the summary**: the parts worth knowing, and what starts tomorrow.
+7. **The inventory window**: beside the bag or the bank, with a button to open it.
+8. **What is it all worth? (optional)**: market value, when you have an addon that tracks prices.
+9. **Copy it out (optional)**: the copy window, and where the full Excel file is.
+10. **You're all set**: what is on and what is off, with buttons to the summary, the settings and the one-page guide.
 
 ## How to open things
 
@@ -72,13 +83,13 @@ Type `/fledger`. It's one long page. Scroll down to see it all.
 - **Find (top right):** type part of an item or set name. The page shows every match, how many you own, and where, on every character and account. Clear the box to go back. In chat, `/fledger find dreugh wax` does the same.
 - **Tiles:** total items, different items, stacks, gold, what it sells for at a store (vendor value) and characters read. Small numbers show the change since yesterday.
 - **Currencies:** every kind of money on your characters and in the bank, with the total and how much it changed today and over the last 7 days. Money shared by the whole account counts as bank.
-- **Where it is:** items, stacks and value for each place: characters, companions, bank, craft bag, house storage, Furniture Vault and placed furniture.
 - **Gold over time:** one bar for each saved day, up to 120 days.
+- **Where it is:** items, stacks and value for each place: characters, companions, bank, craft bag, house storage, Furniture Vault and placed furniture.
 - **Space left:** used and free slots in the bank, each coffer and the Furniture Vault. Almost full shows in amber, full in rose. Each character's free bag slots are in the Characters list.
 - **By item type** and **By quality:** how many of each you own.
+- **Most owned:** your top 25 items, and where you keep them.
 - **Split stacks:** the same item kept in more than one place, and how many in each. Handy for tidying up.
 - **Gear by set:** your sets by number of pieces, and who has them.
-- **Most owned:** your top 25 items, and where you keep them.
 - **Characters:** what each one carries and wears, its gold, and when it was last read. Characters not read yet are listed too.
 
 Green numbers went up. Rose numbers went down. Gold shows in gold with the coin icon.
@@ -156,6 +167,8 @@ Open them with the gear on the summary or the copy window, or Settings > Addons 
 - **Scanning:** read this character and your storage again right now.
 - **Windows tools:** prepare the Excel file and get the tools.
 - **Chat messages:** how many chat lines Fury addons print: All, Important only, or None.
+- **Theme:** Fury's theme (navy and violet) or the ESO theme (the game's own look). It is for every Fury addon at once and shows after a reload.
+- **Command Center tiles:** only with Fury's Command Center installed. How few free slots counts as low, and which materials to keep stocked.
 
 ## Commands
 
