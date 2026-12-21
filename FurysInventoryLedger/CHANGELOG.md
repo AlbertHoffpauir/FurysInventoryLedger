@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.08
+- With Fury's Command Center installed: Coming up lists, per guild, your next guild store listing that runs out within a week (as of your last look at your listings there).
+
 ## 2026.12.21.07
 - With Fury's Armory Toolset installed: a build's missing piece now shows where the Ledger last saw a copy (another character, a storage chest, a house). Nothing to turn on.
 

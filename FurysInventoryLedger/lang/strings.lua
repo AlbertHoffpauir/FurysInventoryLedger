@@ -389,5 +389,6 @@ FURYSINVENTORYLEDGER_SH_DONE_LOOKS = "Looks and chat lines: more in Fury's Inven
 FURYSINVENTORYLEDGER_SH_DONE_TILES = "Command Center tiles: more in Fury's Inventory Ledger settings > Command Center tiles.",
 FURYSINVENTORYLEDGER_SH_START_TOMORROW = "Gold over time and the change numbers start on your second day. Totals are saved once a day.",
 FURYSINVENTORYLEDGER_SH_START_EXTRAS = "Reading guild banks and market value are extras. Turn them on in Fury's Inventory Ledger settings.",
+FURYSINVENTORYLEDGER_LISTING_ENDS = "Guild store listing ends: %s",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

@@ -380,5 +380,6 @@ FURYSINVENTORYLEDGER_SH_DONE_LOOKS = "Apparence et lignes de chat : plus dans le
 FURYSINVENTORYLEDGER_SH_DONE_TILES = "Tuiles du Command Center : plus dans les réglages de Fury's Inventory Ledger > Tuiles du Command Center.",
 FURYSINVENTORYLEDGER_SH_START_TOMORROW = "Or au fil du temps et les chiffres d'évolution commencent à votre deuxième jour. Les totaux sont enregistrés une fois par jour.",
 FURYSINVENTORYLEDGER_SH_START_EXTRAS = "La lecture des banques de guilde et la valeur de marché sont des options. Activez-les dans les réglages de Fury's Inventory Ledger.",
+FURYSINVENTORYLEDGER_LISTING_ENDS = "Fin d'une mise en vente en boutique de guilde : %s",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

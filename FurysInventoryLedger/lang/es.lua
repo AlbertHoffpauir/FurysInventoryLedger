@@ -380,5 +380,6 @@ FURYSINVENTORYLEDGER_SH_DONE_LOOKS = "Aspecto y líneas de chat: más en los aju
 FURYSINVENTORYLEDGER_SH_DONE_TILES = "Fichas del Command Center: más en los ajustes de Fury's Inventory Ledger > Fichas del Command Center.",
 FURYSINVENTORYLEDGER_SH_START_TOMORROW = "Oro a lo largo del tiempo y los números de cambio empiezan en tu segundo día. Los totales se guardan una vez al día.",
 FURYSINVENTORYLEDGER_SH_START_EXTRAS = "Leer los bancos de gremio y el valor de mercado son extras. Actívalos en los ajustes de Fury's Inventory Ledger.",
+FURYSINVENTORYLEDGER_LISTING_ENDS = "Finaliza una venta en la tienda del gremio: %s",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

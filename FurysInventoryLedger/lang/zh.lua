@@ -380,5 +380,6 @@ FURYSINVENTORYLEDGER_SH_DONE_LOOKS = "外观和聊天提示：更多内容在 Fu
 FURYSINVENTORYLEDGER_SH_DONE_TILES = "Command Center 磁贴：更多内容在 Fury's Inventory Ledger 设置 > “Command Center 磁贴”。",
 FURYSINVENTORYLEDGER_SH_START_TOMORROW = "“金币随时间的变化”和变化数字从第二天开始显示。总数每天保存一次。",
 FURYSINVENTORYLEDGER_SH_START_EXTRAS = "读取公会银行和市场价值是附加功能。可在 Fury's Inventory Ledger 设置中开启。",
+FURYSINVENTORYLEDGER_LISTING_ENDS = "公会商店上架物品到期：%s",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

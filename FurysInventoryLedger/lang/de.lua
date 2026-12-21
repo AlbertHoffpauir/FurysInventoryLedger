@@ -380,5 +380,6 @@ FURYSINVENTORYLEDGER_SH_DONE_LOOKS = "Aussehen und Chatzeilen: mehr in den Einst
 FURYSINVENTORYLEDGER_SH_DONE_TILES = "Command-Center-Kacheln: mehr in den Einstellungen von Fury's Inventory Ledger > Command-Center-Kacheln.",
 FURYSINVENTORYLEDGER_SH_START_TOMORROW = "Gold im Zeitverlauf und die Änderungszahlen beginnen an deinem zweiten Tag. Die Summen werden einmal am Tag gespeichert.",
 FURYSINVENTORYLEDGER_SH_START_EXTRAS = "Gildenbanken einlesen und der Marktwert sind Extras. Schalte sie in den Einstellungen von Fury's Inventory Ledger ein.",
+FURYSINVENTORYLEDGER_LISTING_ENDS = "Angebot im Gildenladen endet: %s",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

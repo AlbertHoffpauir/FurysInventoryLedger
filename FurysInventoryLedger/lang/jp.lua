@@ -380,5 +380,6 @@ FURYSINVENTORYLEDGER_SH_DONE_LOOKS = "見た目とチャット行: 詳しくは 
 FURYSINVENTORYLEDGER_SH_DONE_TILES = "Command Center のタイル: 詳しくは Fury's Inventory Ledger の設定 > 「Command Center のタイル」へ。",
 FURYSINVENTORYLEDGER_SH_START_TOMORROW = "「ゴールドの推移」と変化の数字は2日目から表示されます。合計は1日に1回保存されます。",
 FURYSINVENTORYLEDGER_SH_START_EXTRAS = "ギルド銀行の読み取りと市場価値は追加機能です。Fury's Inventory Ledger の設定でオンにできます。",
+FURYSINVENTORYLEDGER_LISTING_ENDS = "ギルドストアの出品が終了：%s",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

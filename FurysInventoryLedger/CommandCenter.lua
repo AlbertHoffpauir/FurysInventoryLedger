@@ -264,6 +264,38 @@ CC:RegisterTile({
 })
 
 ------------------------------------------------------------------------------
+-- 2026.12.21.08 (one-product review, C6): Coming up. Per guild, the next listing that runs out within a
+-- week, as of your last look at your listings there. A click opens the Ledger.
+------------------------------------------------------------------------------
+if CC.RegisterTimeline then
+    local WEEK = 7 * DAY
+    CC:RegisterTimeline({
+        id = "FurysInventoryLedger.listings",
+        addon = ADDON,
+        list = function()
+            local items = {}
+            local now = GetTimeStamp()
+            for _, guild in pairs(FIL.GetAccount().listings or {}) do
+                local first, count = nil, 0
+                for _, it in ipairs(guild.items) do
+                    if it.e > now and it.e - now <= WEEK then
+                        count = count + 1
+                        if not first or it.e < first.e then first = it end
+                    end
+                end
+                if first then
+                    items[#items + 1] = { at = first.e,
+                        text = string.format(GetString(FURYSINVENTORYLEDGER_LISTING_ENDS), first.n),
+                        sub = guild.name .. (count > 1 and (", " .. zo_strformat(GetString(FURYSINVENTORYLEDGER_MORE), count - 1)) or ""),
+                        open = function() FIL.OpenSummary() end }
+                end
+            end
+            return items
+        end,
+    })
+end
+
+------------------------------------------------------------------------------
 -- The settings for these tiles, on this addon's settings page (only with the Command Center).
 ------------------------------------------------------------------------------
 function FIL.CommandCenterOptions(options)

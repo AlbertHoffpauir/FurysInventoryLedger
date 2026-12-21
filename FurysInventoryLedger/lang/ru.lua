@@ -380,5 +380,6 @@ FURYSINVENTORYLEDGER_SH_DONE_LOOKS = "Внешний вид и строки в �
 FURYSINVENTORYLEDGER_SH_DONE_TILES = "Плитки Command Center: подробнее в настройках Fury's Inventory Ledger > «Плитки Command Center».",
 FURYSINVENTORYLEDGER_SH_START_TOMORROW = "«Золото по дням» и числа изменений появляются на второй день. Итоги сохраняются раз в день.",
 FURYSINVENTORYLEDGER_SH_START_EXTRAS = "Чтение банков гильдий и рыночная стоимость — дополнения. Включите их в настройках Fury's Inventory Ledger.",
+FURYSINVENTORYLEDGER_LISTING_ENDS = "Заканчивается лот в гильдейском магазине: %s",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
