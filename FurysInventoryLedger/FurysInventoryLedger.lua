@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.21.08"
+FIL.version = "2026.12.21.09"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1150,7 +1150,7 @@ function FIL.PrepareExport()
     local count = SaveExport()
     exportPrepared = true
     -- 1.6.4: the pop-up is the shared one (LibFury), the same in every Fury addon.
-    FIL.Theme.Confirm("Fury's Inventory Ledger", zo_strformat(RELOAD_TEXT, ZO_CommaDelimitNumber(count)), GetString(LIBFURY_THEME_RELOAD_NOW), ReloadNow, ReloadLater)
+    FIL.Theme.Confirm("Fury's Inventory Ledger", zo_strformat(RELOAD_TEXT, LibFury.Num(count)), GetString(LIBFURY_THEME_RELOAD_NOW), ReloadNow, ReloadLater)
 end
 
 local function CsvField(s)
@@ -1275,7 +1275,7 @@ local function ApplyCopyFilter()
     win:GetNamedChild("Info"):SetText(zo_strformat(
         (#pages > 1) and (GetString(FURYSINVENTORYLEDGER_ROWS_ON_PAGES_ON_EACH_PAGE))
             or GetString(FURYSINVENTORYLEDGER_ROWS_CLICK_SELECT_ALL_PRESS_CTRL),
-        ZO_CommaDelimitNumber(rowCount), sepName, #pages))
+        LibFury.Num(rowCount), sepName, #pages))
     ShowPage()
 end
 

@@ -12,7 +12,7 @@ local LOW_SPACE = 10          -- free slots at or below this count as low (a set
 local ENDING_SOON = DAY       -- a listing with less than this left is "ending soon"
 local ENDED_KEEP = 3 * DAY    -- listings that ran out stay on the card this long
 
-local function Num(n) return ZO_CommaDelimitNumber(n) end
+local function Num(n) return LibFury.Num(n) end
 
 local function Settings() return FIL.GetSettings() end
 

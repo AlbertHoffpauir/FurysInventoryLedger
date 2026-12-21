@@ -108,7 +108,7 @@ local function PlacesText(entry, maxPlaces)
             parts[#parts + 1] = zo_strformat(GetString(FURYSINVENTORYLEDGER_MORE), #entry.places - maxPlaces)
             break
         end
-        parts[#parts + 1] = p.label .. " " .. ZO_CommaDelimitNumber(p.qty)
+        parts[#parts + 1] = p.label .. " " .. LibFury.Num(p.qty)
     end
     return table.concat(parts, ", ")
 end
@@ -222,13 +222,13 @@ function FIL.FindToChat(text)
     end
     local total = 0
     for _, entry in ipairs(list) do total = total + entry.qty end
-    FIL.Msg(GetString(FURYSINVENTORYLEDGER_MATCHES_ITEMS_FOR), #list, ZO_CommaDelimitNumber(total), text)
+    FIL.Msg(GetString(FURYSINVENTORYLEDGER_MATCHES_ITEMS_FOR), #list, LibFury.Num(total), text)
     for i, entry in ipairs(list) do
         if i > CHAT_ROWS then
             FIL.Msg(GetString(FURYSINVENTORYLEDGER_AND_MORE_THE_FIND_BOX_ON), #list - CHAT_ROWS)
             break
         end
-        FIL.Msg(GetString(FURYSINVENTORYLEDGER_X), entry.name, ZO_CommaDelimitNumber(entry.qty), PlacesText(entry, 5))
+        FIL.Msg(GetString(FURYSINVENTORYLEDGER_X), entry.name, LibFury.Num(entry.qty), PlacesText(entry, 5))
     end
 end
 
@@ -405,7 +405,7 @@ local function AddOwnedLine(tooltip, link)
     local r, g, b = FIL.Theme.VIOLET:UnpackRGB()
     if not FIL.GetSettings().tooltipLines then
         if entry.qty > 0 then
-            tooltip:AddLine(zo_strformat(GetString(FURYSINVENTORYLEDGER_YOU_OWN), ZO_CommaDelimitNumber(entry.qty), PlacesText(entry, 6)), TIP_FONT, r, g, b)
+            tooltip:AddLine(zo_strformat(GetString(FURYSINVENTORYLEDGER_YOU_OWN), LibFury.Num(entry.qty), PlacesText(entry, 6)), TIP_FONT, r, g, b)
         else
             tooltip:AddLine(string.format(GetString(FURYSINVENTORYLEDGER_IN_GUILD_BANKS_PLACES), PlacesText(entry, 6)), TIP_FONT, r, g, b)
         end
@@ -417,8 +417,8 @@ local function AddOwnedLine(tooltip, link)
     for _, p in ipairs(entry.places) do
         if p.acct and not accounts[p.acct] then accounts[p.acct] = true; n = n + 1 end
     end
-    local head = n > 1 and zo_strformat(GetString(FURYSINVENTORYLEDGER_YOU_OWN_ON_ACCOUNTS), ZO_CommaDelimitNumber(entry.qty), n)
-        or zo_strformat(GetString(FURYSINVENTORYLEDGER_YOU_OWN_2), ZO_CommaDelimitNumber(entry.qty))
+    local head = n > 1 and zo_strformat(GetString(FURYSINVENTORYLEDGER_YOU_OWN_ON_ACCOUNTS), LibFury.Num(entry.qty), n)
+        or zo_strformat(GetString(FURYSINVENTORYLEDGER_YOU_OWN_2), LibFury.Num(entry.qty))
     if entry.qty == 0 then head = GetString(FURYSINVENTORYLEDGER_IN_GUILD_BANKS_2) end
     tooltip:AddLine(head, TIP_FONT, r, g, b)
     for i, p in ipairs(entry.places) do
@@ -427,7 +427,7 @@ local function AddOwnedLine(tooltip, link)
             break
         end
         local icon = KIND_ICON[p.kind]
-        local text = p.label .. " x " .. ZO_CommaDelimitNumber(p.qty)
+        local text = p.label .. " x " .. LibFury.Num(p.qty)
         if icon then text = zo_iconFormat(icon, 20, 20) .. " " .. text end
         tooltip:AddLine(text, TIP_FONT, r, g, b)
     end

@@ -443,7 +443,7 @@ local function WhereText(places)
             parts[#parts + 1] = zo_strformat(GetString(FURYSINVENTORYLEDGER_MORE), #places - WHERE_MAX)
             break
         end
-        parts[#parts + 1] = p.label .. " " .. ZO_CommaDelimitNumber(p.qty)
+        parts[#parts + 1] = p.label .. " " .. LibFury.Num(p.qty)
     end
     return table.concat(parts, ",  ")
 end
@@ -457,7 +457,7 @@ local function SetupRow(row, data)
     -- 2026.12.08.21: the "where" text is made the first time a row is on screen, not for every item at open
     if not data.where then data.where = WhereText(data.places) end
     row:GetNamedChild("Where"):SetText(data.where)
-    row:GetNamedChild("Count"):SetText(ZO_CommaDelimitNumber(data.qty))
+    row:GetNamedChild("Count"):SetText(LibFury.Num(data.qty))
     -- 2026.12.16.01: market value (blank when none of them can be sold: bound, stolen or a guild bank's)
     local worth = row:GetNamedChild("Worth")
     local T = FIL.Theme
@@ -468,7 +468,7 @@ local function SetupRow(row, data)
         worth:SetText(GetString(FURYSINVENTORYLEDGER_NO_PRICE))
         worth:SetColor(T.WARN:UnpackRGBA())
     else
-        worth:SetText(ZO_CommaDelimitNumber(data.worth))
+        worth:SetText(LibFury.Num(data.worth))
         worth:SetColor(T.TEXT:UnpackRGBA())
     end
     row.data = data
@@ -891,12 +891,12 @@ function FIL.RefreshBrowser()
         if reading then
             lines[1] = GetString(FURYSINVENTORYLEDGER_WORTH_READING_PRICES)
         else
-            lines[1] = zo_strformat(GetString(FURYSINVENTORYLEDGER_WORTH_ABOUT_GOLD), T.GOLD:Colorize(ZO_CommaDelimitNumber(total)))
+            lines[1] = zo_strformat(GetString(FURYSINVENTORYLEDGER_WORTH_ABOUT_GOLD), T.GOLD:Colorize(LibFury.Num(total)))
         end
         local old = P.OldText()
         if old then lines[#lines + 1] = T.WARN:Colorize(old) end
         if noPrice > 0 and not reading then
-            lines[#lines + 1] = T.WARN:Colorize(zo_strformat(GetString(FURYSINVENTORYLEDGER_ITEMS_HAVE_NO_PRICE_AND_ARE), ZO_CommaDelimitNumber(noPrice)))
+            lines[#lines + 1] = T.WARN:Colorize(zo_strformat(GetString(FURYSINVENTORYLEDGER_ITEMS_HAVE_NO_PRICE_AND_ARE), LibFury.Num(noPrice)))
         end
         win:GetNamedChild("Worth"):SetText(table.concat(lines, "  "))
         if reading then
@@ -904,7 +904,7 @@ function FIL.RefreshBrowser()
         end
     end
     win:GetNamedChild("Footer"):SetText(zo_strformat(GetString(FURYSINVENTORYLEDGER_ITEMS_PIECES_DOUBLE_CLICK_LINK_IN),
-        ZO_CommaDelimitNumber(#rows), ZO_CommaDelimitNumber(pieces)))
+        LibFury.Num(#rows), LibFury.Num(pieces)))
     PaintSortHeads()
 end
 
@@ -963,7 +963,7 @@ function FIL.BrowserRowEnter(row)
         ItemTooltip:SetLink(link)
     else
         local lines = {}
-        for _, p in ipairs(data.places) do lines[#lines + 1] = p.label .. " x " .. ZO_CommaDelimitNumber(p.qty) end
+        for _, p in ipairs(data.places) do lines[#lines + 1] = p.label .. " x " .. LibFury.Num(p.qty) end
         FIL.Theme.ShowTip(row, { title = data.entry.info.name, text = table.concat(lines, "\n") })
     end
 end
@@ -1024,7 +1024,7 @@ local function GoldTip()
     end)
     local lines = {}
     for _, n in ipairs(names) do
-        local amount = ZO_CommaDelimitNumber(totals[n])
+        local amount = LibFury.Num(totals[n])
         if n == gold then amount = T.Secret(amount) end
         lines[#lines + 1] = n .. ": " .. amount
     end
@@ -1035,7 +1035,7 @@ local function GoldTip()
         lines[#lines + 1] = ""
         lines[#lines + 1] = zo_strformat(GetString(FURYSINVENTORYLEDGER_CURRENCY_PER_ACCOUNT), gold)
         for _, k in ipairs(keys) do
-            lines[#lines + 1] = ShortAccount(k) .. ": " .. T.Secret(ZO_CommaDelimitNumber(perAccount[k]))
+            lines[#lines + 1] = ShortAccount(k) .. ": " .. T.Secret(LibFury.Num(perAccount[k]))
         end
     end
     return { title = GetString(FURYSINVENTORYLEDGER_CURRENCIES_ALL_ACCOUNTS),

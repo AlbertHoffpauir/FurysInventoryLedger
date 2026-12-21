@@ -20,7 +20,7 @@ local LOCATION_ORDER = {
 -- Numbers and dates
 ------------------------------------------------------------------------------
 local function Num(n)
-    return ZO_CommaDelimitNumber(n or 0)
+    return LibFury.Num(n or 0)
 end
 
 local function Signed(n)

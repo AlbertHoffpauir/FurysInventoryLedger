@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.09
+- Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
+
 ## 2026.12.21.08
 - With Fury's Command Center installed: Coming up lists, per guild, your next guild store listing that runs out within a week (as of your last look at your listings there).
 
