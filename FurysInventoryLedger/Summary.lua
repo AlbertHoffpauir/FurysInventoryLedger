@@ -919,7 +919,7 @@ local function Draw()
     for _, name in ipairs(missingChars) do
         charRows[#charRows + 1] = { dim = true, cells = { name, "", "", "", "", GetString(FURYSINVENTORYLEDGER_NOT_READ_YET_LOG_IN_ONCE) } }
     end
-    Section(GetString(SI_GAME_MENU_CHARACTERS))
+    Section(GetString(FURYSINVENTORYLEDGER_CHARACTERS_HEADING))
     Table({
         { GetString(SI_CURRENCYLOCATION0), 230, LEFT }, { GetString(FURYSINVENTORYLEDGER_CARRIED), 90, RIGHT }, { GetString(FURYSINVENTORYLEDGER_BAG_SPACE), 150, RIGHT }, { GetString(SI_CHARACTER_EQUIP_TITLE), 90, RIGHT },
         { r.goldName, 140, RIGHT }, { GetString(FURYSINVENTORYLEDGER_LAST_READ), 220, RIGHT },

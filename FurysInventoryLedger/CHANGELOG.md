@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.20.02
+- Summary page: the Characters heading and the Refresh button had no words. The game strings they used exist only on the login screens, not in the game.
+
 ## 2026.12.20.01
 - **Smoother translations.** Sentences in German, French, Spanish, Russian, Japanese and Chinese that were joined from older pieces were reread and reworded so they read as one natural sentence (word order, agreement, counts, punctuation). English is unchanged.
 

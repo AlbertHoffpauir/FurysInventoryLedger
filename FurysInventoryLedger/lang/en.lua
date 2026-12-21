@@ -405,3 +405,4 @@ ZO_CreateStringId("FURYSINVENTORYLEDGER_SET_NAMES_ONLY", "Set names only") -- ch
 ZO_CreateStringId("FURYSINVENTORYLEDGER_LOC_FURNITURE_VAULT", "Furniture Vault") -- place name in item tooltips and lists | short | storage place type
 ZO_CreateStringId("FURYSINVENTORYLEDGER_LOC_PLACED_IN_HOUSE", "Placed in House") -- place name in item tooltips and lists | short | storage place type
 ZO_CreateStringId("FURYSINVENTORYLEDGER_COMMA_SEPARATED", "comma-separated") -- short name of the copy separator, used in a copy window note | short, inline | Excel export
+ZO_CreateStringId("FURYSINVENTORYLEDGER_CHARACTERS_HEADING", "Characters") -- section heading on the summary page | short | characters
