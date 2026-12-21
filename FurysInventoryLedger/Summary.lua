@@ -344,7 +344,7 @@ function SetLabel(l, x, top, width, height, text, font, color, align)
     l:ClearAnchors()
     l:SetAnchor(TOPLEFT, child, TOPLEFT, x, top)
     l:SetDimensions(width, height)
-    l:SetFont(FIL.Theme.Font(font or "$(ANTIQUE_FONT)|18|soft-shadow-thin"))
+    l:SetFont(FIL.Theme.Font(font or LibFury.FONT_18))
     l:SetColor((color or T.TEXT):UnpackRGBA())
     l:SetHorizontalAlignment(align or TEXT_ALIGN_LEFT)
     l:SetText(text or "")
@@ -391,7 +391,7 @@ local function Section(title, note)
     y = y + 18
     NewLabel(0, y, CONTENT_WIDTH, 30, title, T.FONT_SECTION, T.TEXT)
     if note then
-        NewLabel(0, y, CONTENT_WIDTH, 30, note, "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED, TEXT_ALIGN_RIGHT)
+        NewLabel(0, y, CONTENT_WIDTH, 30, note, LibFury.FONT_16, T.MUTED, TEXT_ALIGN_RIGHT)
     end
     y = y + 30
     NewRect(0, y, CONTENT_WIDTH, 2, T.VIOLET)
@@ -495,11 +495,11 @@ local function Tile(index, value, caption, change, delta, valueColor, changeColo
     NewRect(x, y, width, 2, T.VIOLET)
     -- A big number that is too wide for its tile steps down a size or two.
     local font = T.FONT_NUMBER
-    if TextWidth(font, value) > width - 16 then font = "$(ANTIQUE_FONT)|20|soft-shadow-thick" end
-    if TextWidth(font, value) > width - 16 then font = "$(ANTIQUE_FONT)|17|soft-shadow-thick" end
+    if TextWidth(font, value) > width - 16 then font = LibFury.FONT_20_THICK end
+    if TextWidth(font, value) > width - 16 then font = LibFury.FONT_17_THICK end
     NewLabel(x + 8, y + 8, width - 16, 34, value, font, valueColor or T.TEXT, TEXT_ALIGN_CENTER)
-    NewLabel(x + 8, y + 42, width - 16, 20, caption, "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.SUB, TEXT_ALIGN_CENTER)
-    NewLabel(x + 8, y + 60, width - 16, 20, change or "", "$(ANTIQUE_FONT)|16|soft-shadow-thin", changeColor or ChangeColor(delta), TEXT_ALIGN_CENTER)
+    NewLabel(x + 8, y + 42, width - 16, 20, caption, LibFury.FONT_16, T.SUB, TEXT_ALIGN_CENTER)
+    NewLabel(x + 8, y + 60, width - 16, 20, change or "", LibFury.FONT_16, changeColor or ChangeColor(delta), TEXT_ALIGN_CENTER)
 end
 
 ------------------------------------------------------------------------------
@@ -545,7 +545,7 @@ local function DrawFind()
         y = y + 24
     else
         Table({
-            { GetString(FURYSINVENTORYLEDGER_ITEM), 280, LEFT }, { GetString(FURYSINVENTORYLEDGER_TYPE_OR_SET), 190, LEFT }, { GetString(FURYSINVENTORYLEDGER_COUNT), 80, RIGHT }, { GetString(FURYSINVENTORYLEDGER_WHERE), 370, LEFT },
+            { GetString(LIBFURY_W_ITEM), 280, LEFT }, { GetString(FURYSINVENTORYLEDGER_TYPE_OR_SET), 190, LEFT }, { GetString(LIBFURY_W_COUNT), 80, RIGHT }, { GetString(FURYSINVENTORYLEDGER_WHERE), 370, LEFT },
         }, rows)
     end
     y = y + 24
@@ -575,8 +575,8 @@ local function GoldChart(history, goldName)
     local plotW = CONTENT_WIDTH - LABEL_W
     local barW = math.min(40, math.floor(plotW / #days))
     local span = high - low
-    NewLabel(0, y, LABEL_W - 10, 20, Gold(high), "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.GOLD, RIGHT)
-    NewLabel(0, y + CHART_H - 20, LABEL_W - 10, 20, Gold(low), "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.GOLD, RIGHT)
+    NewLabel(0, y, LABEL_W - 10, 20, Gold(high), LibFury.FONT_16, T.GOLD, RIGHT)
+    NewLabel(0, y + CHART_H - 20, LABEL_W - 10, 20, Gold(low), LibFury.FONT_16, T.GOLD, RIGHT)
     NewRect(LABEL_W, y + CHART_H, plotW, 1, T.EDGE)
     for i, day in ipairs(days) do
         local g = history[day].cur[goldName]
@@ -585,7 +585,7 @@ local function GoldChart(history, goldName)
         NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD or (T.ESO and T.MUTED or T.VIOLET))   -- 2026.12.19.04: the ESO theme's accent is white; its bars are the game's grey-tan
     end
     y = y + CHART_H + 6
-    NewLabel(LABEL_W, y, plotW, 18, GetString(FURYSINVENTORYLEDGER_EACH_BAR_IS_ONE_SAVED_DAY), "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED)
+    NewLabel(LABEL_W, y, plotW, 18, GetString(FURYSINVENTORYLEDGER_EACH_BAR_IS_ONE_SAVED_DAY), LibFury.FONT_16, T.MUTED)
     y = y + 18
 end
 
@@ -675,7 +675,7 @@ local function Draw()
 
     -- 2026.12.16.01: where the market value comes from, and what to know about it
     if P.On() then
-        local small = "$(ANTIQUE_FONT)|16|soft-shadow-thin"
+        local small = LibFury.FONT_16
         y = y + 6
         if not r.marketOn then
             NewLabel(0, y, CONTENT_WIDTH, 20, P.NEED_TEXT, small, T.WARN)
@@ -860,7 +860,7 @@ local function Draw()
     end
     Section(zo_strformat(GetString(FURYSINVENTORYLEDGER_MOST_OWNED_TOP), TOP_ITEMS))
     Table({
-        { GetString(FURYSINVENTORYLEDGER_ITEM), 300, LEFT }, { GetString(FURYSINVENTORYLEDGER_TYPE_2), 190, LEFT }, { GetString(FURYSINVENTORYLEDGER_COUNT), 110, RIGHT }, { GetString(FURYSINVENTORYLEDGER_KEPT_IN), 320, LEFT },
+        { GetString(LIBFURY_W_ITEM), 300, LEFT }, { GetString(FURYSINVENTORYLEDGER_TYPE_2), 190, LEFT }, { GetString(LIBFURY_W_COUNT), 110, RIGHT }, { GetString(FURYSINVENTORYLEDGER_KEPT_IN), 320, LEFT },
     }, itemRows)
 
     -- Split stacks
@@ -878,7 +878,7 @@ local function Draw()
         y = y + ROW_H
     else
         Table({
-            { GetString(FURYSINVENTORYLEDGER_ITEM), 280, LEFT }, { GetString(FURYSINVENTORYLEDGER_PLACES), 80, RIGHT }, { GetString(FURYSINVENTORYLEDGER_TOTAL), 90, RIGHT }, { GetString(FURYSINVENTORYLEDGER_WHERE), 470, LEFT },
+            { GetString(LIBFURY_W_ITEM), 280, LEFT }, { GetString(FURYSINVENTORYLEDGER_PLACES), 80, RIGHT }, { GetString(FURYSINVENTORYLEDGER_TOTAL), 90, RIGHT }, { GetString(FURYSINVENTORYLEDGER_WHERE), 470, LEFT },
         }, splitRows)
     end
 
@@ -919,7 +919,7 @@ local function Draw()
     for _, name in ipairs(missingChars) do
         charRows[#charRows + 1] = { dim = true, cells = { name, "", "", "", "", GetString(FURYSINVENTORYLEDGER_NOT_READ_YET_LOG_IN_ONCE) } }
     end
-    Section(GetString(FURYSINVENTORYLEDGER_CHARACTERS_HEADING))
+    Section(GetString(LIBFURY_W_CHARACTERS))
     Table({
         { GetString(SI_CURRENCYLOCATION0), 230, LEFT }, { GetString(FURYSINVENTORYLEDGER_CARRIED), 90, RIGHT }, { GetString(FURYSINVENTORYLEDGER_BAG_SPACE), 150, RIGHT }, { GetString(SI_CHARACTER_EQUIP_TITLE), 90, RIGHT },
         { r.goldName, 140, RIGHT }, { GetString(FURYSINVENTORYLEDGER_LAST_READ), 220, RIGHT },
@@ -928,7 +928,7 @@ local function Draw()
     y = y + 20
     NewLabel(0, y, CONTENT_WIDTH, 20,
         GetString(FURYSINVENTORYLEDGER_OTHER_CHARACTERS_SHOW_WHAT_THEY_HELD),
-        "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED)
+        LibFury.FONT_16, T.MUTED)
     y = y + 24
     NewRect(0, y, CONTENT_WIDTH, 1, ZO_ColorDef:New(0, 0, 0, 0))   -- sets the scroll extent
 end

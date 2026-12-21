@@ -1,400 +1,384 @@
--- FurysInventoryLedger: Japanese texts. Each line replaces the English text in lang/en.lua.
+-- FurysInventoryLedger: Japanese texts. Each line replaces the English text in lang/strings.lua.
 -- Machine translation, checked by hand where possible. Better wording is welcome.
 
-SafeAddString(SI_BINDING_NAME_FURYSINVENTORYLEDGER_SUMMARY, "サマリーを開く/閉じる", 1)
-SafeAddString(SI_BINDING_NAME_FURYSINVENTORYLEDGER_COPY, "コピーウィンドウを開く/閉じる", 1)
-SafeAddString(SI_BINDING_NAME_FURYSINVENTORYLEDGER_BROWSER, "所持品ウィンドウを開く/閉じる", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ALL_ACCOUNTS, "すべてのアカウント", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ACCOUNTS_NONE_TICKED_SHOWS_EVERY_ACCOUNT, "アカウント。チェックなしの場合、これまでに読み取ったすべてのアカウントを表示します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ALL_PLACES, "すべての場所", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PLACES_NONE_TICKED_SHOWS_EVERYWHERE, "場所。チェックなしの場合、すべての場所を表示します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ANY_SLOT, "すべてのスロット", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHERE_THE_GEAR_IS_WORN, "装備を身につける部位。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ANY_WEIGHT, "すべての重量", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ARMOR_WEIGHT, "防具の重量。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ANY_QUALITY, "すべての品質", 1)
-SafeAddString(FURYSINVENTORYLEDGER_QUALITY, "品質。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ANY_TRAIT, "すべての特性", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TRAIT_ONLY_TRAITS_YOU_OWN_ARE, "特性。所持している特性のみ表示されます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PICKED, "%d 件選択", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BAGS, "バッグ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WORN, "装備中", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CRAFT_BAG, "クラフトバッグ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOUSE_STORAGE, "家の収納", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FURNITURE_VAULT, "家具の宝物庫", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PLACED_IN_HOUSES, "家に設置済み", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GUILD_BANKS, "ギルドの銀行", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ALL_TYPES, "すべての種類", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CLICK_SHOW_ONLY_TYPE, "クリック: <<1>>のみ表示。\nCtrl+クリック: 選択済みの種類に追加、または外します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CLICK_ONE_TYPE_CTRL_CLICK_ADD, "クリック: 1種類のみ\nCtrl+クリック: 追加", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MORE, "ほか <<1>> 件", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NO_PRICE, "価格なし", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MARKET_VALUE, "市場価値", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PRICE_SOURCE_ONLY_ITEMS_NOT_BOUND, "<<1>>。\nバインドされておらず盗品でもないアイテムのみ対象で、ギルドの銀行のアイテムは常に対象外です。価格はウィンドウの表示時に少しずつ調べます。Inventory Ledger の設定 > 市場価値 で変更できます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SET_NAMED, "セット \"%s\"", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOWING_EVERYTHING_YOU_OWN, "所持するすべてを表示中", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOWING_FILTERS, "表示中: %s", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COUNT, "数", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WORTH, "価値", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WORTH_READING_PRICES, "価値: 価格を読み取り中...", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WORTH_ABOUT_GOLD, "約 <<1>> ゴールドの価値", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ITEMS_HAVE_NO_PRICE_AND_ARE, "<<1>> 個のアイテムは価格がなく、合計に含まれません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ITEMS_PIECES_DOUBLE_CLICK_LINK_IN, "<<1>> 種類、<<2>> 個。  ダブルクリック: チャットにリンク。  右クリック: その他。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LINK_IN_CHAT, "チャットにリンク", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_ONLY_THIS_ITEM, "このアイテムのみ表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_THIS_SET, "このセットを表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CURRENCY_PER_ACCOUNT, "<<1>> (アカウント別):", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CURRENCIES_ALL_ACCOUNTS, "通貨 (全アカウント)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NO_CURRENCIES_READ_YET, "通貨はまだ読み取られていません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHARACTERS_BANK_AND_ACCOUNT_WIDE_TOGETHER, "\nキャラクター、銀行、アカウント共通の合計です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ACCOUNT_BANK, "<<1>> の銀行", 1)
-SafeAddString(FURYSINVENTORYLEDGER_AND_MORE_CHARACTERS, "ほか <<1>> キャラクター", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FREE_OF, "<<1>>: 空き <<2>> / <<3>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BAG_SPACE_FULLEST_FIRST, "バッグの空き (少ない順)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NOTHING_READ_YET, "まだ何も読み取られていません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_FIND_BOX_LOOKS_AT_SET, "「検索」欄はセット名だけを調べます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FIND_AN_ITEM_OR_SET, "アイテムやセットを検索", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BAG, "バッグ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BAG_OR_BANK_SPACE_LOW, "バッグか銀行の空きが少ない", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SPACE_IS_FINE_BAG_FREE_BANK, "空きは十分: バッグ %d、銀行 %d", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SPACE_LOW_BAG_FREE_BANK_FREE, "空きが少ない: バッグ %d、銀行 %d", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THIS_CHARACTER_S_BAG_AND_YOUR, "このキャラクターのバッグとあなたの銀行。どちらかの空きが %d 枠以下のときに点灯します (数は Inventory Ledger の設定 > Fury's Command Center で変更)。クリックでサマリーを開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MATERIALS_RUNNING_LOW, "素材が不足", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NO_MATERIALS_ON_YOUR_WATCH_LIST, "監視リストに素材がまだありません", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ALL_WATCHED_MATERIAL_STOCKED, "監視中の %d 種の素材はすべて十分", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ALL_WATCHED_MATERIALS_STOCKED, "監視中の %d 種の素材はすべて十分", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OF_WATCHED_MATERIAL_RUNNING_LOW, "%d 種が不足 (監視中の素材 %d 種中)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OF_WATCHED_MATERIALS_RUNNING_LOW, "%d 種が不足 (監視中の素材 %d 種中)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CRAFT_BAG_MATERIALS_YOU_WANT_TO, "在庫を保ちたいクラフトバッグの素材。Inventory Ledger の設定 > Fury's Command Center で1行に1つずつ追加します。例: Dreugh Wax = 20", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EVERY_MATERIAL_ON_YOUR_WATCH_LIST, "監視リストの素材はすべて指定数以上あります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BELOW_THE_AMOUNT_ON_YOUR_WATCH, "監視リストの数を下回っています (バッグ、銀行、クラフトバッグの合計):", 1)
-SafeAddString(FURYSINVENTORYLEDGER_AND_MORE, "...ほか %d 件", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GOLD_ON_ALL_CHARACTERS, "全キャラクターのゴールド", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GOLD_ON_ALL_CHARACTERS_AND_IN_THE_BANK, "全キャラクターと銀行のゴールド: <<1>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GOLD_ON_EVERY_CHARACTER_OF_EACH, "このアドオンが読み取った各アカウントの全キャラクターのゴールドと銀行:", 1)
-SafeAddString(FURYSINVENTORYLEDGER_A_CHARACTER_S_GOLD_UPDATES_WHEN, "キャラクターのゴールドは、そのキャラクターでログインすると更新されます。クリックでサマリーを開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LISTINGS_ENDING_SOON, "まもなく終了する出品", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LISTINGS_NOT_READ_YET_LOOK_AT, "出品は未読み取り: ギルド商人で確認してください", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NO_LISTINGS_ENDING_TODAY, "今日終了する出品なし", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LISTING_ENDING_TODAY_RAN_OUT, "%d 件の出品が今日終了、%d 件が期限切れ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LISTINGS_ENDING_TODAY_RAN_OUT, "%d 件の出品が今日終了、%d 件が期限切れ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOUR_GUILD_STORE_LISTINGS_WITH_LESS, "残り1日未満のギルドストアの出品と、期限切れの出品。ゲームは出品をギルド商人でしか表示しないので、そこで「出品」タブを一度開いてください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_X_LEFT, "%s x%d (%s): 残り %s", 1)
-SafeAddString(FURYSINVENTORYLEDGER_X_RAN_OUT_UNLESS_IT_SOLD, "%s x%d (%s): 期限切れ (売れていなければ)。売れ残りはメールで戻ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_AS_OF_YOUR_LAST_LOOK_AT, "各ギルドの出品を最後に見た時点:", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NOTHING_ENDING_WITHIN_A_DAY, "1日以内に終了するものはありません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COMMAND_CENTER_TILES, "Command Center のタイル", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE, "Command Center に表示するこのアドオンのタイル。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE_2, "Command Center に表示するこのアドオンのタイル: バッグか銀行の空きが少ない、素材が不足、全キャラクターのゴールド、まもなく終了する出品。それぞれのオン/オフは Command Center の設定 (/fury settings) で切り替えます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SPACE_IS_LOW_AT_THIS_MANY, "空きが少ないとみなす空き枠数", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_BAG_OR_BANK_SPACE_TILE, "このキャラクターのバッグかあなたの銀行の空きがこの数以下になると、バッグ/銀行の空きタイルが点灯します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MATERIALS_TO_KEEP_STOCKED, "在庫を保つ素材", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ONE_MATERIAL_PER_LINE_ITS_NAME, "1行に素材1つ。ゲームの表記どおりの名前、= 、保ちたい数の順に書きます。例:\nDreugh Wax = 20\nRosin = 10\nそれより少ない素材ごとに素材タイルが点灯します (バッグ、銀行、クラフトバッグの合計)。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GUILD_BANK_NAMED, "%s (ギルドの銀行)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOUSE_PLACED, "%s (設置済み)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHARACTER_WORN, "%s (装備中)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_USAGE_FLEDGER_FIND_PART_OF_AN, "使い方: /fledger find <アイテム名かセット名の一部>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NOTHING_YOU_OWN_MATCHES_PLACES_NOT, "<<1>> に一致する所持品はありません。未読み取りの場所はサマリーの「未読み取り」に表示されます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MATCHES_ITEMS_FOR, "<<3>> の検索結果: <<1>> 件、<<2>> 個:", 1)
-SafeAddString(FURYSINVENTORYLEDGER_AND_MORE_THE_FIND_BOX_ON, "  ほか <<1>> 件。サマリー (/fledger) の「検索」欄ですべて表示できます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_X, "  <<1>> x<<2>>: <<3>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_OWN, "所持 <<1>>: <<2>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_IN_GUILD_BANKS_PLACES, "ギルドの銀行: %s", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_OWN_ON_ACCOUNTS, "所持 <<1>> (<<2>> アカウント)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_OWN_2, "所持 <<1>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_IN_GUILD_BANKS_2, "ギルドの銀行", 1)
-SafeAddString(FURYSINVENTORYLEDGER_AND_MORE_PLACES, "ほか <<1>> か所", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WELCOME_TYPE_FLEDGER_FOR_THE_SUMMARY, "ようこそ！ /fledger と入力すると、所持するすべてのサマリーが開きます。初回は短い「ここから開始」ガイドも一緒に開きます。すべてオフの状態で始まります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ROWS_ARE_READY_FOR_EXCEL_THE, "<<1>> 行がExcel用に準備できました。ゲームがPCに書き出すのは、インターフェースのリロード時かログアウト時だけです。\n\n今すぐインターフェースをリロードしますか？ 短いロード画面が入ります。その後、Windowsツールの ExportToExcel.cmd を実行してください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_EXCEL_LIST_WILL_BE_WRITTEN, "Excel用のリストは、次回のログアウトかリロード時に書き出されます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_RELOAD_NOW, "今すぐリロード", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EVERYTHING_ON_THIS_PC, "このPCのすべて", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ALL_ITEM_TYPES, "すべてのアイテム種類", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PAGE_OF, "ページ <<1>> / <<2>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THIS_ACCOUNT, "このアカウント", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COPIED_WITH_TABS_THE_MARKS_ARE, "タブ区切りでコピー (| 記号は画面上のみ)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ROWS_ON_PAGES_ON_EACH_PAGE, "<<1>> 行、<<3>> ページ、<<2>>。各ページで: すべて選択、Ctrl+C、Excelで前のページの下に貼り付け。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ROWS_CLICK_SELECT_ALL_PRESS_CTRL, "<<1>> 行、<<2>>。「すべて選択」をクリックし、Ctrl+C を押して、Excelに貼り付けます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TYPE, "種類: ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHICH_ITEM_TYPES_TO_LIST_ONLY, "リストに含めるアイテムの種類。選んだリストにある種類だけが選べます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LIST, "リスト: ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHOSE_ITEMS_TO_LIST_EVERYTHING_THIS, "誰のアイテムをリストにするか: すべて、このアカウント、1キャラクター、または1つの場所。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NONE_INSTALLED, "未インストール", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EVERY_ITEM_YOU_OWN_IN_ONE_LIST_OPENS, "所持するすべてのアイテムを1つのリストに。/fledger でサマリーを開きます。初めてですか？ 「ここから開始」が最初の設定を案内します。すべてオフの状態で始まります。下の各機能はそれぞれ個別の欄にあり、欄をクリックすると開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_START_HERE, "ここから開始", 1)
-SafeAddString(FURYSINVENTORYLEDGER_A_SHORT_GUIDE_THROUGH_THE_FIRST, "最初の設定の短いガイド: アイテムのツールチップ、リストの埋め方、Excelへの出力。\n(/fledger start でも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY, "サマリーを開く", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_WINDOW_FLEDGER_DOES, "サマリーウィンドウを開きます。/fledger でも同じで、操作 > Fury's Addons でキーを設定できます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COPY_WINDOW, "コピーウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WHOLE_LIST_AS_TEXT_TO, "Excelに貼り付けるための、リスト全体のテキスト。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SEPARATOR, "区切り文字", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE, "ゲーム内のコピーウィンドウからコピーするテキストの列の区切り方。タブはExcelの列にそのまま貼り付けられます (画面上ではタブは | 記号で表示されますが、コピーはされません)。カンマはCSVになります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TAB, "タブ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COMMA, "カンマ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPEN_THE_COPY_WINDOW, "コピーウィンドウを開く", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_THE_WHOLE_LIST_AS_TEXT, "リスト全体を、コピーしてExcelに貼り付けられるテキストとして開きます。/fledger copy でも同じです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_INVENTORY_TOOLTIPS, "所持品のツールチップ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOW_MANY_OF_AN_ITEM_YOU, "アイテムの所持数をツールチップに表示。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_WHAT_I_OWN_ON_ITEM, "所持数をアイテムのツールチップに表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDS_ONE_LINE_TO_ITEM_TOOLTIPS, "アイテムのツールチップに1行追加します。例: 所持 412: 銀行 200、クラフトバッグ 212。アドオンが読み取ったすべてのキャラクターとアカウントを数えます。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ONE_LINE_PER_PLACE, "場所ごとに1行", 1)
-SafeAddString(FURYSINVENTORYLEDGER_INSTEAD_OF_ONE_LINE_THE_TOOLTIP, "1行の代わりに、ツールチップに場所ごとに1行ずつ、場所の種類 (バッグ、装備中、銀行、クラフトバッグ、家) の小さなアイコンとアカウント付きで表示します。最大10か所。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_INVENTORY_WINDOW, "所持品ウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EVERY_ITEM_ON_EVERY_ACCOUNT_BESIDE, "全アカウントの全アイテムを、バッグの横にフィルター付きで。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_A_WINDOW_WITH_EVERY_ITEM_YOU_OWN_FILTER, "これまでに読み取った全アカウントの所持アイテムをすべて表示するウィンドウ。アカウント、場所、アイテムの種類、スロット、重量、品質、特性で絞り込めます。各フィルターは複数選択できます: 頭と肩、重装、伝説を選ぶと、金品質の重装の兜と肩が表示されます。行にマウスを置くとアイテムを表示、ダブルクリックでチャットにリンク、右クリックでその他の操作。/fledger window で単独で開くか、操作 > Fury's Addons でキーを設定できます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG, "バッグの横に表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT, "ウィンドウが所持品の左に開きます。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK, "銀行の横に表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_2, "ウィンドウが銀行の左に開きます。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_GUILD_BANK, "ギルドの銀行の横に表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_3, "ウィンドウがギルドの銀行の左に開きます。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_BESIDE_HOUSE_STORAGE, "家の収納の横に表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_4, "ウィンドウが家の収納箱の左に開きます。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_READ_GUILD_BANKS, "ギルドの銀行を読み取る", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDS_GUILD_BANKS_TO_THE_WINDOW, "ウィンドウの「場所」リストに「ギルドの銀行」を追加します。ギルドの銀行は開くたびに読み取られます (開いている間にアイテムが出入りしたときも)。各ギルドの銀行を一度開いてください。ギルドの銀行のアイテムは所持品とは別扱いです: アイテムのツールチップでは専用の行になり (オンの場合)、サマリー、検索、Excelファイルには含まれません。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPEN_THE_WINDOW, "ウィンドウを開く", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_THE_WINDOW_ON_ITS_OWN, "ウィンドウを単独で開きます。/fledger window でも同じです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_RESET_PLACE_AND_SIZE, "位置とサイズをリセット", 1)
-SafeAddString(FURYSINVENTORYLEDGER_DRAG_THE_WINDOW_BY_ITS_TITLE, "ウィンドウはタイトルをドラッグで移動、端や角をドラッグでサイズ変更できます。バッグの横でも単独でも同じです。このボタンは、バッグパネルの横 (単独で開いたときは画面中央) に最初のサイズで戻します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHAT_YOUR_ITEMS_WOULD_SELL_FOR, "あなたのアイテムを他のプレイヤーに売った場合の価格。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDS_WHAT_YOUR_ITEMS_WOULD_SELL_FOR_TILE, "あなたのアイテムを他のプレイヤーに売った場合の価格を追加します: サマリーに「市場価値」のタイルと列、所持品ウィンドウに「価値」の列と合計。バインドされておらず盗品でもないアイテムのみ対象です。Tamriel Trade Centre の価格が2日より古い場合は、サマリーと所持品ウィンドウにその旨が表示されます。価格のないアイテムは \"価格なし\" と表示され、合計に含まれません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOW_MARKET_VALUE, "市場価値を表示", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TURNS_ON_THE_MARKET_VALUE_TILE, "サマリーの「市場価値」のタイルと列、所持品ウィンドウの「価値」列をオンにします。Tamriel Trade Centre、または LibPrice と Master Merchant か Arkadius' Trade Tools が必要です。最初はオフです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PRICES_FROM, "価格の取得元", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHICH_PRICE_ADD_ON_THE_PRICES_COME_FROM, "価格の取得元となる価格アドオン。オンにしているものだけが表示されます。LibPrice があれば Tamriel Trade Centre、Master Merchant、Arkadius' Trade Tools から選べます。なければ Tamriel Trade Centre が単独で動作します。Tamriel Trade Centre は販売平均を、最近の販売がないアイテムには推奨価格を使います。他の2つは平均販売価格を使います。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WORTH_COLUMN_IN_THE_INVENTORY_WINDOW, "所持品ウィンドウの「価値」列", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOWS_WHAT_EACH_ROW_IS_WORTH, "各行の価値、並べ替え用の「価値」見出し、ウィンドウに表示中のものの合計を表示します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SCANNING, "スキャン", 1)
-SafeAddString(FURYSINVENTORYLEDGER_READING_THIS_CHARACTER_AND_YOUR_STORAGE, "このキャラクターと収納をもう一度読み取ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_RESCAN_NOW, "今すぐ再スキャン", 1)
-SafeAddString(FURYSINVENTORYLEDGER_READS_THIS_CHARACTER_THE_BANK_THE, "このキャラクター、銀行、クラフトバッグ、今読み取れる家の収納を読み取ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_RESCANNED_THIS_CHARACTER_BANK_CRAFT_BAG, "このキャラクター、銀行、クラフトバッグ、読み取れる収納を再スキャンしました。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_ADDON_READS_THE_CHARACTER_YOU_ARE_ON, "アドオンは今ログインしているキャラクターを読み取ります。各キャラクターで一度ログインすると追加されます。各収納箱と家具の宝物庫を一度開き、所有する各家を訪れてください。サマリーに未読み取りのものが表示されます。/fledger forget <名前> で削除済みのキャラクターを外します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WINDOWS_TOOLS, "Windowsツール", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM, "全アイテムを1つの表計算ファイルに。別配布のWindowsツールで作成します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FOR_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM_CLICK, "全アイテムを1つの表計算ファイルにするには: 新しいファイルが必要になるたびに「Excelファイルを準備」をクリックし、Windowsツールの ExportToExcel.cmd を実行します。ツールはゲームの外で動くため、ESOUIの規則によりアドオンのダウンロードには含まれず、別の無料zipになっています。好きなフォルダに展開してください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE, "Excelファイルを準備", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE, "Windowsツール用の完全なリストを作り、ゲームがPCに書き出せるよう、確認してからインターフェースをリロードします。新しいファイルが欲しいたびにクリックしてください。リストは1日後に保存ファイルから消えます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GET_THE_WINDOWS_TOOLS, "Windowsツールを入手", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB, "ブラウザでGitHubのダウンロードページを開きます。ゲームが先に確認します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SCANNED_CHARACTERS_FOR, "<<1>> のスキャン済みキャラクター:", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NOT_SCANNED_YET_LOG_IN_ONCE, "未スキャン (それぞれ一度ログイン): <<1>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EVERY_CHARACTER_ON_THIS_ACCOUNT_HAS, "このアカウントのキャラクターはすべてスキャン済みです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_USAGE_FLEDGER_FORGET_CHARACTER_NAME, "使い方: /fledger forget <キャラクター名>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CAN_T_FORGET_THE_CHARACTER_YOU, "ログイン中のキャラクターは外せません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FORGOT, "<<1>> を外しました。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NO_SCANNED_CHARACTER_NAMED_FLEDGER_CHARS, "<<1>> という名前のスキャン済みキャラクターはありません。/fledger chars で一覧を表示します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N1_GET_YOUR_THINGS_ON_THE, "1. 持ち物をリストに入れる", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LOG_IN_ON_EACH_CHARACTER_ONCE, "各キャラクターで一度ログインします。台帳はバッグ、装備、所持金、銀行、クラフトバッグを自動で読み取り、何かが変わるとすぐにまた読み取ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPEN_AND_CLOSE_EACH_HOUSE_STORAGE, "家の各収納箱と家具の宝物庫を一度開いて閉じます。所有する各家に一度入ると、設置した家具が数えられます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_SUMMARY_S_STILL_TO_READ, "サマリーの「未読み取り」に、足りないものと追加方法が表示されます。すべて済むと消えます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N2_THE_SUMMARY, "2. サマリー", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TOTALS_WITH_THE_CHANGE_SINCE_YESTERDAY, "昨日からの変化付きの合計、すべての通貨、持ち物の場所、ゴールドの推移、残りの空き、セット、分散したスタック、最も多く持つアイテム。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TYPE_PART_OF_AN_ITEM_OR, "「検索」欄 (右上) にアイテム名やセット名の一部を入力すると、全キャラクターと全アカウントでの所持数と場所がわかります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N3_THE_INVENTORY_WINDOW, "3. 所持品ウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_A_LIST_OF_EVERYTHING_YOU_OWN, "全アカウントの所持品のリスト。バッグや銀行の横に表示するか (Inventory Ledger の設定 > 所持品ウィンドウ でオン)、/fledger window や設定したキーで単独で開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FILTERS_TAKE_SEVERAL_PICKS_AT_ONCE, "フィルターは複数選択できます: 種類ボタンを Ctrl+クリックし、スロット、重量、品質、特性は複数にチェックを入れます。行にマウスを置くとアイテムと場所を表示。ダブルクリックでチャットにリンク。右クリックでその他。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N4_GET_IT_OUT_OF_THE, "4. ゲームの外に取り出す", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EXPORT_COPY_OPENS_THE_WHOLE_LIST, "「エクスポート / コピー」でリスト全体をテキストとして開きます: すべて選択、Ctrl+C、Excel や Google Sheets などに貼り付け。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FOR_THE_FULL_FILE_USE_PREPARE, "完全なファイルには、サマリーか設定の「Excelファイルを準備」(または /fledger export) と無料のWindowsツール (/fledger tools) を使います。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N5_SETTINGS, "5. 設定", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_GEAR_AT_THE_TOP_RIGHT, "右上の歯車で設定を開きます。オフにできるものはすべてオフで始まります。アイテムのツールチップの行や、バッグの横のウィンドウなどです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TYPE_FLEDGER_HELP_ANY_TIME_FOR, "/fledger help でいつでもすべてのコマンドを確認できます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDON_VERSION_EVERY_ITEM_YOU_OWN, "<<1>> v<<2>>: 所持するすべてのアイテムを1つのリストに。全キャラクター、全アカウント対応。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOW_THE_LEDGER_WORKS, "台帳の仕組み", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES, "このガイドは約2分です。いつでも「戻る」「次へ」「スキップ」を使えます。ここのスイッチはすべて本物で、Inventory Ledger の設定にもあります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HALFWAY_THERE_EVERYTHING_FROM_HERE_ON, "あと半分です。ここから先はすべておまけです: 台帳はもう動いています。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THAT_S_THE_WHOLE_TOUR_EVERYTHING, "ツアーは以上です。ここで見たものはすべて Inventory Ledger の設定にもあり、機能ごとに欄が分かれています。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WELCOME_TO_FURY_S_INVENTORY_LEDGER, "Fury's Inventory Ledger へようこそ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EVER_WONDER_WHERE_THAT_ONE_ITEM, "あのアイテムはどこへ行ったのか、実際にいくつ持っているのか、気になったことはありませんか？ 台帳は所持するすべてのアイテムのリストを保ちます: 全キャラクター、銀行、クラフトバッグ、家、家具の宝物庫。ゴールドや他の通貨も記録します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HERE_IS_THE_WHOLE_IDEA_IN, "全体の流れは3ステップです:", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N1_PLAY_LIKE_YOU_ALWAYS_DO, "1. いつもどおりプレイします。台帳がバッグと銀行を自動で読み取ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N2_TYPE_FLEDGER_IN_CHAT_AND, "2. チャットに /fledger と入力して Enter を押します。サマリーが開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N3_LOOK_UP_ANYTHING_YOU_OWN, "3. どのキャラクターの持ち物でも、ログインせずに調べられます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_NEVER_HAVE_TO_TYPE_ITEMS, "アイテムを手入力する必要はありません。どこにも送信されません: すべてあなたのPCに残ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N1_LOG_IN_ON_EACH_CHARACTER, "1. 各キャラクターで一度ログインします。台帳がバッグ、装備、ゴールドを自動で読み取ります。銀行とクラフトバッグも読み取ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N2_OPEN_EACH_STORAGE_COFFER_IN, "2. 家の各収納箱と家具の宝物庫を一度ずつ開き、閉じます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N3_WALK_INTO_EACH_HOUSE_YOU, "3. 所有する各家に一度入ります。台帳が設置した家具を数えます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_DON_T_WORRY_ABOUT_FORGETTING_THE, "忘れても大丈夫です: サマリーの「未読み取り」リストが足りないものを教えてくれます。すべて済むと消えます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BAG_AND_BANK_SPACE_COMMAND_CENTER, "バッグと銀行の空き (Command Center のタイル)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FILL_THE_LIST, "リストを埋める", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_LEDGER_READS_AS_YOU_PLAY, "台帳はプレイ中に読み取ります。訪れたときにしか読み取れない場所もいくつかあります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N1_TYPE_FLEDGER_IN_CHAT_AND, "1. チャットに /fledger と入力して Enter を押します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N2_OR_SET_A_KEY_PRESS, "2. またはキーを設定: Esc を押し、「操作」をクリックし、Fury's Addons をクリックします。Fury's Inventory Ledger の下で、サマリーの横の空欄をクリックしてキーを押します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N3_OR_CLICK_THE_BUTTON_BELOW, "3. または下のボタンをクリック。今試してみてください。サマリーがこのガイドの隣に開きます。X で閉じるとここに戻ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU, "所持するすべてのサマリーを開きます。\n(/fledger でも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_SUMMARY_IS_THE_LEDGER_S, "サマリーは台帳のメインウィンドウです。開く方法は3つあります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHAT_THE_SUMMARY_SHOWS, "サマリーの内容", 1)
-SafeAddString(FURYSINVENTORYLEDGER_IT_S_ONE_LONG_PAGE_SCROLL, "1つの長いページです。下にスクロールすると全体が見られます。上から順に次のものがあります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TILES_AT_THE_TOP_HOW_MANY, "上部のタイル: アイテムの数、ゴールド、すべてを店で売った場合の額。小さな数字は昨日からの変化です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CURRENCIES_EVERY_KIND_OF_MONEY_YOU, "通貨: 所持するすべての種類の通貨と、今日と今週の増減。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHERE_IT_IS_HOW_MUCH_IS, "場所別: 各キャラクター、銀行、クラフトバッグ、家にどれだけあるか。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SPACE_LEFT_FREE_SLOTS_IN_THE, "残りの空き: 銀行、各収納箱、家具の宝物庫の空き枠。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BY_ITEM_TYPE_AND_BY_QUALITY, "アイテム種類別と品質別: 種類ごとの所持数。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SPLIT_STACKS_THE_SAME_ITEM_KEPT, "分散したスタック: 同じアイテムが複数の場所に分かれているもの。整理に便利です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GEAR_BY_SET_YOUR_SETS_HOW, "セット別の装備: 所持セット、個数、誰が持っているか。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHARACTERS_EVERY_CHARACTER_HOW_MUCH_IT, "キャラクター: 全キャラクター、持っている量、最後に読み取った日時。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GREEN_NUMBERS_WENT_UP_ROSE_NUMBERS, "緑の数字は増加、ローズ色の数字は減少です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FIND_ANYTHING_YOU_OWN, "所持品を検索", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THIS_IS_THE_BEST_PART_LOOKING, "ここが一番の機能です。何かを探していますか？ サマリー右上の「検索」欄に名前の一部を入力します。一致するものすべて、所持数、どのキャラクターや銀行にあるかがページに表示されます。欄を消去すると元に戻ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_CAN_ALSO_TYPE_FLEDGER_FIND, "チャットに /fledger find と名前を入力することもできます。例: /fledger find dreugh wax", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ON_ITEM_TOOLTIPS, "アイテムのツールチップ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WANT_TO_SEE_HOW_MANY_YOU, "アイテムを見るたびに所持数を確認したいですか？ これをオンにして、アイテムにマウスを置いてください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDS_ONE_LINE_TO_ITEM_TOOLTIPS_2, "アイテムのツールチップに1行追加します。例: 所持 412: 銀行 200、クラフトバッグ 212。アドオンが読み取ったすべてのキャラクターとアカウントを数えます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_INSTEAD_OF_ONE_LINE_THE_TOOLTIP_2, "1行の代わりに、ツールチップに場所ごとに1行ずつ、場所の種類 (バッグ、装備中、銀行、クラフトバッグ、家) の小さなアイコンとアカウント付きで表示します。最大10か所。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW, "所持品ウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW_IS_A_LIST, "所持品ウィンドウは、全アカウントの全アイテムのフィルター付きリストです。バッグや銀行の横に置けるので、必要なときにいつでも使えます。表示する場所を選んでください:", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_5, "ウィンドウが所持品の左に開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_6, "ウィンドウが銀行の左に開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_7, "ウィンドウがギルドの銀行の左に開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_8, "ウィンドウが家の収納箱の左に開きます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOW_TO_USE_IT_PICK_AN, "使い方: 上部でアカウントと場所を選びます。「武器」などの種類ボタンをクリックします。Ctrl+クリックで種類を追加できます。スロット、重量、品質、特性のリストは複数選択できます。「クリア」ですべて元に戻ります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_REST_YOUR_MOUSE_ON_A_ROW, "行にマウスを置くとアイテムが表示されます。ダブルクリックでチャットにリンク。右クリックでその他。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS, "所持品ウィンドウを単独で開きます。\n(/fledger window でも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GUILD_BANKS_OPTIONAL, "ギルドの銀行 (任意)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_LEDGER_CAN_ALSO_REMEMBER_WHAT, "台帳はギルドの銀行の中身も記録できます。ギルドの銀行のアイテムは所持品とは別扱いです: 合計にもExcelファイルにも含まれません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDS_GUILD_BANKS_TO_THE_INVENTORY, "所持品ウィンドウの「場所」リストに「ギルドの銀行」を追加します。ギルドの銀行は開くたびに読み取られるので、各ギルドの銀行を一度開いてください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_AFTER_YOU_TURN_IT_ON_OPEN, "オンにしたら、各ギルドの銀行を一度開きます。その後、ウィンドウの「場所」リストで「ギルドの銀行」を選びます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHAT_IS_IT_ALL_WORTH_OPTIONAL, "全部でいくらの価値？ (任意)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_LEDGER_CAN_SHOW_WHAT_YOUR_ITEMS_NONE_ON, "台帳は、あなたのアイテムを他のプレイヤーに売った場合の価格を表示できます。それには Tamriel Trade Centre など、すでに使っている価格アドオンが必要です。今はオンになっているものがないので、このスイッチは後回しで構いません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_LEDGER_CAN_SHOW_WHAT_YOUR_ITEMS_HAVE_ONE, "台帳は、あなたのアイテムを他のプレイヤーに売った場合の価格を表示できます。それには Tamriel Trade Centre など、すでに使っている価格アドオンが必要です。1つあるので、今すぐ試せます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_A_MARKET_VALUE_TILE_AND_COLUMN, "サマリーに「市場価値」のタイルと列、所持品ウィンドウに「価値」列。バインド済みや盗品でないアイテムのみ対象です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHICH_PRICE_ADDON_THE_PRICES_COME, "価格を取得する価格アドオン。オンにしているものだけが表示されます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ITEMS_WITH_NO_PRICE_SAY_NO, "価格のないアイテムは \"価格なし\" と表示され、合計に含まれません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GET_IT_INTO_EXCEL_OPTIONAL, "Excelに取り込む (任意)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WANT_YOUR_LIST_IN_A_SPREADSHEET, "リストを表計算で使いたいですか？ 方法は2つあります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_QUICK_WAY_CLICK_EXPORT_COPY_ON, "手軽な方法: サマリーの「エクスポート / コピー」をクリックします。「すべて選択」をクリックし、Ctrl+C を押して、Excelに貼り付けます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE_2, "コピーするテキストの列の区切り方。タブはExcelの列にそのまま貼り付けられます。カンマはCSVになります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FULL_FILE_WINDOWS_GET_THE_FREE, "完全なファイル (Windows): 無料のWindowsツールを一度入手します。その後「Excelファイルを準備」をクリックし、ツールのフォルダの ExportToExcel.cmd を実行します。ファイルはデスクトップに作られます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE_2, "Windowsツール用の完全なリストを作り、ゲームがPCに書き出せるよう、確認してからインターフェースをリロードします。新しいファイルが欲しいたびにクリックしてください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_RE_ALL_SET, "準備完了です", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ITEM_TOOLTIPS, "アイテムのツールチップ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_BAG, "バッグの横のウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_BANK, "銀行の横のウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_GUILD_BANK, "ギルドの銀行の横のウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WINDOW_BESIDE_HOUSE_STORAGE, "家の収納の横のウィンドウ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GUILD_BANKS_2, "ギルドの銀行", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MARKET_VALUE_2, "市場価値", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_TURNED_NO_EXTRAS_ON_AND, "追加機能は何もオンにしていませんが、問題ありません: サマリーはそれらなしで動きます。「戻る」をクリックすると試せます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YOU_TURNED_ON_NOTHING_NEEDS_A_RELOAD, "オンにしたもの: <<1>>。ここではリロードは不要です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NEXT_LOG_IN_ON_EACH_CHARACTER, "次に: 各キャラクターで一度ログインし、家の収納を一度開きます。その後 /fledger と入力してください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU_2, "所持するすべてのサマリーを開きます。\n(/fledger、または設定したキーでも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPEN_SETTINGS, "設定を開く", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPENS_INVENTORY_LEDGER_SETTINGS_WHERE_EVERY, "Inventory Ledger の設定を開きます。各機能が詳細とともにそれぞれの欄にあります。\n(/fledger settings でも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ONE_PAGE_ON_HOW_THE_LEDGER, "台帳の仕組みを1ページで: リストの内容、サマリー、ゲームの外への取り出し方。\n(/fledger guide でも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK, "後でこのガイドをもう一度見たいときは、サマリーのタイトルバーの「ここから開始」をクリックするか、/fledger start と入力します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FURY_S_INVENTORY_LEDGER_START_HERE, "Fury's Inventory Ledger: ここから開始", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COUNTED_PLACED_FURNITURE_IN, "<<2>> に設置された家具を <<1>> 個数えました。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_IN_GAME_COPY_WILL_USE_SEPARATORS, "ゲーム内コピーの区切り文字: <<1>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_USAGE_FLEDGER_SEP_TAB_OR_FLEDGER, "使い方: /fledger sep tab   または   /fledger sep comma", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDON_VERSION_COMMANDS, "<<1>> v<<2>> のコマンド:", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_OPEN_THE_SUMMARY, "/fledger  サマリーを開く", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_START_THE_START_HERE_GUIDE, "/fledger start  「ここから開始」ガイド: 最初の設定を1ステップずつ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_GUIDE_HOW_THE_LEDGER_WORKS, "/fledger guide  台帳の仕組みを1ページで", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_FIND_WORDS_WHERE_AN_ITEM, "/fledger find WORDS  アイテムやセットの場所を全キャラクターと全アカウントから検索", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_WINDOW_THE_INVENTORY_WINDOW_EVERY, "/fledger window  所持品ウィンドウ: 全アカウントの全アイテム、フィルター付き", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_COPY_OPEN_THE_COPY_WINDOW, "/fledger copy  コピーウィンドウを開く (Excel向け)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_EXPORT_PREPARE_THE_FULL_EXCEL, "/fledger export  Windowsツール用の完全なExcelファイルを準備 (リロード前に確認します)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_SCAN_RESCAN_EVERYTHING_READABLE_RIGHT, "/fledger scan  今読み取れるものをすべて再スキャン", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_CHARS_LIST_SCANNED_CHARACTERS_AND, "/fledger chars  スキャン済みキャラクターと未スキャンの一覧", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_FORGET_NAME_DROP_A_DELETED, "/fledger forget NAME  削除済みのキャラクターを外す", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_SEP_TAB_FLEDGER_SEP_COMMA, "/fledger sep tab, /fledger sep comma  コピーウィンドウの区切り文字", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_SETTINGS_OPEN_THE_SETTINGS_OR, "/fledger settings  設定を開く (どちらのウィンドウの歯車でも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FLEDGER_TOOLS_GET_THE_WINDOWS_TOOLS, "/fledger tools  GitHubからWindowsツール (Excelエクスポート) を入手", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ADDON_EXPORT_COPY_TITLE, "<<1>> - エクスポート / コピー", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EXPORT_COPY, " - エクスポート / コピー", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NEW_HERE_A_SHORT_GUIDE_THROUGH, "初めてですか？ 最初の設定の短いガイド: アイテムのツールチップ、リストの埋め方、Excelへの出力。\n(/fledger start でも可)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TAMRIEL_TRADE_CENTRE_SALE_AVERAGE_OR, "Tamriel Trade Centre の販売平均 (最近の販売がないアイテムは推奨価格)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SOURCE_AVERAGE_SALE_PRICE, "<<1>> の平均販売価格", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MARKET_VALUE_NEEDS_TAMRIEL_TRADE_CENTRE, "市場価値には Tamriel Trade Centre、または LibPrice と Master Merchant か Arkadius' Trade Tools が必要です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PRICES_ARE_OUT_OF_DATE_TAMRIEL, "価格が古くなっています: Tamriel Trade Centre の価格は <<1>> 日前にダウンロードされたものです。TTC Client を実行して更新してください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OTHER, "その他", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LOG_IN_TO_FILL, "ログインで更新", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FREE_OF_2, "空き <<1>> / <<2>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHOWING_THE_FIRST_ADD_A_WORD, "最初の <<1>> 件を表示中。言葉を足すと絞り込めます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CLEAR_THE_BOX_TO_GO_BACK, "欄を消去するとサマリーに戻ります", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MATCHES_ITEMS_FOR_2, "\"<<3>>\" の検索結果: <<1>> 件、<<2>> 個", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NOTHING_YOU_OWN_MATCHES_IT_SEARCHES, "一致する所持品はありません。これまでに読み取った全キャラクターと全アカウントのアイテム名とセット名を検索します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CLEAR_THE_BOX_TO_SEE_WHAT, "欄を消去すると、未読み取りのものが表示されます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ITEM, "アイテム", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TYPE_OR_SET, "種類/セット", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHERE, "場所", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GOLD_OVER_TIME, "ゴールドの推移", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SAVED_DAYS_TO, "保存 <<1>> 日分、<<2>> ～ <<3>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_CHART_STARTS_ON_YOUR_SECOND, "グラフはアドオン導入の2日目から始まります。プレイした日ごとに合計を1つ保存します。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_EACH_BAR_IS_ONE_SAVED_DAY, "棒1本が保存した1日分で、左が最も古く、今日は金色です。棒の範囲は最低の合計から最高の合計までです。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OF_CHARACTERS_READ, "<<1>>  -  キャラクター <<2>> / <<3>> 読み取り済み", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHANGE_SINCE, "<<2>>比 <<1>>", 1)
-SafeAddString(FURYSINVENTORYLEDGER_YESTERDAY, "昨日", 1)
-SafeAddString(FURYSINVENTORYLEDGER_DIFFERENT_ITEMS, "アイテムの種類数", 1)
-SafeAddString(FURYSINVENTORYLEDGER_STACKS, "スタック", 1)
-SafeAddString(FURYSINVENTORYLEDGER_VENDOR_VALUE, "店売り価格", 1)
-SafeAddString(FURYSINVENTORYLEDGER_READING_PRICES, "価格を読み取り中", 1)
-SafeAddString(FURYSINVENTORYLEDGER_DAYS_OLD, "<<1>> 日前の価格", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHARACTERS_READ, "読み取り済みキャラクター", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LOG_IN_ON_THE_REST, "残りもログイン", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ALL_READ, "すべて読み取り済み", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MARKET_VALUE_SOURCE_ONLY_UNBOUND, "市場価値: <<1>>。バインドされておらず盗品でもないアイテムのみ対象です。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_KINDS_OF_ITEM_HAVE_NO_PRICE, "<<1>> 種類のアイテムは価格がなく、合計に含まれません。所持品ウィンドウでは \"価格なし\" と表示されます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHARACTERS, "<<1>> キャラクター", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LOG_IN_ONCE_ON_EACH_NAMES, "それぞれ一度ログイン: %s", 1)
-SafeAddString(FURYSINVENTORYLEDGER_STORAGE_COFFERS, "収納箱 <<1>> 個", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPEN_EACH_ONE_ONCE_IN_YOUR_HOUSE_NAMES, "家でそれぞれ一度開く: %s", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OPEN_IT_ONCE_IN_ANY_HOUSE, "所有するどの家でもよいので一度開いてください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PLACED_FURNITURE, "設置済みの家具", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OF_YOUR_HOUSES_READ_VISIT_THE, "家 <<2>> 軒中 <<1>> 軒を読み取り済み。残りを一度訪れると家具が数えられます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_STILL_TO_READ, "未読み取り", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THIS_LIST_GETS_SHORTER_AS_YOU, "進めるほどこのリストは短くなります", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHAT, "対象", 1)
-SafeAddString(FURYSINVENTORYLEDGER_HOW_TO_ADD_IT, "追加方法", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHANGE_NOW_MINUS_YOUR_SAVED_TOTAL, "変化 = 現在 - その日の保存済み合計", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHANGE_COLUMNS_FILL_IN_FROM_TOMORROW, "変化の列は明日から表示されます", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ON_CHARACTERS, "キャラクター所持", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TOTAL, "合計", 1)
-SafeAddString(FURYSINVENTORYLEDGER_VS_DAY, "<<1>>比", 1)
-SafeAddString(FURYSINVENTORYLEDGER_N7_DAYS, "7日前", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SHARE_OF_ITEMS, "アイテムの割合", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHERE_IT_IS, "場所別", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SPACE_LEFT, "残りの空き", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COFFERS_AND_THE_FURNITURE_VAULT_UPDATE, "収納箱と家具の宝物庫は開いたときに更新", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FILLS_IN_THE_NEXT_TIME_EACH, "各場所が次に読み取られたときに表示されます: ログインし、各収納箱を一度開いてください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PLACE, "場所", 1)
-SafeAddString(FURYSINVENTORYLEDGER_USED, "使用中", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SLOTS, "枠数", 1)
-SafeAddString(FURYSINVENTORYLEDGER_FREE, "空き", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BY_ITEM_TYPE, "アイテム種類別", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TYPES, "<<1>> 種類", 1)
-SafeAddString(FURYSINVENTORYLEDGER_ITEM_TYPE, "アイテムの種類", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BY_QUALITY, "品質別", 1)
-SafeAddString(FURYSINVENTORYLEDGER_QUALITY_2, "品質", 1)
-SafeAddString(FURYSINVENTORYLEDGER_MOST_OWNED_TOP, "所持数上位 (トップ <<1>>)", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TYPE_2, "種類", 1)
-SafeAddString(FURYSINVENTORYLEDGER_KEPT_IN, "保管場所", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SPLIT_STACKS, "分散したスタック", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OF_MOST_PLACES_FIRST, "<<2>> 件中 <<1>> 件、場所の多い順", 1)
-SafeAddString(FURYSINVENTORYLEDGER_THE_SAME_STACKABLE_ITEM_KEPT_IN, "同じスタック可能アイテムが複数の場所にあるもの", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NOTHING_IS_SPLIT_ACROSS_PLACES_EVERY, "分散しているものはありません。スタック可能なアイテムはすべて1か所にあります。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PLACES, "場所数", 1)
-SafeAddString(FURYSINVENTORYLEDGER_GEAR_BY_SET, "セット別の装備", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OF_SETS_TYPE_A_SET_NAME, "<<2>> セット中 <<1>> セット。残りは「検索」にセット名を入力してください。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_TYPE_A_SET_NAME_IN_FIND, "「検索」にセット名を入力すると各部位が見られます", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NO_SET_PIECES_READ_YET, "セット装備はまだ読み取られていません。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SET_2, "セット", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PIECES, "個数", 1)
-SafeAddString(FURYSINVENTORYLEDGER_WHO_HOLDS_THEM, "所持者", 1)
-SafeAddString(FURYSINVENTORYLEDGER_DELETED_FLEDGER_FORGET_NAME, "削除済み？ /fledger forget %s", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NOT_READ_YET_LOG_IN_ONCE, "未読み取り - 一度ログイン", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CARRIED, "所持数", 1)
-SafeAddString(FURYSINVENTORYLEDGER_BAG_SPACE, "バッグの空き", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LAST_READ, "最終読み取り", 1)
-SafeAddString(FURYSINVENTORYLEDGER_OTHER_CHARACTERS_SHOW_WHAT_THEY_HELD, "他のキャラクターは最後のログアウト時の持ち物を表示します。収納箱と家具の宝物庫は開いたとき、設置済みの家具は家を訪れたときに更新されます。", 1)
-SafeAddString(FURYSINVENTORYLEDGER_PREV, "< 前へ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_NEXT, "次へ >", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SELECT_ALL, "すべて選択", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SUMMARY, "サマリー", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CLEAR, "クリア", 1)
-SafeAddString(FURYSINVENTORYLEDGER_SET_NAMES_ONLY, "セット名のみ", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LOC_FURNITURE_VAULT, "家具の宝物庫", 1)
-SafeAddString(FURYSINVENTORYLEDGER_LOC_PLACED_IN_HOUSE, "家に設置済み", 1)
-SafeAddString(FURYSINVENTORYLEDGER_COMMA_SEPARATED, "カンマ区切り", 1)
-SafeAddString(FURYSINVENTORYLEDGER_CHARACTERS_HEADING, "キャラクター", 1)
+local strings = {
+SI_BINDING_NAME_FURYSINVENTORYLEDGER_SUMMARY = "サマリーを開く/閉じる",
+SI_BINDING_NAME_FURYSINVENTORYLEDGER_COPY = "コピーウィンドウを開く/閉じる",
+SI_BINDING_NAME_FURYSINVENTORYLEDGER_BROWSER = "所持品ウィンドウを開く/閉じる",
+FURYSINVENTORYLEDGER_ALL_ACCOUNTS = "すべてのアカウント",
+FURYSINVENTORYLEDGER_ACCOUNTS_NONE_TICKED_SHOWS_EVERY_ACCOUNT = "アカウント。チェックなしの場合、これまでに読み取ったすべてのアカウントを表示します。",
+FURYSINVENTORYLEDGER_ALL_PLACES = "すべての場所",
+FURYSINVENTORYLEDGER_PLACES_NONE_TICKED_SHOWS_EVERYWHERE = "場所。チェックなしの場合、すべての場所を表示します。",
+FURYSINVENTORYLEDGER_ANY_SLOT = "すべてのスロット",
+FURYSINVENTORYLEDGER_WHERE_THE_GEAR_IS_WORN = "装備を身につける部位。",
+FURYSINVENTORYLEDGER_ANY_WEIGHT = "すべての重量",
+FURYSINVENTORYLEDGER_ARMOR_WEIGHT = "防具の重量。",
+FURYSINVENTORYLEDGER_ANY_QUALITY = "すべての品質",
+FURYSINVENTORYLEDGER_QUALITY = "品質。",
+FURYSINVENTORYLEDGER_ANY_TRAIT = "すべての特性",
+FURYSINVENTORYLEDGER_TRAIT_ONLY_TRAITS_YOU_OWN_ARE = "特性。所持している特性のみ表示されます。",
+FURYSINVENTORYLEDGER_BAGS = "バッグ",
+FURYSINVENTORYLEDGER_WORN = "装備中",
+FURYSINVENTORYLEDGER_CRAFT_BAG = "クラフトバッグ",
+FURYSINVENTORYLEDGER_HOUSE_STORAGE = "家の収納",
+FURYSINVENTORYLEDGER_FURNITURE_VAULT = "家具の宝物庫",
+FURYSINVENTORYLEDGER_PLACED_IN_HOUSES = "家に設置済み",
+FURYSINVENTORYLEDGER_CLICK_SHOW_ONLY_TYPE = "クリック: <<1>>のみ表示。\nCtrl+クリック: 選択済みの種類に追加、または外します。",
+FURYSINVENTORYLEDGER_CLICK_ONE_TYPE_CTRL_CLICK_ADD = "クリック: 1種類のみ\nCtrl+クリック: 追加",
+FURYSINVENTORYLEDGER_MORE = "ほか <<1>> 件",
+FURYSINVENTORYLEDGER_NO_PRICE = "価格なし",
+FURYSINVENTORYLEDGER_MARKET_VALUE = "市場価値",
+FURYSINVENTORYLEDGER_PRICE_SOURCE_ONLY_ITEMS_NOT_BOUND = "<<1>>。\nバインドされておらず盗品でもないアイテムのみ対象で、ギルドの銀行のアイテムは常に対象外です。価格はウィンドウの表示時に少しずつ調べます。Inventory Ledger の設定 > 市場価値 で変更できます。",
+FURYSINVENTORYLEDGER_SET_NAMED = "セット \"%s\"",
+FURYSINVENTORYLEDGER_SHOWING_EVERYTHING_YOU_OWN = "所持するすべてを表示中",
+FURYSINVENTORYLEDGER_SHOWING_FILTERS = "表示中: %s",
+FURYSINVENTORYLEDGER_WORTH = "価値",
+FURYSINVENTORYLEDGER_WORTH_READING_PRICES = "価値: 価格を読み取り中...",
+FURYSINVENTORYLEDGER_WORTH_ABOUT_GOLD = "約 <<1>> ゴールドの価値",
+FURYSINVENTORYLEDGER_ITEMS_HAVE_NO_PRICE_AND_ARE = "<<1>> 個のアイテムは価格がなく、合計に含まれません。",
+FURYSINVENTORYLEDGER_ITEMS_PIECES_DOUBLE_CLICK_LINK_IN = "<<1>> 種類、<<2>> 個。  ダブルクリック: チャットにリンク。  右クリック: その他。",
+FURYSINVENTORYLEDGER_LINK_IN_CHAT = "チャットにリンク",
+FURYSINVENTORYLEDGER_SHOW_ONLY_THIS_ITEM = "このアイテムのみ表示",
+FURYSINVENTORYLEDGER_SHOW_THIS_SET = "このセットを表示",
+FURYSINVENTORYLEDGER_CURRENCY_PER_ACCOUNT = "<<1>> (アカウント別):",
+FURYSINVENTORYLEDGER_CURRENCIES_ALL_ACCOUNTS = "通貨 (全アカウント)",
+FURYSINVENTORYLEDGER_NO_CURRENCIES_READ_YET = "通貨はまだ読み取られていません。",
+FURYSINVENTORYLEDGER_CHARACTERS_BANK_AND_ACCOUNT_WIDE_TOGETHER = "\nキャラクター、銀行、アカウント共通の合計です。",
+FURYSINVENTORYLEDGER_ACCOUNT_BANK = "<<1>> の銀行",
+FURYSINVENTORYLEDGER_AND_MORE_CHARACTERS = "ほか <<1>> キャラクター",
+FURYSINVENTORYLEDGER_FREE_OF = "<<1>>: 空き <<2>> / <<3>>",
+FURYSINVENTORYLEDGER_BAG_SPACE_FULLEST_FIRST = "バッグの空き (少ない順)",
+FURYSINVENTORYLEDGER_NOTHING_READ_YET = "まだ何も読み取られていません。",
+FURYSINVENTORYLEDGER_THE_FIND_BOX_LOOKS_AT_SET = "「検索」欄はセット名だけを調べます。",
+FURYSINVENTORYLEDGER_FIND_AN_ITEM_OR_SET = "アイテムやセットを検索",
+FURYSINVENTORYLEDGER_BAG = "バッグ",
+FURYSINVENTORYLEDGER_BAG_OR_BANK_SPACE_LOW = "バッグか銀行の空きが少ない",
+FURYSINVENTORYLEDGER_SPACE_IS_FINE_BAG_FREE_BANK = "空きは十分: バッグ %d、銀行 %d",
+FURYSINVENTORYLEDGER_SPACE_LOW_BAG_FREE_BANK_FREE = "空きが少ない: バッグ %d、銀行 %d",
+FURYSINVENTORYLEDGER_THIS_CHARACTER_S_BAG_AND_YOUR = "このキャラクターのバッグとあなたの銀行。どちらかの空きが %d 枠以下のときに点灯します (数は Inventory Ledger の設定 > Fury's Command Center で変更)。クリックでサマリーを開きます。",
+FURYSINVENTORYLEDGER_MATERIALS_RUNNING_LOW = "素材が不足",
+FURYSINVENTORYLEDGER_NO_MATERIALS_ON_YOUR_WATCH_LIST = "監視リストに素材がまだありません",
+FURYSINVENTORYLEDGER_ALL_WATCHED_MATERIAL_STOCKED = "監視中の %d 種の素材はすべて十分",
+FURYSINVENTORYLEDGER_ALL_WATCHED_MATERIALS_STOCKED = "監視中の %d 種の素材はすべて十分",
+FURYSINVENTORYLEDGER_OF_WATCHED_MATERIAL_RUNNING_LOW = "%d 種が不足 (監視中の素材 %d 種中)",
+FURYSINVENTORYLEDGER_OF_WATCHED_MATERIALS_RUNNING_LOW = "%d 種が不足 (監視中の素材 %d 種中)",
+FURYSINVENTORYLEDGER_CRAFT_BAG_MATERIALS_YOU_WANT_TO = "在庫を保ちたいクラフトバッグの素材。Inventory Ledger の設定 > Fury's Command Center で1行に1つずつ追加します。例: Dreugh Wax = 20",
+FURYSINVENTORYLEDGER_EVERY_MATERIAL_ON_YOUR_WATCH_LIST = "監視リストの素材はすべて指定数以上あります。",
+FURYSINVENTORYLEDGER_BELOW_THE_AMOUNT_ON_YOUR_WATCH = "監視リストの数を下回っています (バッグ、銀行、クラフトバッグの合計):",
+FURYSINVENTORYLEDGER_AND_MORE = "...ほか %d 件",
+FURYSINVENTORYLEDGER_GOLD_ON_ALL_CHARACTERS = "全キャラクターのゴールド",
+FURYSINVENTORYLEDGER_GOLD_ON_ALL_CHARACTERS_AND_IN_THE_BANK = "全キャラクターと銀行のゴールド: <<1>>",
+FURYSINVENTORYLEDGER_GOLD_ON_EVERY_CHARACTER_OF_EACH = "このアドオンが読み取った各アカウントの全キャラクターのゴールドと銀行:",
+FURYSINVENTORYLEDGER_A_CHARACTER_S_GOLD_UPDATES_WHEN = "キャラクターのゴールドは、そのキャラクターでログインすると更新されます。クリックでサマリーを開きます。",
+FURYSINVENTORYLEDGER_LISTINGS_ENDING_SOON = "まもなく終了する出品",
+FURYSINVENTORYLEDGER_LISTINGS_NOT_READ_YET_LOOK_AT = "出品は未読み取り: ギルド商人で確認してください",
+FURYSINVENTORYLEDGER_NO_LISTINGS_ENDING_TODAY = "今日終了する出品なし",
+FURYSINVENTORYLEDGER_LISTING_ENDING_TODAY_RAN_OUT = "%d 件の出品が今日終了、%d 件が期限切れ",
+FURYSINVENTORYLEDGER_LISTINGS_ENDING_TODAY_RAN_OUT = "%d 件の出品が今日終了、%d 件が期限切れ",
+FURYSINVENTORYLEDGER_YOUR_GUILD_STORE_LISTINGS_WITH_LESS = "残り1日未満のギルドストアの出品と、期限切れの出品。ゲームは出品をギルド商人でしか表示しないので、そこで「出品」タブを一度開いてください。",
+FURYSINVENTORYLEDGER_X_LEFT = "%s x%d (%s): 残り %s",
+FURYSINVENTORYLEDGER_X_RAN_OUT_UNLESS_IT_SOLD = "%s x%d (%s): 期限切れ (売れていなければ)。売れ残りはメールで戻ります。",
+FURYSINVENTORYLEDGER_AS_OF_YOUR_LAST_LOOK_AT = "各ギルドの出品を最後に見た時点:",
+FURYSINVENTORYLEDGER_NOTHING_ENDING_WITHIN_A_DAY = "1日以内に終了するものはありません。",
+FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE = "Command Center に表示するこのアドオンのタイル。",
+FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE_2 = "Command Center に表示するこのアドオンのタイル: バッグか銀行の空きが少ない、素材が不足、全キャラクターのゴールド、まもなく終了する出品。それぞれのオン/オフは Command Center の設定 (/fury settings) で切り替えます。",
+FURYSINVENTORYLEDGER_SPACE_IS_LOW_AT_THIS_MANY = "空きが少ないとみなす空き枠数",
+FURYSINVENTORYLEDGER_THE_BAG_OR_BANK_SPACE_TILE = "このキャラクターのバッグかあなたの銀行の空きがこの数以下になると、バッグ/銀行の空きタイルが点灯します。",
+FURYSINVENTORYLEDGER_MATERIALS_TO_KEEP_STOCKED = "在庫を保つ素材",
+FURYSINVENTORYLEDGER_ONE_MATERIAL_PER_LINE_ITS_NAME = "1行に素材1つ。ゲームの表記どおりの名前、= 、保ちたい数の順に書きます。例:\nDreugh Wax = 20\nRosin = 10\nそれより少ない素材ごとに素材タイルが点灯します (バッグ、銀行、クラフトバッグの合計)。",
+FURYSINVENTORYLEDGER_GUILD_BANK_NAMED = "%s (ギルドの銀行)",
+FURYSINVENTORYLEDGER_HOUSE_PLACED = "%s (設置済み)",
+FURYSINVENTORYLEDGER_CHARACTER_WORN = "%s (装備中)",
+FURYSINVENTORYLEDGER_USAGE_FLEDGER_FIND_PART_OF_AN = "使い方: /fledger find <アイテム名かセット名の一部>",
+FURYSINVENTORYLEDGER_NOTHING_YOU_OWN_MATCHES_PLACES_NOT = "<<1>> に一致する所持品はありません。未読み取りの場所はサマリーの「未読み取り」に表示されます。",
+FURYSINVENTORYLEDGER_MATCHES_ITEMS_FOR = "<<3>> の検索結果: <<1>> 件、<<2>> 個:",
+FURYSINVENTORYLEDGER_AND_MORE_THE_FIND_BOX_ON = "  ほか <<1>> 件。サマリー (/fledger) の「検索」欄ですべて表示できます。",
+FURYSINVENTORYLEDGER_X = "  <<1>> x<<2>>: <<3>>",
+FURYSINVENTORYLEDGER_YOU_OWN = "所持 <<1>>: <<2>>",
+FURYSINVENTORYLEDGER_IN_GUILD_BANKS_PLACES = "ギルドの銀行: %s",
+FURYSINVENTORYLEDGER_YOU_OWN_ON_ACCOUNTS = "所持 <<1>> (<<2>> アカウント)",
+FURYSINVENTORYLEDGER_YOU_OWN_2 = "所持 <<1>>",
+FURYSINVENTORYLEDGER_IN_GUILD_BANKS_2 = "ギルドの銀行",
+FURYSINVENTORYLEDGER_AND_MORE_PLACES = "ほか <<1>> か所",
+FURYSINVENTORYLEDGER_WELCOME_TYPE_FLEDGER_FOR_THE_SUMMARY = "ようこそ！ /fledger と入力すると、所持するすべてのサマリーが開きます。初回は短い「ここから開始」ガイドも一緒に開きます。すべてオフの状態で始まります。",
+FURYSINVENTORYLEDGER_ROWS_ARE_READY_FOR_EXCEL_THE = "<<1>> 行がExcel用に準備できました。ゲームがPCに書き出すのは、インターフェースのリロード時かログアウト時だけです。\n\n今すぐインターフェースをリロードしますか？ 短いロード画面が入ります。その後、Windowsツールの ExportToExcel.cmd を実行してください。",
+FURYSINVENTORYLEDGER_THE_EXCEL_LIST_WILL_BE_WRITTEN = "Excel用のリストは、次回のログアウトかリロード時に書き出されます。",
+FURYSINVENTORYLEDGER_EVERYTHING_ON_THIS_PC = "このPCのすべて",
+FURYSINVENTORYLEDGER_ALL_ITEM_TYPES = "すべてのアイテム種類",
+FURYSINVENTORYLEDGER_PAGE_OF = "ページ <<1>> / <<2>>",
+FURYSINVENTORYLEDGER_COPIED_WITH_TABS_THE_MARKS_ARE = "タブ区切りでコピー (| 記号は画面上のみ)",
+FURYSINVENTORYLEDGER_ROWS_ON_PAGES_ON_EACH_PAGE = "<<1>> 行、<<3>> ページ、<<2>>。各ページで: すべて選択、Ctrl+C、Excelで前のページの下に貼り付け。",
+FURYSINVENTORYLEDGER_ROWS_CLICK_SELECT_ALL_PRESS_CTRL = "<<1>> 行、<<2>>。「すべて選択」をクリックし、Ctrl+C を押して、Excelに貼り付けます。",
+FURYSINVENTORYLEDGER_WHICH_ITEM_TYPES_TO_LIST_ONLY = "リストに含めるアイテムの種類。選んだリストにある種類だけが選べます。",
+FURYSINVENTORYLEDGER_LIST = "リスト: ",
+FURYSINVENTORYLEDGER_WHOSE_ITEMS_TO_LIST_EVERYTHING_THIS = "誰のアイテムをリストにするか: すべて、このアカウント、1キャラクター、または1つの場所。",
+FURYSINVENTORYLEDGER_NONE_INSTALLED = "未インストール",
+FURYSINVENTORYLEDGER_EVERY_ITEM_YOU_OWN_IN_ONE_LIST_OPENS = "所持するすべてのアイテムを1つのリストに。/fledger でサマリーを開きます。初めてですか？ 「ここから開始」が最初の設定を案内します。すべてオフの状態で始まります。下の各機能はそれぞれ個別の欄にあり、欄をクリックすると開きます。",
+FURYSINVENTORYLEDGER_START_HERE = "ここから開始",
+FURYSINVENTORYLEDGER_A_SHORT_GUIDE_THROUGH_THE_FIRST = "最初の設定の短いガイド: アイテムのツールチップ、リストの埋め方、Excelへの出力。\n(/fledger start でも可)",
+FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY = "サマリーを開く",
+FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_WINDOW_FLEDGER_DOES = "サマリーウィンドウを開きます。/fledger でも同じで、操作 > Fury's Addons でキーを設定できます。",
+FURYSINVENTORYLEDGER_COPY_WINDOW = "コピーウィンドウ",
+FURYSINVENTORYLEDGER_THE_WHOLE_LIST_AS_TEXT_TO = "Excelに貼り付けるための、リスト全体のテキスト。",
+FURYSINVENTORYLEDGER_SEPARATOR = "区切り文字",
+FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE = "ゲーム内のコピーウィンドウからコピーするテキストの列の区切り方。タブはExcelの列にそのまま貼り付けられます (画面上ではタブは | 記号で表示されますが、コピーはされません)。カンマはCSVになります。",
+FURYSINVENTORYLEDGER_TAB = "タブ",
+FURYSINVENTORYLEDGER_COMMA = "カンマ",
+FURYSINVENTORYLEDGER_OPEN_THE_COPY_WINDOW = "コピーウィンドウを開く",
+FURYSINVENTORYLEDGER_OPENS_THE_WHOLE_LIST_AS_TEXT = "リスト全体を、コピーしてExcelに貼り付けられるテキストとして開きます。/fledger copy でも同じです。",
+FURYSINVENTORYLEDGER_INVENTORY_TOOLTIPS = "所持品のツールチップ",
+FURYSINVENTORYLEDGER_HOW_MANY_OF_AN_ITEM_YOU = "アイテムの所持数をツールチップに表示。",
+FURYSINVENTORYLEDGER_SHOW_WHAT_I_OWN_ON_ITEM = "所持数をアイテムのツールチップに表示",
+FURYSINVENTORYLEDGER_ADDS_ONE_LINE_TO_ITEM_TOOLTIPS = "アイテムのツールチップに1行追加します。例: 所持 412: 銀行 200、クラフトバッグ 212。アドオンが読み取ったすべてのキャラクターとアカウントを数えます。最初はオフです。",
+FURYSINVENTORYLEDGER_ONE_LINE_PER_PLACE = "場所ごとに1行",
+FURYSINVENTORYLEDGER_INSTEAD_OF_ONE_LINE_THE_TOOLTIP = "1行の代わりに、ツールチップに場所ごとに1行ずつ、場所の種類 (バッグ、装備中、銀行、クラフトバッグ、家) の小さなアイコンとアカウント付きで表示します。最大10か所。最初はオフです。",
+FURYSINVENTORYLEDGER_INVENTORY_WINDOW = "所持品ウィンドウ",
+FURYSINVENTORYLEDGER_EVERY_ITEM_ON_EVERY_ACCOUNT_BESIDE = "全アカウントの全アイテムを、バッグの横にフィルター付きで。",
+FURYSINVENTORYLEDGER_A_WINDOW_WITH_EVERY_ITEM_YOU_OWN_FILTER = "これまでに読み取った全アカウントの所持アイテムをすべて表示するウィンドウ。アカウント、場所、アイテムの種類、スロット、重量、品質、特性で絞り込めます。各フィルターは複数選択できます: 頭と肩、重装、伝説を選ぶと、金品質の重装の兜と肩が表示されます。行にマウスを置くとアイテムを表示、ダブルクリックでチャットにリンク、右クリックでその他の操作。/fledger window で単独で開くか、操作 > Fury's Addons でキーを設定できます。",
+FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG = "バッグの横に表示",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT = "ウィンドウが所持品の左に開きます。最初はオフです。",
+FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK = "銀行の横に表示",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_2 = "ウィンドウが銀行の左に開きます。最初はオフです。",
+FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_GUILD_BANK = "ギルドの銀行の横に表示",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_3 = "ウィンドウがギルドの銀行の左に開きます。最初はオフです。",
+FURYSINVENTORYLEDGER_SHOW_BESIDE_HOUSE_STORAGE = "家の収納の横に表示",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_4 = "ウィンドウが家の収納箱の左に開きます。最初はオフです。",
+FURYSINVENTORYLEDGER_READ_GUILD_BANKS = "ギルドの銀行を読み取る",
+FURYSINVENTORYLEDGER_ADDS_GUILD_BANKS_TO_THE_WINDOW = "ウィンドウの「場所」リストに「ギルドの銀行」を追加します。ギルドの銀行は開くたびに読み取られます (開いている間にアイテムが出入りしたときも)。各ギルドの銀行を一度開いてください。ギルドの銀行のアイテムは所持品とは別扱いです: アイテムのツールチップでは専用の行になり (オンの場合)、サマリー、検索、Excelファイルには含まれません。最初はオフです。",
+FURYSINVENTORYLEDGER_OPENS_THE_WINDOW_ON_ITS_OWN = "ウィンドウを単独で開きます。/fledger window でも同じです。",
+FURYSINVENTORYLEDGER_RESET_PLACE_AND_SIZE = "位置とサイズをリセット",
+FURYSINVENTORYLEDGER_DRAG_THE_WINDOW_BY_ITS_TITLE = "ウィンドウはタイトルをドラッグで移動、端や角をドラッグでサイズ変更できます。バッグの横でも単独でも同じです。このボタンは、バッグパネルの横 (単独で開いたときは画面中央) に最初のサイズで戻します。",
+FURYSINVENTORYLEDGER_WHAT_YOUR_ITEMS_WOULD_SELL_FOR = "あなたのアイテムを他のプレイヤーに売った場合の価格。",
+FURYSINVENTORYLEDGER_ADDS_WHAT_YOUR_ITEMS_WOULD_SELL_FOR_TILE = "あなたのアイテムを他のプレイヤーに売った場合の価格を追加します: サマリーに「市場価値」のタイルと列、所持品ウィンドウに「価値」の列と合計。バインドされておらず盗品でもないアイテムのみ対象です。Tamriel Trade Centre の価格が2日より古い場合は、サマリーと所持品ウィンドウにその旨が表示されます。価格のないアイテムは \"価格なし\" と表示され、合計に含まれません。",
+FURYSINVENTORYLEDGER_SHOW_MARKET_VALUE = "市場価値を表示",
+FURYSINVENTORYLEDGER_TURNS_ON_THE_MARKET_VALUE_TILE = "サマリーの「市場価値」のタイルと列、所持品ウィンドウの「価値」列をオンにします。Tamriel Trade Centre、または LibPrice と Master Merchant か Arkadius' Trade Tools が必要です。最初はオフです。",
+FURYSINVENTORYLEDGER_PRICES_FROM = "価格の取得元",
+FURYSINVENTORYLEDGER_WHICH_PRICE_ADD_ON_THE_PRICES_COME_FROM = "価格の取得元となる価格アドオン。オンにしているものだけが表示されます。LibPrice があれば Tamriel Trade Centre、Master Merchant、Arkadius' Trade Tools から選べます。なければ Tamriel Trade Centre が単独で動作します。Tamriel Trade Centre は販売平均を、最近の販売がないアイテムには推奨価格を使います。他の2つは平均販売価格を使います。",
+FURYSINVENTORYLEDGER_WORTH_COLUMN_IN_THE_INVENTORY_WINDOW = "所持品ウィンドウの「価値」列",
+FURYSINVENTORYLEDGER_SHOWS_WHAT_EACH_ROW_IS_WORTH = "各行の価値、並べ替え用の「価値」見出し、ウィンドウに表示中のものの合計を表示します。",
+FURYSINVENTORYLEDGER_SCANNING = "スキャン",
+FURYSINVENTORYLEDGER_READING_THIS_CHARACTER_AND_YOUR_STORAGE = "このキャラクターと収納をもう一度読み取ります。",
+FURYSINVENTORYLEDGER_RESCAN_NOW = "今すぐ再スキャン",
+FURYSINVENTORYLEDGER_READS_THIS_CHARACTER_THE_BANK_THE = "このキャラクター、銀行、クラフトバッグ、今読み取れる家の収納を読み取ります。",
+FURYSINVENTORYLEDGER_RESCANNED_THIS_CHARACTER_BANK_CRAFT_BAG = "このキャラクター、銀行、クラフトバッグ、読み取れる収納を再スキャンしました。",
+FURYSINVENTORYLEDGER_THE_ADDON_READS_THE_CHARACTER_YOU_ARE_ON = "アドオンは今ログインしているキャラクターを読み取ります。各キャラクターで一度ログインすると追加されます。各収納箱と家具の宝物庫を一度開き、所有する各家を訪れてください。サマリーに未読み取りのものが表示されます。/fledger forget <名前> で削除済みのキャラクターを外します。",
+FURYSINVENTORYLEDGER_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM = "全アイテムを1つの表計算ファイルに。別配布のWindowsツールで作成します。",
+FURYSINVENTORYLEDGER_FOR_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM_CLICK = "全アイテムを1つの表計算ファイルにするには: 新しいファイルが必要になるたびに「Excelファイルを準備」をクリックし、Windowsツールの ExportToExcel.cmd を実行します。ツールはゲームの外で動くため、ESOUIの規則によりアドオンのダウンロードには含まれず、別の無料zipになっています。好きなフォルダに展開してください。",
+FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE = "Excelファイルを準備",
+FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE = "Windowsツール用の完全なリストを作り、ゲームがPCに書き出せるよう、確認してからインターフェースをリロードします。新しいファイルが欲しいたびにクリックしてください。リストは1日後に保存ファイルから消えます。",
+FURYSINVENTORYLEDGER_SCANNED_CHARACTERS_FOR = "<<1>> のスキャン済みキャラクター:",
+FURYSINVENTORYLEDGER_NOT_SCANNED_YET_LOG_IN_ONCE = "未スキャン (それぞれ一度ログイン): <<1>>",
+FURYSINVENTORYLEDGER_EVERY_CHARACTER_ON_THIS_ACCOUNT_HAS = "このアカウントのキャラクターはすべてスキャン済みです。",
+FURYSINVENTORYLEDGER_USAGE_FLEDGER_FORGET_CHARACTER_NAME = "使い方: /fledger forget <キャラクター名>",
+FURYSINVENTORYLEDGER_CAN_T_FORGET_THE_CHARACTER_YOU = "ログイン中のキャラクターは外せません。",
+FURYSINVENTORYLEDGER_FORGOT = "<<1>> を外しました。",
+FURYSINVENTORYLEDGER_NO_SCANNED_CHARACTER_NAMED_FLEDGER_CHARS = "<<1>> という名前のスキャン済みキャラクターはありません。/fledger chars で一覧を表示します。",
+FURYSINVENTORYLEDGER_N1_GET_YOUR_THINGS_ON_THE = "1. 持ち物をリストに入れる",
+FURYSINVENTORYLEDGER_LOG_IN_ON_EACH_CHARACTER_ONCE = "各キャラクターで一度ログインします。台帳はバッグ、装備、所持金、銀行、クラフトバッグを自動で読み取り、何かが変わるとすぐにまた読み取ります。",
+FURYSINVENTORYLEDGER_OPEN_AND_CLOSE_EACH_HOUSE_STORAGE = "家の各収納箱と家具の宝物庫を一度開いて閉じます。所有する各家に一度入ると、設置した家具が数えられます。",
+FURYSINVENTORYLEDGER_THE_SUMMARY_S_STILL_TO_READ = "サマリーの「未読み取り」に、足りないものと追加方法が表示されます。すべて済むと消えます。",
+FURYSINVENTORYLEDGER_N2_THE_SUMMARY = "2. サマリー",
+FURYSINVENTORYLEDGER_TOTALS_WITH_THE_CHANGE_SINCE_YESTERDAY = "昨日からの変化付きの合計、すべての通貨、持ち物の場所、ゴールドの推移、残りの空き、セット、分散したスタック、最も多く持つアイテム。",
+FURYSINVENTORYLEDGER_TYPE_PART_OF_AN_ITEM_OR = "「検索」欄 (右上) にアイテム名やセット名の一部を入力すると、全キャラクターと全アカウントでの所持数と場所がわかります。",
+FURYSINVENTORYLEDGER_N3_THE_INVENTORY_WINDOW = "3. 所持品ウィンドウ",
+FURYSINVENTORYLEDGER_A_LIST_OF_EVERYTHING_YOU_OWN = "全アカウントの所持品のリスト。バッグや銀行の横に表示するか (Inventory Ledger の設定 > 所持品ウィンドウ でオン)、/fledger window や設定したキーで単独で開きます。",
+FURYSINVENTORYLEDGER_FILTERS_TAKE_SEVERAL_PICKS_AT_ONCE = "フィルターは複数選択できます: 種類ボタンを Ctrl+クリックし、スロット、重量、品質、特性は複数にチェックを入れます。行にマウスを置くとアイテムと場所を表示。ダブルクリックでチャットにリンク。右クリックでその他。",
+FURYSINVENTORYLEDGER_N4_GET_IT_OUT_OF_THE = "4. ゲームの外に取り出す",
+FURYSINVENTORYLEDGER_EXPORT_COPY_OPENS_THE_WHOLE_LIST = "「エクスポート / コピー」でリスト全体をテキストとして開きます: すべて選択、Ctrl+C、Excel や Google Sheets などに貼り付け。",
+FURYSINVENTORYLEDGER_FOR_THE_FULL_FILE_USE_PREPARE = "完全なファイルには、サマリーか設定の「Excelファイルを準備」(または /fledger export) と無料のWindowsツール (/fledger tools) を使います。",
+FURYSINVENTORYLEDGER_N5_SETTINGS = "5. 設定",
+FURYSINVENTORYLEDGER_THE_GEAR_AT_THE_TOP_RIGHT = "右上の歯車で設定を開きます。オフにできるものはすべてオフで始まります。アイテムのツールチップの行や、バッグの横のウィンドウなどです。",
+FURYSINVENTORYLEDGER_TYPE_FLEDGER_HELP_ANY_TIME_FOR = "/fledger help でいつでもすべてのコマンドを確認できます。",
+FURYSINVENTORYLEDGER_ADDON_VERSION_EVERY_ITEM_YOU_OWN = "<<1>> v<<2>>: 所持するすべてのアイテムを1つのリストに。全キャラクター、全アカウント対応。",
+FURYSINVENTORYLEDGER_HOW_THE_LEDGER_WORKS = "台帳の仕組み",
+FURYSINVENTORYLEDGER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES = "このガイドは約2分です。いつでも「戻る」「次へ」「スキップ」を使えます。ここのスイッチはすべて本物で、Inventory Ledger の設定にもあります。",
+FURYSINVENTORYLEDGER_HALFWAY_THERE_EVERYTHING_FROM_HERE_ON = "あと半分です。ここから先はすべておまけです: 台帳はもう動いています。",
+FURYSINVENTORYLEDGER_THAT_S_THE_WHOLE_TOUR_EVERYTHING = "ツアーは以上です。ここで見たものはすべて Inventory Ledger の設定にもあり、機能ごとに欄が分かれています。",
+FURYSINVENTORYLEDGER_WELCOME_TO_FURY_S_INVENTORY_LEDGER = "Fury's Inventory Ledger へようこそ",
+FURYSINVENTORYLEDGER_EVER_WONDER_WHERE_THAT_ONE_ITEM = "あのアイテムはどこへ行ったのか、実際にいくつ持っているのか、気になったことはありませんか？ 台帳は所持するすべてのアイテムのリストを保ちます: 全キャラクター、銀行、クラフトバッグ、家、家具の宝物庫。ゴールドや他の通貨も記録します。",
+FURYSINVENTORYLEDGER_N1_PLAY_LIKE_YOU_ALWAYS_DO = "1. いつもどおりプレイします。台帳がバッグと銀行を自動で読み取ります。",
+FURYSINVENTORYLEDGER_N2_TYPE_FLEDGER_IN_CHAT_AND = "2. チャットに /fledger と入力して Enter を押します。サマリーが開きます。",
+FURYSINVENTORYLEDGER_N3_LOOK_UP_ANYTHING_YOU_OWN = "3. どのキャラクターの持ち物でも、ログインせずに調べられます。",
+FURYSINVENTORYLEDGER_YOU_NEVER_HAVE_TO_TYPE_ITEMS = "アイテムを手入力する必要はありません。どこにも送信されません: すべてあなたのPCに残ります。",
+FURYSINVENTORYLEDGER_N1_LOG_IN_ON_EACH_CHARACTER = "1. 各キャラクターで一度ログインします。台帳がバッグ、装備、ゴールドを自動で読み取ります。銀行とクラフトバッグも読み取ります。",
+FURYSINVENTORYLEDGER_N2_OPEN_EACH_STORAGE_COFFER_IN = "2. 家の各収納箱と家具の宝物庫を一度ずつ開き、閉じます。",
+FURYSINVENTORYLEDGER_N3_WALK_INTO_EACH_HOUSE_YOU = "3. 所有する各家に一度入ります。台帳が設置した家具を数えます。",
+FURYSINVENTORYLEDGER_DON_T_WORRY_ABOUT_FORGETTING_THE = "忘れても大丈夫です: サマリーの「未読み取り」リストが足りないものを教えてくれます。すべて済むと消えます。",
+FURYSINVENTORYLEDGER_BAG_AND_BANK_SPACE_COMMAND_CENTER = "バッグと銀行の空き (Command Center のタイル)",
+FURYSINVENTORYLEDGER_FILL_THE_LIST = "リストを埋める",
+FURYSINVENTORYLEDGER_THE_LEDGER_READS_AS_YOU_PLAY = "台帳はプレイ中に読み取ります。訪れたときにしか読み取れない場所もいくつかあります。",
+FURYSINVENTORYLEDGER_N1_TYPE_FLEDGER_IN_CHAT_AND = "1. チャットに /fledger と入力して Enter を押します。",
+FURYSINVENTORYLEDGER_N2_OR_SET_A_KEY_PRESS = "2. またはキーを設定: Esc を押し、「操作」をクリックし、Fury's Addons をクリックします。Fury's Inventory Ledger の下で、サマリーの横の空欄をクリックしてキーを押します。",
+FURYSINVENTORYLEDGER_N3_OR_CLICK_THE_BUTTON_BELOW = "3. または下のボタンをクリック。今試してみてください。サマリーがこのガイドの隣に開きます。X で閉じるとここに戻ります。",
+FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU = "所持するすべてのサマリーを開きます。\n(/fledger でも可)",
+FURYSINVENTORYLEDGER_THE_SUMMARY_IS_THE_LEDGER_S = "サマリーは台帳のメインウィンドウです。開く方法は3つあります。",
+FURYSINVENTORYLEDGER_WHAT_THE_SUMMARY_SHOWS = "サマリーの内容",
+FURYSINVENTORYLEDGER_IT_S_ONE_LONG_PAGE_SCROLL = "1つの長いページです。下にスクロールすると全体が見られます。上から順に次のものがあります。",
+FURYSINVENTORYLEDGER_TILES_AT_THE_TOP_HOW_MANY = "上部のタイル: アイテムの数、ゴールド、すべてを店で売った場合の額。小さな数字は昨日からの変化です。",
+FURYSINVENTORYLEDGER_CURRENCIES_EVERY_KIND_OF_MONEY_YOU = "通貨: 所持するすべての種類の通貨と、今日と今週の増減。",
+FURYSINVENTORYLEDGER_WHERE_IT_IS_HOW_MUCH_IS = "場所別: 各キャラクター、銀行、クラフトバッグ、家にどれだけあるか。",
+FURYSINVENTORYLEDGER_SPACE_LEFT_FREE_SLOTS_IN_THE = "残りの空き: 銀行、各収納箱、家具の宝物庫の空き枠。",
+FURYSINVENTORYLEDGER_BY_ITEM_TYPE_AND_BY_QUALITY = "アイテム種類別と品質別: 種類ごとの所持数。",
+FURYSINVENTORYLEDGER_SPLIT_STACKS_THE_SAME_ITEM_KEPT = "分散したスタック: 同じアイテムが複数の場所に分かれているもの。整理に便利です。",
+FURYSINVENTORYLEDGER_GEAR_BY_SET_YOUR_SETS_HOW = "セット別の装備: 所持セット、個数、誰が持っているか。",
+FURYSINVENTORYLEDGER_CHARACTERS_EVERY_CHARACTER_HOW_MUCH_IT = "キャラクター: 全キャラクター、持っている量、最後に読み取った日時。",
+FURYSINVENTORYLEDGER_GREEN_NUMBERS_WENT_UP_ROSE_NUMBERS = "緑の数字は増加、ローズ色の数字は減少です。",
+FURYSINVENTORYLEDGER_FIND_ANYTHING_YOU_OWN = "所持品を検索",
+FURYSINVENTORYLEDGER_THIS_IS_THE_BEST_PART_LOOKING = "ここが一番の機能です。何かを探していますか？ サマリー右上の「検索」欄に名前の一部を入力します。一致するものすべて、所持数、どのキャラクターや銀行にあるかがページに表示されます。欄を消去すると元に戻ります。",
+FURYSINVENTORYLEDGER_YOU_CAN_ALSO_TYPE_FLEDGER_FIND = "チャットに /fledger find と名前を入力することもできます。例: /fledger find dreugh wax",
+FURYSINVENTORYLEDGER_ON_ITEM_TOOLTIPS = "アイテムのツールチップ",
+FURYSINVENTORYLEDGER_WANT_TO_SEE_HOW_MANY_YOU = "アイテムを見るたびに所持数を確認したいですか？ これをオンにして、アイテムにマウスを置いてください。",
+FURYSINVENTORYLEDGER_ADDS_ONE_LINE_TO_ITEM_TOOLTIPS_2 = "アイテムのツールチップに1行追加します。例: 所持 412: 銀行 200、クラフトバッグ 212。アドオンが読み取ったすべてのキャラクターとアカウントを数えます。",
+FURYSINVENTORYLEDGER_INSTEAD_OF_ONE_LINE_THE_TOOLTIP_2 = "1行の代わりに、ツールチップに場所ごとに1行ずつ、場所の種類 (バッグ、装備中、銀行、クラフトバッグ、家) の小さなアイコンとアカウント付きで表示します。最大10か所。",
+FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW = "所持品ウィンドウ",
+FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW_IS_A_LIST = "所持品ウィンドウは、全アカウントの全アイテムのフィルター付きリストです。バッグや銀行の横に置けるので、必要なときにいつでも使えます。表示する場所を選んでください:",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_5 = "ウィンドウが所持品の左に開きます。",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_6 = "ウィンドウが銀行の左に開きます。",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_7 = "ウィンドウがギルドの銀行の左に開きます。",
+FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_8 = "ウィンドウが家の収納箱の左に開きます。",
+FURYSINVENTORYLEDGER_HOW_TO_USE_IT_PICK_AN = "使い方: 上部でアカウントと場所を選びます。「武器」などの種類ボタンをクリックします。Ctrl+クリックで種類を追加できます。スロット、重量、品質、特性のリストは複数選択できます。「クリア」ですべて元に戻ります。",
+FURYSINVENTORYLEDGER_REST_YOUR_MOUSE_ON_A_ROW = "行にマウスを置くとアイテムが表示されます。ダブルクリックでチャットにリンク。右クリックでその他。",
+FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS = "所持品ウィンドウを単独で開きます。\n(/fledger window でも可)",
+FURYSINVENTORYLEDGER_GUILD_BANKS_OPTIONAL = "ギルドの銀行 (任意)",
+FURYSINVENTORYLEDGER_THE_LEDGER_CAN_ALSO_REMEMBER_WHAT = "台帳はギルドの銀行の中身も記録できます。ギルドの銀行のアイテムは所持品とは別扱いです: 合計にもExcelファイルにも含まれません。",
+FURYSINVENTORYLEDGER_ADDS_GUILD_BANKS_TO_THE_INVENTORY = "所持品ウィンドウの「場所」リストに「ギルドの銀行」を追加します。ギルドの銀行は開くたびに読み取られるので、各ギルドの銀行を一度開いてください。",
+FURYSINVENTORYLEDGER_AFTER_YOU_TURN_IT_ON_OPEN = "オンにしたら、各ギルドの銀行を一度開きます。その後、ウィンドウの「場所」リストで「ギルドの銀行」を選びます。",
+FURYSINVENTORYLEDGER_WHAT_IS_IT_ALL_WORTH_OPTIONAL = "全部でいくらの価値？ (任意)",
+FURYSINVENTORYLEDGER_THE_LEDGER_CAN_SHOW_WHAT_YOUR_ITEMS_NONE_ON = "台帳は、あなたのアイテムを他のプレイヤーに売った場合の価格を表示できます。それには Tamriel Trade Centre など、すでに使っている価格アドオンが必要です。今はオンになっているものがないので、このスイッチは後回しで構いません。",
+FURYSINVENTORYLEDGER_THE_LEDGER_CAN_SHOW_WHAT_YOUR_ITEMS_HAVE_ONE = "台帳は、あなたのアイテムを他のプレイヤーに売った場合の価格を表示できます。それには Tamriel Trade Centre など、すでに使っている価格アドオンが必要です。1つあるので、今すぐ試せます。",
+FURYSINVENTORYLEDGER_A_MARKET_VALUE_TILE_AND_COLUMN = "サマリーに「市場価値」のタイルと列、所持品ウィンドウに「価値」列。バインド済みや盗品でないアイテムのみ対象です。",
+FURYSINVENTORYLEDGER_WHICH_PRICE_ADDON_THE_PRICES_COME = "価格を取得する価格アドオン。オンにしているものだけが表示されます。",
+FURYSINVENTORYLEDGER_ITEMS_WITH_NO_PRICE_SAY_NO = "価格のないアイテムは \"価格なし\" と表示され、合計に含まれません。",
+FURYSINVENTORYLEDGER_GET_IT_INTO_EXCEL_OPTIONAL = "Excelに取り込む (任意)",
+FURYSINVENTORYLEDGER_WANT_YOUR_LIST_IN_A_SPREADSHEET = "リストを表計算で使いたいですか？ 方法は2つあります。",
+FURYSINVENTORYLEDGER_QUICK_WAY_CLICK_EXPORT_COPY_ON = "手軽な方法: サマリーの「エクスポート / コピー」をクリックします。「すべて選択」をクリックし、Ctrl+C を押して、Excelに貼り付けます。",
+FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE_2 = "コピーするテキストの列の区切り方。タブはExcelの列にそのまま貼り付けられます。カンマはCSVになります。",
+FURYSINVENTORYLEDGER_FULL_FILE_WINDOWS_GET_THE_FREE = "完全なファイル (Windows): 無料のWindowsツールを一度入手します。その後「Excelファイルを準備」をクリックし、ツールのフォルダの ExportToExcel.cmd を実行します。ファイルはデスクトップに作られます。",
+FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE_2 = "Windowsツール用の完全なリストを作り、ゲームがPCに書き出せるよう、確認してからインターフェースをリロードします。新しいファイルが欲しいたびにクリックしてください。",
+FURYSINVENTORYLEDGER_ITEM_TOOLTIPS = "アイテムのツールチップ",
+FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_BAG = "バッグの横のウィンドウ",
+FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_BANK = "銀行の横のウィンドウ",
+FURYSINVENTORYLEDGER_WINDOW_BESIDE_THE_GUILD_BANK = "ギルドの銀行の横のウィンドウ",
+FURYSINVENTORYLEDGER_WINDOW_BESIDE_HOUSE_STORAGE = "家の収納の横のウィンドウ",
+FURYSINVENTORYLEDGER_GUILD_BANKS_2 = "ギルドの銀行",
+FURYSINVENTORYLEDGER_MARKET_VALUE_2 = "市場価値",
+FURYSINVENTORYLEDGER_YOU_TURNED_NO_EXTRAS_ON_AND = "追加機能は何もオンにしていませんが、問題ありません: サマリーはそれらなしで動きます。「戻る」をクリックすると試せます。",
+FURYSINVENTORYLEDGER_YOU_TURNED_ON_NOTHING_NEEDS_A_RELOAD = "オンにしたもの: <<1>>。ここではリロードは不要です。",
+FURYSINVENTORYLEDGER_NEXT_LOG_IN_ON_EACH_CHARACTER = "次に: 各キャラクターで一度ログインし、家の収納を一度開きます。その後 /fledger と入力してください。",
+FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU_2 = "所持するすべてのサマリーを開きます。\n(/fledger、または設定したキーでも可)",
+FURYSINVENTORYLEDGER_OPENS_INVENTORY_LEDGER_SETTINGS_WHERE_EVERY = "Inventory Ledger の設定を開きます。各機能が詳細とともにそれぞれの欄にあります。\n(/fledger settings でも可)",
+FURYSINVENTORYLEDGER_ONE_PAGE_ON_HOW_THE_LEDGER = "台帳の仕組みを1ページで: リストの内容、サマリー、ゲームの外への取り出し方。\n(/fledger guide でも可)",
+FURYSINVENTORYLEDGER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK = "後でこのガイドをもう一度見たいときは、サマリーのタイトルバーの「ここから開始」をクリックするか、/fledger start と入力します。",
+FURYSINVENTORYLEDGER_FURY_S_INVENTORY_LEDGER_START_HERE = "Fury's Inventory Ledger: ここから開始",
+FURYSINVENTORYLEDGER_COUNTED_PLACED_FURNITURE_IN = "<<2>> に設置された家具を <<1>> 個数えました。",
+FURYSINVENTORYLEDGER_IN_GAME_COPY_WILL_USE_SEPARATORS = "ゲーム内コピーの区切り文字: <<1>>",
+FURYSINVENTORYLEDGER_USAGE_FLEDGER_SEP_TAB_OR_FLEDGER = "使い方: /fledger sep tab   または   /fledger sep comma",
+FURYSINVENTORYLEDGER_FLEDGER_OPEN_THE_SUMMARY = "/fledger  サマリーを開く",
+FURYSINVENTORYLEDGER_FLEDGER_START_THE_START_HERE_GUIDE = "/fledger start  「ここから開始」ガイド: 最初の設定を1ステップずつ",
+FURYSINVENTORYLEDGER_FLEDGER_GUIDE_HOW_THE_LEDGER_WORKS = "/fledger guide  台帳の仕組みを1ページで",
+FURYSINVENTORYLEDGER_FLEDGER_FIND_WORDS_WHERE_AN_ITEM = "/fledger find WORDS  アイテムやセットの場所を全キャラクターと全アカウントから検索",
+FURYSINVENTORYLEDGER_FLEDGER_WINDOW_THE_INVENTORY_WINDOW_EVERY = "/fledger window  所持品ウィンドウ: 全アカウントの全アイテム、フィルター付き",
+FURYSINVENTORYLEDGER_FLEDGER_COPY_OPEN_THE_COPY_WINDOW = "/fledger copy  コピーウィンドウを開く (Excel向け)",
+FURYSINVENTORYLEDGER_FLEDGER_EXPORT_PREPARE_THE_FULL_EXCEL = "/fledger export  Windowsツール用の完全なExcelファイルを準備 (リロード前に確認します)",
+FURYSINVENTORYLEDGER_FLEDGER_SCAN_RESCAN_EVERYTHING_READABLE_RIGHT = "/fledger scan  今読み取れるものをすべて再スキャン",
+FURYSINVENTORYLEDGER_FLEDGER_CHARS_LIST_SCANNED_CHARACTERS_AND = "/fledger chars  スキャン済みキャラクターと未スキャンの一覧",
+FURYSINVENTORYLEDGER_FLEDGER_FORGET_NAME_DROP_A_DELETED = "/fledger forget NAME  削除済みのキャラクターを外す",
+FURYSINVENTORYLEDGER_FLEDGER_SEP_TAB_FLEDGER_SEP_COMMA = "/fledger sep tab, /fledger sep comma  コピーウィンドウの区切り文字",
+FURYSINVENTORYLEDGER_FLEDGER_SETTINGS_OPEN_THE_SETTINGS_OR = "/fledger settings  設定を開く (どちらのウィンドウの歯車でも可)",
+FURYSINVENTORYLEDGER_FLEDGER_TOOLS_GET_THE_WINDOWS_TOOLS = "/fledger tools  GitHubからWindowsツール (Excelエクスポート) を入手",
+FURYSINVENTORYLEDGER_ADDON_EXPORT_COPY_TITLE = "<<1>> - エクスポート / コピー",
+FURYSINVENTORYLEDGER_EXPORT_COPY = " - エクスポート / コピー",
+FURYSINVENTORYLEDGER_NEW_HERE_A_SHORT_GUIDE_THROUGH = "初めてですか？ 最初の設定の短いガイド: アイテムのツールチップ、リストの埋め方、Excelへの出力。\n(/fledger start でも可)",
+FURYSINVENTORYLEDGER_TAMRIEL_TRADE_CENTRE_SALE_AVERAGE_OR = "Tamriel Trade Centre の販売平均 (最近の販売がないアイテムは推奨価格)",
+FURYSINVENTORYLEDGER_SOURCE_AVERAGE_SALE_PRICE = "<<1>> の平均販売価格",
+FURYSINVENTORYLEDGER_MARKET_VALUE_NEEDS_TAMRIEL_TRADE_CENTRE = "市場価値には Tamriel Trade Centre、または LibPrice と Master Merchant か Arkadius' Trade Tools が必要です。",
+FURYSINVENTORYLEDGER_PRICES_ARE_OUT_OF_DATE_TAMRIEL = "価格が古くなっています: Tamriel Trade Centre の価格は <<1>> 日前にダウンロードされたものです。TTC Client を実行して更新してください。",
+FURYSINVENTORYLEDGER_OTHER = "その他",
+FURYSINVENTORYLEDGER_LOG_IN_TO_FILL = "ログインで更新",
+FURYSINVENTORYLEDGER_FREE_OF_2 = "空き <<1>> / <<2>>",
+FURYSINVENTORYLEDGER_SHOWING_THE_FIRST_ADD_A_WORD = "最初の <<1>> 件を表示中。言葉を足すと絞り込めます。",
+FURYSINVENTORYLEDGER_CLEAR_THE_BOX_TO_GO_BACK = "欄を消去するとサマリーに戻ります",
+FURYSINVENTORYLEDGER_MATCHES_ITEMS_FOR_2 = "\"<<3>>\" の検索結果: <<1>> 件、<<2>> 個",
+FURYSINVENTORYLEDGER_NOTHING_YOU_OWN_MATCHES_IT_SEARCHES = "一致する所持品はありません。これまでに読み取った全キャラクターと全アカウントのアイテム名とセット名を検索します。",
+FURYSINVENTORYLEDGER_CLEAR_THE_BOX_TO_SEE_WHAT = "欄を消去すると、未読み取りのものが表示されます。",
+FURYSINVENTORYLEDGER_TYPE_OR_SET = "種類/セット",
+FURYSINVENTORYLEDGER_WHERE = "場所",
+FURYSINVENTORYLEDGER_GOLD_OVER_TIME = "ゴールドの推移",
+FURYSINVENTORYLEDGER_SAVED_DAYS_TO = "保存 <<1>> 日分、<<2>> ～ <<3>>",
+FURYSINVENTORYLEDGER_THE_CHART_STARTS_ON_YOUR_SECOND = "グラフはアドオン導入の2日目から始まります。プレイした日ごとに合計を1つ保存します。",
+FURYSINVENTORYLEDGER_EACH_BAR_IS_ONE_SAVED_DAY = "棒1本が保存した1日分で、左が最も古く、今日は金色です。棒の範囲は最低の合計から最高の合計までです。",
+FURYSINVENTORYLEDGER_OF_CHARACTERS_READ = "<<1>>  -  キャラクター <<2>> / <<3>> 読み取り済み",
+FURYSINVENTORYLEDGER_CHANGE_SINCE = "<<2>>比 <<1>>",
+FURYSINVENTORYLEDGER_YESTERDAY = "昨日",
+FURYSINVENTORYLEDGER_DIFFERENT_ITEMS = "アイテムの種類数",
+FURYSINVENTORYLEDGER_STACKS = "スタック",
+FURYSINVENTORYLEDGER_VENDOR_VALUE = "店売り価格",
+FURYSINVENTORYLEDGER_READING_PRICES = "価格を読み取り中",
+FURYSINVENTORYLEDGER_DAYS_OLD = "<<1>> 日前の価格",
+FURYSINVENTORYLEDGER_CHARACTERS_READ = "読み取り済みキャラクター",
+FURYSINVENTORYLEDGER_LOG_IN_ON_THE_REST = "残りもログイン",
+FURYSINVENTORYLEDGER_ALL_READ = "すべて読み取り済み",
+FURYSINVENTORYLEDGER_MARKET_VALUE_SOURCE_ONLY_UNBOUND = "市場価値: <<1>>。バインドされておらず盗品でもないアイテムのみ対象です。",
+FURYSINVENTORYLEDGER_KINDS_OF_ITEM_HAVE_NO_PRICE = "<<1>> 種類のアイテムは価格がなく、合計に含まれません。所持品ウィンドウでは \"価格なし\" と表示されます。",
+FURYSINVENTORYLEDGER_CHARACTERS = "<<1>> キャラクター",
+FURYSINVENTORYLEDGER_LOG_IN_ONCE_ON_EACH_NAMES = "それぞれ一度ログイン: %s",
+FURYSINVENTORYLEDGER_STORAGE_COFFERS = "収納箱 <<1>> 個",
+FURYSINVENTORYLEDGER_OPEN_EACH_ONE_ONCE_IN_YOUR_HOUSE_NAMES = "家でそれぞれ一度開く: %s",
+FURYSINVENTORYLEDGER_OPEN_IT_ONCE_IN_ANY_HOUSE = "所有するどの家でもよいので一度開いてください。",
+FURYSINVENTORYLEDGER_PLACED_FURNITURE = "設置済みの家具",
+FURYSINVENTORYLEDGER_OF_YOUR_HOUSES_READ_VISIT_THE = "家 <<2>> 軒中 <<1>> 軒を読み取り済み。残りを一度訪れると家具が数えられます。",
+FURYSINVENTORYLEDGER_STILL_TO_READ = "未読み取り",
+FURYSINVENTORYLEDGER_THIS_LIST_GETS_SHORTER_AS_YOU = "進めるほどこのリストは短くなります",
+FURYSINVENTORYLEDGER_WHAT = "対象",
+FURYSINVENTORYLEDGER_HOW_TO_ADD_IT = "追加方法",
+FURYSINVENTORYLEDGER_CHANGE_NOW_MINUS_YOUR_SAVED_TOTAL = "変化 = 現在 - その日の保存済み合計",
+FURYSINVENTORYLEDGER_CHANGE_COLUMNS_FILL_IN_FROM_TOMORROW = "変化の列は明日から表示されます",
+FURYSINVENTORYLEDGER_ON_CHARACTERS = "キャラクター所持",
+FURYSINVENTORYLEDGER_TOTAL = "合計",
+FURYSINVENTORYLEDGER_VS_DAY = "<<1>>比",
+FURYSINVENTORYLEDGER_N7_DAYS = "7日前",
+FURYSINVENTORYLEDGER_SHARE_OF_ITEMS = "アイテムの割合",
+FURYSINVENTORYLEDGER_WHERE_IT_IS = "場所別",
+FURYSINVENTORYLEDGER_SPACE_LEFT = "残りの空き",
+FURYSINVENTORYLEDGER_COFFERS_AND_THE_FURNITURE_VAULT_UPDATE = "収納箱と家具の宝物庫は開いたときに更新",
+FURYSINVENTORYLEDGER_FILLS_IN_THE_NEXT_TIME_EACH = "各場所が次に読み取られたときに表示されます: ログインし、各収納箱を一度開いてください。",
+FURYSINVENTORYLEDGER_PLACE = "場所",
+FURYSINVENTORYLEDGER_USED = "使用中",
+FURYSINVENTORYLEDGER_SLOTS = "枠数",
+FURYSINVENTORYLEDGER_FREE = "空き",
+FURYSINVENTORYLEDGER_BY_ITEM_TYPE = "アイテム種類別",
+FURYSINVENTORYLEDGER_TYPES = "<<1>> 種類",
+FURYSINVENTORYLEDGER_ITEM_TYPE = "アイテムの種類",
+FURYSINVENTORYLEDGER_BY_QUALITY = "品質別",
+FURYSINVENTORYLEDGER_QUALITY_2 = "品質",
+FURYSINVENTORYLEDGER_MOST_OWNED_TOP = "所持数上位 (トップ <<1>>)",
+FURYSINVENTORYLEDGER_TYPE_2 = "種類",
+FURYSINVENTORYLEDGER_KEPT_IN = "保管場所",
+FURYSINVENTORYLEDGER_SPLIT_STACKS = "分散したスタック",
+FURYSINVENTORYLEDGER_OF_MOST_PLACES_FIRST = "<<2>> 件中 <<1>> 件、場所の多い順",
+FURYSINVENTORYLEDGER_THE_SAME_STACKABLE_ITEM_KEPT_IN = "同じスタック可能アイテムが複数の場所にあるもの",
+FURYSINVENTORYLEDGER_NOTHING_IS_SPLIT_ACROSS_PLACES_EVERY = "分散しているものはありません。スタック可能なアイテムはすべて1か所にあります。",
+FURYSINVENTORYLEDGER_PLACES = "場所数",
+FURYSINVENTORYLEDGER_GEAR_BY_SET = "セット別の装備",
+FURYSINVENTORYLEDGER_OF_SETS_TYPE_A_SET_NAME = "<<2>> セット中 <<1>> セット。残りは「検索」にセット名を入力してください。",
+FURYSINVENTORYLEDGER_TYPE_A_SET_NAME_IN_FIND = "「検索」にセット名を入力すると各部位が見られます",
+FURYSINVENTORYLEDGER_NO_SET_PIECES_READ_YET = "セット装備はまだ読み取られていません。",
+FURYSINVENTORYLEDGER_SET_2 = "セット",
+FURYSINVENTORYLEDGER_PIECES = "個数",
+FURYSINVENTORYLEDGER_WHO_HOLDS_THEM = "所持者",
+FURYSINVENTORYLEDGER_DELETED_FLEDGER_FORGET_NAME = "削除済み？ /fledger forget %s",
+FURYSINVENTORYLEDGER_NOT_READ_YET_LOG_IN_ONCE = "未読み取り - 一度ログイン",
+FURYSINVENTORYLEDGER_CARRIED = "所持数",
+FURYSINVENTORYLEDGER_BAG_SPACE = "バッグの空き",
+FURYSINVENTORYLEDGER_LAST_READ = "最終読み取り",
+FURYSINVENTORYLEDGER_OTHER_CHARACTERS_SHOW_WHAT_THEY_HELD = "他のキャラクターは最後のログアウト時の持ち物を表示します。収納箱と家具の宝物庫は開いたとき、設置済みの家具は家を訪れたときに更新されます。",
+FURYSINVENTORYLEDGER_PREV = "< 前へ",
+FURYSINVENTORYLEDGER_NEXT = "次へ >",
+FURYSINVENTORYLEDGER_SELECT_ALL = "すべて選択",
+FURYSINVENTORYLEDGER_SUMMARY = "サマリー",
+FURYSINVENTORYLEDGER_CLEAR = "クリア",
+FURYSINVENTORYLEDGER_SET_NAMES_ONLY = "セット名のみ",
+FURYSINVENTORYLEDGER_LOC_PLACED_IN_HOUSE = "家に設置済み",
+FURYSINVENTORYLEDGER_COMMA_SEPARATED = "カンマ区切り",
+}
+for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

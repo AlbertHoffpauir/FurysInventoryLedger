@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.21.01"
+FIL.version = "2026.12.21.02"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1118,7 +1118,7 @@ function FIL.PrepareExport()
     local count = SaveExport()
     exportPrepared = true
     -- 1.6.4: the pop-up is the shared one (LibFury), the same in every Fury addon.
-    FIL.Theme.Confirm("Fury's Inventory Ledger", zo_strformat(RELOAD_TEXT, ZO_CommaDelimitNumber(count)), GetString(FURYSINVENTORYLEDGER_RELOAD_NOW), ReloadNow, ReloadLater)
+    FIL.Theme.Confirm("Fury's Inventory Ledger", zo_strformat(RELOAD_TEXT, ZO_CommaDelimitNumber(count)), GetString(LIBFURY_THEME_RELOAD_NOW), ReloadNow, ReloadLater)
 end
 
 local function CsvField(s)
@@ -1194,7 +1194,7 @@ end
 -- The "List" picker: everything, this account, one character, or one kind of place.
 local function FromChoices()
     local key = FIL.accountKey
-    local list = { { name = ALL_FROM }, { name = GetString(FURYSINVENTORYLEDGER_THIS_ACCOUNT), col = 1, value = key } }
+    local list = { { name = ALL_FROM }, { name = GetString(LIBFURY_W_THIS_ACCOUNT), col = 1, value = key } }
     local names = {}
     for _, ch in pairs(acct.chars) do names[#names + 1] = ch.name end
     table.sort(names)
@@ -1266,7 +1266,7 @@ local function FillTypeCombo()
     if copyType and not seen[copyType] then copyType = nil end
     local choices = { { id = "", label = ALL_TYPES } }
     for _, t in ipairs(types) do choices[#choices + 1] = { id = t, label = t } end
-    FIL.Theme.SetDrop(CopyDrop("Type"), { prefix = GetString(FURYSINVENTORYLEDGER_TYPE), choices = choices, value = copyType or "", min = 200,
+    FIL.Theme.SetDrop(CopyDrop("Type"), { prefix = GetString(LIBFURY_W_TYPE), choices = choices, value = copyType or "", min = 200,
         tip = GetString(FURYSINVENTORYLEDGER_WHICH_ITEM_TYPES_TO_LIST_ONLY),
         onPick = function(id) FIL.PickCopyType(id ~= "" and id or nil) end })
 end
@@ -1323,7 +1323,7 @@ local function CopyBox(shown)
     if copyBox then return copyBox end
     local T = FIL.Theme
     copyBox = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerWindowCopyBox", FurysInventoryLedgerWindow, CT_EDITBOX)
-    copyBox:SetFont(FIL.Theme.Font("$(ANTIQUE_FONT)|18|soft-shadow-thin"))
+    copyBox:SetFont(FIL.Theme.Font(LibFury.FONT_18))
     copyBox:SetDimensions(1, 1)
     copyBox:SetAlpha(0)
     copyBox:SetAnchor(TOPLEFT, FurysInventoryLedgerWindow, TOPLEFT, 0, 0)
@@ -1455,7 +1455,7 @@ local function BuildSettings()
           tooltip = GetString(FURYSINVENTORYLEDGER_ADDS_GUILD_BANKS_TO_THE_WINDOW),
           getFunc = function() return SV.settings.guildBanks end,
           setFunc = function(value) FIL.SetGuildBanks(value) end },
-        { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_WINDOW),
+        { type = "button", name = GetString(LIBFURY_W_OPEN_THE_WINDOW),
           tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_WINDOW_ON_ITS_OWN),
           func = function() FIL.ToggleBrowser() end },
         { type = "button", name = GetString(FURYSINVENTORYLEDGER_RESET_PLACE_AND_SIZE),
@@ -1508,14 +1508,14 @@ local function BuildSettings()
     if FIL.CommandCenterOptions then FIL.CommandCenterOptions(options) end
     -- 1.8.23: the Windows tools box (it was "Export to Excel (Windows)") sits last, after the tiles.
     local windowsTools = {
-        { type = "header", name = GetString(FURYSINVENTORYLEDGER_WINDOWS_TOOLS), fixed = true, tip = GetString(FURYSINVENTORYLEDGER_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM) },
+        { type = "header", name = GetString(LIBFURY_W_WINDOWS_TOOLS), fixed = true, tip = GetString(FURYSINVENTORYLEDGER_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM) },
         { type = "description",
           text = GetString(FURYSINVENTORYLEDGER_FOR_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM_CLICK) },
         { type = "button", name = GetString(FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE),
           tooltip = GetString(FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE),
           func = function() FIL.PrepareExport() end },
-        { type = "button", name = GetString(FURYSINVENTORYLEDGER_GET_THE_WINDOWS_TOOLS),
-          tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
+        { type = "button", name = GetString(LIBFURY_W_GET_THE_WINDOWS_TOOLS),
+          tooltip = GetString(LIBFURY_W_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
           func = function() RequestOpenUnsafeURL(FIL.toolsUrl) end },
     }
     for _, option in ipairs(windowsTools) do options[#options + 1] = option end
@@ -1632,7 +1632,7 @@ local function StepWelcome()
     return { title = GetString(FURYSINVENTORYLEDGER_WELCOME_TO_FURY_S_INVENTORY_LEDGER), note = NOTE_FIRST,
         intro = GetString(FURYSINVENTORYLEDGER_EVER_WONDER_WHERE_THAT_ONE_ITEM),
         controls = Lines({
-            GetString(FURYSINVENTORYLEDGER_HERE_IS_THE_WHOLE_IDEA_IN),
+            GetString(LIBFURY_W_HERE_IS_THE_WHOLE_IDEA_IN),
             GetString(FURYSINVENTORYLEDGER_N1_PLAY_LIKE_YOU_ALWAYS_DO),
             GetString(FURYSINVENTORYLEDGER_N2_TYPE_FLEDGER_IN_CHAT_AND),
             GetString(FURYSINVENTORYLEDGER_N3_LOOK_UP_ANYTHING_YOU_OWN),
@@ -1723,7 +1723,7 @@ local function StepWindow()
             Dock("houseBank", GetString(FURYSINVENTORYLEDGER_SHOW_BESIDE_HOUSE_STORAGE), GetString(FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_8)),
             { type = "description", text = GetString(FURYSINVENTORYLEDGER_HOW_TO_USE_IT_PICK_AN) },
             { type = "description", text = GetString(FURYSINVENTORYLEDGER_REST_YOUR_MOUSE_ON_A_ROW) },
-            { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_WINDOW), tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS),
+            { type = "button", name = GetString(LIBFURY_W_OPEN_THE_WINDOW), tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS),
               func = function() FIL.ToggleBrowser() end },
         } }
 end
@@ -1783,14 +1783,14 @@ local function StepExcel()
             { type = "button", name = GetString(FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE), width = "half",
               tooltip = GetString(FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE_2),
               func = function() FIL.PrepareExport() end },
-            { type = "button", name = GetString(FURYSINVENTORYLEDGER_GET_THE_WINDOWS_TOOLS), width = "half",
-              tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
+            { type = "button", name = GetString(LIBFURY_W_GET_THE_WINDOWS_TOOLS), width = "half",
+              tooltip = GetString(LIBFURY_W_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
               func = function() RequestOpenUnsafeURL(FIL.toolsUrl) end },
         } }
 end
 
 local function StepDone()
-    return { title = GetString(FURYSINVENTORYLEDGER_YOU_RE_ALL_SET), note = NOTE_LAST,
+    return { title = GetString(LIBFURY_W_YOURE_ALL_SET), note = NOTE_LAST,
         controls = {
             { type = "description", text = function()
                 local on = {}
@@ -1810,7 +1810,7 @@ local function StepDone()
             { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), width = "half",
               tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU_2),
               func = function() walk:Hide() FIL.OpenSummary() end },
-            { type = "button", name = GetString(FURYSINVENTORYLEDGER_OPEN_SETTINGS), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
               tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_INVENTORY_LEDGER_SETTINGS_WHERE_EVERY),
               func = function() walk:Hide() FIL.OpenSettings() end },
             { type = "button", name = GetString(FURYSINVENTORYLEDGER_HOW_THE_LEDGER_WORKS), width = "half",
@@ -1876,7 +1876,7 @@ local function Slash(args)
             Msg(GetString(FURYSINVENTORYLEDGER_USAGE_FLEDGER_SEP_TAB_OR_FLEDGER))
         end
     else
-        Help(zo_strformat(GetString(FURYSINVENTORYLEDGER_ADDON_VERSION_COMMANDS), FIL.title, FIL.version))
+        Help(zo_strformat(GetString(LIBFURY_W_N_VN_COMMANDS), FIL.title, FIL.version))
         Help(GetString(FURYSINVENTORYLEDGER_FLEDGER_OPEN_THE_SUMMARY))
         Help(GetString(FURYSINVENTORYLEDGER_FLEDGER_START_THE_START_HERE_GUIDE))
         Help(GetString(FURYSINVENTORYLEDGER_FLEDGER_GUIDE_HOW_THE_LEDGER_WORKS))

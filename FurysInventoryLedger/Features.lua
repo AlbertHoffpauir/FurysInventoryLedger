@@ -11,7 +11,7 @@ local PLACE_IDS = {
     -- 2026.12.20: the game's own words where it has them (SI_...)
     ["Character"] = SI_CURRENCYLOCATION0, ["Companion"] = SI_COMPANION_MENU_ROOT_TITLE,
     ["Bank"] = SI_BAG2, ["Craft Bag"] = SI_GAMEPAD_INVENTORY_CRAFT_BAG_HEADER,
-    ["House Storage"] = SI_HOUSINGFURNITURELOCATIONFILTER8, ["Furniture Vault"] = FURYSINVENTORYLEDGER_LOC_FURNITURE_VAULT,
+    ["House Storage"] = SI_HOUSINGFURNITURELOCATIONFILTER8, ["Furniture Vault"] = FURYSINVENTORYLEDGER_FURNITURE_VAULT,
     ["Placed in House"] = FURYSINVENTORYLEDGER_LOC_PLACED_IN_HOUSE,
 }
 function FIL.PlaceText(name)
@@ -346,7 +346,7 @@ local KIND_ICON = {
     guildbank = "EsoUI/Art/Guild/History/guildHistory_bankItem_up.dds",
 }
 FIL.KIND_ICON = KIND_ICON
-local TIP_FONT = "$(ANTIQUE_FONT)|16|soft-shadow-thin"
+local TIP_FONT = LibFury.FONT_16
 local TIP_MAX_PLACES = 10
 
 local function AddOwnedLine(tooltip, link)

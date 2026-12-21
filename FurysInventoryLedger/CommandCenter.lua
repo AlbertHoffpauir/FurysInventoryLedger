@@ -267,7 +267,7 @@ CC:RegisterTile({
 -- The settings for these tiles, on this addon's settings page (only with the Command Center).
 ------------------------------------------------------------------------------
 function FIL.CommandCenterOptions(options)
-    options[#options + 1] = { type = "header", name = GetString(FURYSINVENTORYLEDGER_COMMAND_CENTER_TILES), fixed = true, tip = GetString(FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE) }
+    options[#options + 1] = { type = "header", name = GetString(LIBFURY_W_COMMAND_CENTER_TILES), fixed = true, tip = GetString(FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE) }
     options[#options + 1] = { type = "description",
         text = GetString(FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE_2) }
     options[#options + 1] = { type = "slider", name = GetString(FURYSINVENTORYLEDGER_SPACE_IS_LOW_AT_THIS_MANY),

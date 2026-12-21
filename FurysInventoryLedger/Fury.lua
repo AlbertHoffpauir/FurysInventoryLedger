@@ -15,44 +15,28 @@ LibFury:New({
 -- 2026.12.19: the ESO theme for the controls made in XML. T.Window does the window backdrops; this gives
 -- the other XML labels, text boxes and lines the game font and colors (Fury's theme keeps the XML look).
 local XML_LOOK = {
-    { "FurysInventoryLedgerBrowserTitle", "$(ANTIQUE_FONT)|26|soft-shadow-thick", "TEXT" },
-    { "FurysInventoryLedgerBrowserShowing", "$(ANTIQUE_FONT)|15|soft-shadow-thin", "SUB" },
-    { "FurysInventoryLedgerBrowserFindBgEdit", "$(ANTIQUE_FONT)|18|soft-shadow-thin", nil },
-    { "FurysInventoryLedgerBrowserSetOnlyLabel", "$(ANTIQUE_FONT)|16|soft-shadow-thin", "SUB" },
-    { "FurysInventoryLedgerBrowserWorth", "$(ANTIQUE_FONT)|15|soft-shadow-thin", "TEXT" },
-    { "FurysInventoryLedgerBrowserFooter", "$(ANTIQUE_FONT)|15|soft-shadow-thin", "MUTED" },
-    { "FurysInventoryLedgerWindowTitle", "$(ANTIQUE_FONT)|26|soft-shadow-thick", "TEXT" },
-    { "FurysInventoryLedgerWindowInfo", "$(ANTIQUE_FONT)|18|soft-shadow-thin", "SUB" },
-    { "FurysInventoryLedgerWindowEditBgEdit", "$(ANTIQUE_FONT)|18|soft-shadow-thin", nil },
-    { "FurysInventoryLedgerWindowPageLabel", "$(ANTIQUE_FONT)|18|soft-shadow-thick", "VIOLET" },
-    { "FurysInventoryLedger_StartHereTitle", "$(ANTIQUE_FONT)|26|soft-shadow-thick", "TEXT" },
-    { "FurysInventoryLedgerSummaryTitle", "$(ANTIQUE_FONT)|26|soft-shadow-thick", "TEXT" },
-    { "FurysInventoryLedgerSummaryFindBgEdit", "$(ANTIQUE_FONT)|18|soft-shadow-thin", nil },
-    { "FurysInventoryLedgerSummarySub", "$(ANTIQUE_FONT)|18|soft-shadow-thin", "SUB" },
+    { "FurysInventoryLedgerBrowserTitle", LibFury.FONT_26_THICK, "TEXT" },
+    { "FurysInventoryLedgerBrowserShowing", LibFury.FONT_15, "SUB" },
+    { "FurysInventoryLedgerBrowserFindBgEdit", LibFury.FONT_18, nil },
+    { "FurysInventoryLedgerBrowserSetOnlyLabel", LibFury.FONT_16, "SUB" },
+    { "FurysInventoryLedgerBrowserWorth", LibFury.FONT_15, "TEXT" },
+    { "FurysInventoryLedgerBrowserFooter", LibFury.FONT_15, "MUTED" },
+    { "FurysInventoryLedgerWindowTitle", LibFury.FONT_26_THICK, "TEXT" },
+    { "FurysInventoryLedgerWindowInfo", LibFury.FONT_18, "SUB" },
+    { "FurysInventoryLedgerWindowEditBgEdit", LibFury.FONT_18, nil },
+    { "FurysInventoryLedgerWindowPageLabel", LibFury.FONT_18_THICK, "VIOLET" },
+    { "FurysInventoryLedger_StartHereTitle", LibFury.FONT_26_THICK, "TEXT" },
+    { "FurysInventoryLedgerSummaryTitle", LibFury.FONT_26_THICK, "TEXT" },
+    { "FurysInventoryLedgerSummaryFindBgEdit", LibFury.FONT_18, nil },
+    { "FurysInventoryLedgerSummarySub", LibFury.FONT_18, "SUB" },
 }
 local ROW_LOOK = {
     FurysInventoryLedgerBrowserRow = {
-        { "Count", "$(ANTIQUE_FONT)|18|soft-shadow-thin", "TEXT" },
-        { "Worth", "$(ANTIQUE_FONT)|18|soft-shadow-thin", "TEXT" },
-        { "Name", "$(ANTIQUE_FONT)|17|soft-shadow-thin", nil },
-        { "Where", "$(ANTIQUE_FONT)|14|soft-shadow-thin", "MUTED" },
+        { "Count", LibFury.FONT_18, "TEXT" },
+        { "Worth", LibFury.FONT_18, "TEXT" },
+        { "Name", LibFury.FONT_17, nil },
+        { "Where", LibFury.FONT_14, "MUTED" },
     },
 }
-local function Look(control, font, color)
-    if not control then return end
-    local T = A.Theme
-    if font then control:SetFont(T.Font(font)) end
-    if color then control:SetColor(T[color]:UnpackRGBA()) end
-end
--- A row made from an XML template: call once when the row is made.
-function A.ThemeRow(row, template)
-    if not A.Theme.ESO or row.furyThemed then return end
-    row.furyThemed = true
-    for _, s in ipairs(ROW_LOOK[template] or {}) do Look(row:GetNamedChild(s[1]), s[2], s[3]) end
-end
-EVENT_MANAGER:RegisterForEvent("FurysInventoryLedgerTheme", EVENT_ADD_ON_LOADED, function(_, name)
-    if name ~= "FurysInventoryLedger" then return end
-    EVENT_MANAGER:UnregisterForEvent("FurysInventoryLedgerTheme", EVENT_ADD_ON_LOADED)
-    if not A.Theme.ESO then return end
-    for _, s in ipairs(XML_LOOK) do Look(_G[s[1]], s[2], s[3]) end
-end)
+-- 2026.12.21: LibFury does the ESO-theme restyle of the XML controls listed above.
+A.ThemeRow = A.Theme.ThemeXml("FurysInventoryLedger", XML_LOOK, ROW_LOOK)

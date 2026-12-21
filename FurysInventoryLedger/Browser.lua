@@ -261,7 +261,7 @@ local function PaintPicker(name)
     local room = def.width or button:GetWidth()
     local names = PickedNames(name)
     if #names > 1 and room > 0 and button:GetLabelControl():GetTextWidth() + 16 > room then
-        button:SetText(string.format(GetString(FURYSINVENTORYLEDGER_PICKED), #names) .. T.ARROW)
+        button:SetText(string.format(GetString(LIBFURY_PICKED), #names) .. T.ARROW)
     end
     if def.width then button:SetWidth(def.width) end
 end
@@ -318,7 +318,7 @@ local PLACE_CHOICES = {
     { name = GetString(FURYSINVENTORYLEDGER_FURNITURE_VAULT), value = "vault" },
     { name = GetString(FURYSINVENTORYLEDGER_PLACED_IN_HOUSES), value = "placed" },
 }
-local GUILD_CHOICE = { name = GetString(FURYSINVENTORYLEDGER_GUILD_BANKS), value = "guildbank" }   -- 2026.12.08.14, with Read guild banks on
+local GUILD_CHOICE = { name = GetString(LIBFURY_W_GUILD_BANKS), value = "guildbank" }   -- 2026.12.08.14, with Read guild banks on
 local placeWithGuild                                                  -- what the Place picker was filled with
 
 local function FillPlaces()
@@ -421,13 +421,13 @@ local function MakeTypeButtons()
         b.light = light
         b:SetHandler("OnClicked", function() OnTypeClicked(cat) end)
         local name = GetString("SI_ITEMTYPEDISPLAYCATEGORY", cat)
-        T.Tip(b, cat == ITEM_TYPE_DISPLAY_CATEGORY_ALL and (GetString(FURYSINVENTORYLEDGER_ALL_TYPES)) or
+        T.Tip(b, cat == ITEM_TYPE_DISPLAY_CATEGORY_ALL and (GetString(LIBFURY_W_ALL_TYPES)) or
             { title = name, text = zo_strformat(GetString(FURYSINVENTORYLEDGER_CLICK_SHOW_ONLY_TYPE), name) })
         typeButtons[cat] = b
         prev = b
     end
     local hint = WINDOW_MANAGER:CreateControl(holder:GetName() .. "Hint", holder, CT_LABEL)
-    hint:SetFont(FIL.Theme.Font("$(ANTIQUE_FONT)|14|soft-shadow-thin"))
+    hint:SetFont(FIL.Theme.Font(LibFury.FONT_14))
     T.Paint(hint, T.MUTED)
     hint:SetAnchor(LEFT, prev, RIGHT, 10, 0)
     hint:SetText(GetString(FURYSINVENTORYLEDGER_CLICK_ONE_TYPE_CTRL_CLICK_ADD))
@@ -711,7 +711,7 @@ local function PaintSortHeads()
     local nameB, countB = win:GetNamedChild("SortName"), win:GetNamedChild("SortCount")
     -- 2026.12.11.01: the arrow every Fury list uses (down = Z to A, or most first)
     nameB:SetText(T.HeadText(GetString(SI_ADDON_MANAGER_NAME), sortKey == "name", not sortUp))
-    countB:SetText(T.HeadText(GetString(FURYSINVENTORYLEDGER_COUNT), sortKey == "count", sortUp))
+    countB:SetText(T.HeadText(GetString(LIBFURY_W_COUNT), sortKey == "count", sortUp))
     nameB:SetNormalFontColor((sortKey == "name" and T.VIOLET or T.BLUE):UnpackRGBA())
     countB:SetNormalFontColor((sortKey == "count" and T.VIOLET or T.BLUE):UnpackRGBA())
     nameB:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
