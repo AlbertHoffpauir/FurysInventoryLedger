@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.21.04"
+FIL.version = "2026.12.21.05"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -355,6 +355,36 @@ local function StoreGuildBank(guildId, c)
     FIL.dataRev = FIL.dataRev + 1
     -- 2026.12.12.01: the inventory window follows in steps, not in this same frame
     if FIL.QueueBrowserRefresh then FIL.QueueBrowserRefresh() end
+end
+
+-- 2026.12.21.05 (Albert): guild banks of guilds you left are kept for a number of days (slider,
+-- 30 recommended), then removed so old banks never slow the addon. The first login a guild is
+-- missing marks the bank with the time; a guild that shows up again clears the mark. Only this
+-- account's banks (other accounts' guilds can't be checked from here). To keep one, the copy
+-- window lists each saved guild bank.
+local LEFT_GUILD_DAYS = 30
+function FIL.LeftGuildDays() return SV.settings.leftGuildDays or LEFT_GUILD_DAYS end
+local function PruneLeftGuilds()
+    if not acct.guild or next(acct.guild) == nil then return end
+    local member = {}
+    for i = 1, GetNumGuilds() do member[GetGuildId(i)] = true end
+    local now, keep = GetTimeStamp(), FIL.LeftGuildDays() * 86400
+    local removed = false
+    for guildId, c in pairs(acct.guild) do
+        if member[guildId] then
+            c.leftAt = nil
+        elseif not c.leftAt then
+            c.leftAt = now
+        elseif now - c.leftAt >= keep then
+            Drop(c)
+            acct.guild[guildId] = nil
+            removed = true
+        end
+    end
+    if removed then
+        FIL.dataRev = FIL.dataRev + 1
+        if FIL.QueueBrowserRefresh then FIL.QueueBrowserRefresh() end
+    end
 end
 
 local function ScanGuildBank()
@@ -900,6 +930,8 @@ local function OnPlayerActivated()
         zo_callLater(FIL.WarmBrowser, WARM_DELAY_MS + 5000)
         -- 2026.12.08.22: the item tooltip line's index is made ahead too (only with that line on)
         zo_callLater(FIL.WarmOwned, WARM_DELAY_MS + 10000)
+        -- 2026.12.21.05: old guild banks, once per login, well after the login reading
+        zo_callLater(function() PruneLeftGuilds() end, WARM_DELAY_MS + 15000)
         -- 1.6.2: one line on a new install, like every Fury addon.
         if FIL.newInstall then
             FIL.Theme.Welcome(SV, "welcomeShown", GetString(FURYSINVENTORYLEDGER_WELCOME_TYPE_FLEDGER_FOR_THE_SUMMARY))
@@ -1202,10 +1234,22 @@ local function FromChoices()
     for _, loc in ipairs({ "Bank", "Craft Bag", "House Storage", "Furniture Vault", "Placed in House" }) do
         list[#list + 1] = { name = FIL.PlaceText(loc), col = 3, value = loc }
     end
+    -- 2026.12.21.05: each saved guild bank on its own (they are never part of the other lists),
+    -- so a bank of a guild you left can be copied before it is removed.
+    local banks = {}
+    for guildId, c in pairs(acct.guild or {}) do
+        banks[#banks + 1] = { name = string.format(GetString(FURYSINVENTORYLEDGER_GUILD_BANK_NAMED), c.container), guild = guildId }
+    end
+    table.sort(banks, function(a, b) return a.name < b.name end)
+    for _, entry in ipairs(banks) do list[#list + 1] = entry end
     return list
 end
 
 local function RowsFrom(choice)
+    if choice and choice.guild then
+        local c = acct.guild and acct.guild[choice.guild]
+        return c and ContainerRows(FIL.accountKey, c).rows or {}
+    end
     if not choice or not choice.col then return allRows end
     local key, out = FIL.accountKey, {}
     for _, r in ipairs(allRows) do
@@ -1455,6 +1499,11 @@ local function BuildSettings()
           tooltip = GetString(FURYSINVENTORYLEDGER_ADDS_GUILD_BANKS_TO_THE_WINDOW),
           getFunc = function() return SV.settings.guildBanks end,
           setFunc = function(value) FIL.SetGuildBanks(value) end },
+        { type = "slider", name = GetString(FURYSINVENTORYLEDGER_KEEP_LEFT_GUILD_BANKS),
+          tooltip = GetString(FURYSINVENTORYLEDGER_KEEP_LEFT_GUILD_BANKS_TIP),
+          min = 1, max = 90, step = 1, default = LEFT_GUILD_DAYS,
+          getFunc = function() return FIL.LeftGuildDays() end,
+          setFunc = function(value) SV.settings.leftGuildDays = value end },
         { type = "button", name = GetString(LIBFURY_W_OPEN_THE_WINDOW),
           tooltip = GetString(FURYSINVENTORYLEDGER_OPENS_THE_WINDOW_ON_ITS_OWN),
           func = function() FIL.ToggleBrowser() end },

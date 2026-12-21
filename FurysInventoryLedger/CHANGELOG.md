@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.21.05
+- **Guild banks of guilds you left** are kept for a number of days, then removed so old banks never slow the addon down. New slider in Inventory Ledger settings > Inventory window: "Days to keep banks of guilds you left" (1 to 90, 30 recommended). The days count from the first login after you left; join again and the bank stays.
+- The copy window's List picker now has each saved guild bank, so you can copy one before it is removed.
+
 ## 2026.12.21.04
 - **Start here guide rebuilt.** Ten short steps in plain words, one subject each: open the summary first, then fill the list from its Still to read list, Find, the "You own" line on tooltips, reading the summary (and what starts tomorrow), the inventory window, market value and the copy window (with its own button). Guild banks, the Worth column and the full Excel file are now one pointer line each. The last step lists what is on and what is off, by the names on the switches.
 - The market value step no longer names another author's addon; with no price addon turned on it says so and shows no controls. The Command Center slider left the "Fill the list" step.
