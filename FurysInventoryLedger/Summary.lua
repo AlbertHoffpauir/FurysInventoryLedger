@@ -87,6 +87,24 @@ local function ByQtyDesc(a, b)
     return a.name < b.name
 end
 
+-- 2026.12.21.03 (ESO Profiler: sorting every item you own to show the top ones took most of a
+-- redraw): the first `count` values in `less` order, without sorting the whole table.
+local function TopValues(tbl, less, count)
+    local top = {}
+    for _, v in pairs(tbl) do
+        if #top < count or less(v, top[#top]) then
+            local i = #top + 1
+            while i > 1 and less(v, top[i - 1]) do
+                top[i] = top[i - 1]
+                i = i - 1
+            end
+            top[i] = v
+            if #top > count then top[#top] = nil end
+        end
+    end
+    return top
+end
+
 function FIL.SummaryAggregate()
     local acct     = FIL.GetAccount()
     local OWN      = FIL.ACCOUNT_OWNER
@@ -850,8 +868,7 @@ local function Draw()
 
     -- Most owned
     local itemRows = {}
-    for i, e in ipairs(SortedValues(r.byItem, ByQtyDesc)) do
-        if i > TOP_ITEMS then break end
+    for _, e in ipairs(TopValues(r.byItem, ByQtyDesc, TOP_ITEMS)) do
         local places = {}
         for _, name in ipairs(LOCATION_ORDER) do
             if e.places[name] then places[#places + 1] = FIL.PlaceText(name) end
