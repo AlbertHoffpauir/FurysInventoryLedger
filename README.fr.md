@@ -1,6 +1,8 @@
-![Fury's Inventory Ledger](docs/images/banner.png)
+![Fury's Inventory Toolset](docs/images/banner.png)
 
-# Fury's Inventory Ledger
+# Fury's Inventory Toolset
+
+Anciennement Fury's Inventory Ledger. Son dossier dans AddOns s'appelle toujours `FurysInventoryLedger`.
 
 [English](README.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
@@ -12,7 +14,7 @@
 **Chaque objet que vous possédez, dans une seule liste.**
 <!-- /md-only -->
 
-Vous vous êtes déjà demandé où est passé un objet, ou combien vous en avez vraiment ? Le registre garde une liste de chaque objet que vous possédez : sur chaque personnage, en banque, dans le sac d'artisanat, dans le stockage de vos maisons, dans le Garde-meubles, et les meubles placés dans vos maisons. Il garde aussi votre or et toutes les autres sortes de monnaie. Consultez tout sur une seule page de résumé, retrouvez n'importe quel objet en quelques secondes, ou emportez la liste dans Excel.
+Vous vous êtes déjà demandé où est passé un objet, ou combien vous en avez vraiment ? L'addon garde une liste de chaque objet que vous possédez : sur chaque personnage, en banque, dans le sac d'artisanat, dans le stockage de vos maisons, dans le Garde-meubles, et les meubles placés dans vos maisons. Il garde aussi votre or et toutes les autres sortes de monnaie. Consultez tout sur une seule page de résumé, retrouvez n'importe quel objet en quelques secondes, ou emportez la liste dans Excel.
 
 ## Ce qu'il vous faut
 
@@ -48,7 +50,7 @@ Commencer ici est une courte visite qui vous fait découvrir l'addon étape par 
 
 Les dix étapes :
 
-1. **Bienvenue** : ce que fait le registre.
+1. **Bienvenue** : ce que fait l'addon.
 2. **Ouvrir le résumé** : `/fledger`, le bouton ou une touche.
 3. **Remplir la liste** : la liste Reste à lire du résumé vous dit ce qui manque.
 4. **Retrouver tout ce que vous possédez** : la case Recherche et `/fledger find`.
@@ -63,7 +65,7 @@ Les dix étapes :
 
 - **Résumé :** tapez `/fledger` et appuyez sur Entrée.
 - **Fenêtre d'inventaire :** tapez `/fledger window`, ou activez-la à côté du sac ou de la banque (voir plus bas).
-- **Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Inventory Ledger**, vous pouvez définir une touche pour ouvrir ou fermer le résumé, la fenêtre de copie et la fenêtre d'inventaire. Aucune n'a de touche au départ.
+- **Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Inventory Toolset**, vous pouvez définir une touche pour ouvrir ou fermer le résumé, la fenêtre de copie et la fenêtre d'inventaire. Aucune n'a de touche au départ.
 
 ## Ce qu'il liste
 
@@ -104,13 +106,13 @@ Les nombres verts ont augmenté. Les nombres roses ont baissé. L'or s'affiche e
 
 ## Infobulles d'objet
 
-Activez **Afficher ce que je possède dans les infobulles d'objet** (réglages d'Inventory Ledger > Infobulles d'inventaire, ou dans le guide Commencer ici). Puis posez la souris sur n'importe quel objet. Vous verrez une ligne comme « Vous en possédez 412 : Banque 200, Sac d'artisanat 212 ». Elle compte chaque personnage et chaque compte que l'addon a lus.
+Activez **Afficher ce que je possède dans les infobulles d'objet** (réglages d'Inventory Toolset > Infobulles d'inventaire, ou dans le guide Commencer ici). Puis posez la souris sur n'importe quel objet. Vous verrez une ligne comme « Vous en possédez 412 : Banque 200, Sac d'artisanat 212 ». Elle compte chaque personnage et chaque compte que l'addon a lus.
 
 Activez aussi **Une ligne par lieu**, et chaque lieu a sa propre ligne avec une petite icône (sac, porté, banque, sac d'artisanat, maison) et son compte. Jusqu'à 10 lieux.
 
 ## La fenêtre d'inventaire
 
-Une liste de chaque objet que vous possédez sur chaque compte, avec des filtres. Elle peut se placer à côté du sac, de la banque, de la banque de guilde et du stockage de maison. Chacun est désactivé au départ : activez-les dans les réglages d'Inventory Ledger > Fenêtre d'inventaire. Ou ouvrez-la seule avec `/fledger window` ou une touche.
+Une liste de chaque objet que vous possédez sur chaque compte, avec des filtres. Elle peut se placer à côté du sac, de la banque, de la banque de guilde et du stockage de maison. Chacun est désactivé au départ : activez-les dans les réglages d'Inventory Toolset > Fenêtre d'inventaire. Ou ouvrez-la seule avec `/fledger window` ou une touche.
 
 Mode d'emploi :
 
@@ -126,11 +128,11 @@ En plus :
 - Posez la souris sur la pièce, ou cliquez dessus, pour voir chaque sorte de monnaie sur tous les comptes et l'or par compte. Posez-la sur le sac pour la place dans le sac et la banque.
 - Faites glisser le titre pour déplacer la fenêtre. Faites glisser un bord ou un coin pour la redimensionner. À côté du sac et seule, elle retient chaque fois sa propre position. **Réinitialiser position et taille** dans les réglages la remet en place.
 
-**Banques de guilde (facultatif) :** activez réglages d'Inventory Ledger > Fenêtre d'inventaire > **Lire les banques de guilde**. Puis ouvrez une fois la banque de chaque guilde. Les banques de guilde apparaissent dans la liste Lieu. Elles sont tenues à part de ce que vous possédez : les infobulles d'objet listent chaque banque de guilde sur sa propre ligne, et le résumé, la Recherche et le fichier Excel les laissent de côté.
+**Banques de guilde (facultatif) :** activez réglages d'Inventory Toolset > Fenêtre d'inventaire > **Lire les banques de guilde**. Puis ouvrez une fois la banque de chaque guilde. Les banques de guilde apparaissent dans la liste Lieu. Elles sont tenues à part de ce que vous possédez : les infobulles d'objet listent chaque banque de guilde sur sa propre ligne, et le résumé, la Recherche et le fichier Excel les laissent de côté.
 
 ## Valeur de marché (facultatif)
 
-Ce que vos objets rapporteraient en les vendant à d'autres joueurs. Activez-la dans les réglages d'Inventory Ledger > Valeur de marché, et choisissez d'où viennent les prix sous **Source des prix**. Seuls les addons de prix que vous avez activés sont listés.
+Ce que vos objets rapporteraient en les vendant à d'autres joueurs. Activez-la dans les réglages d'Inventory Toolset > Valeur de marché, et choisissez d'où viennent les prix sous **Source des prix**. Seuls les addons de prix que vous avez activés sont listés.
 
 - **Résumé :** une tuile Valeur de marché à côté de Valeur marchand, et une colonne Valeur de marché dans Où ça se trouve, Par type d'objet et Par qualité. La ligne du sac d'artisanat vous dit combien valent vos matériaux d'artisanat.
 - **Fenêtre d'inventaire :** une colonne Valeur que vous pouvez trier, et la valeur totale de ce que les filtres montrent. Un second interrupteur dans le même cadre masque la colonne.
@@ -164,7 +166,7 @@ Les fichiers .cmd et .ps1 sont du texte simple. Vous pouvez les ouvrir dans le B
 
 ## Réglages
 
-Ouvrez-les avec l'engrenage du résumé ou de la fenêtre de copie, ou Réglages > Extensions > Fury's Inventory Ledger, ou `/fledger settings`. Chaque fonction a son propre cadre. Cliquez sur un cadre pour l'ouvrir.
+Ouvrez-les avec l'engrenage du résumé ou de la fenêtre de copie, ou Réglages > Extensions > Fury's Inventory Toolset, ou `/fledger settings`. Chaque fonction a son propre cadre. Cliquez sur un cadre pour l'ouvrir.
 
 - **Fenêtre de copie :** tabulation ou virgule entre les colonnes, et un bouton pour l'ouvrir.
 - **Infobulles d'inventaire :** la ligne « Vous en possédez », et une ligne par lieu.
@@ -180,9 +182,9 @@ Ouvrez-les avec l'engrenage du résumé ou de la fenêtre de copie, ou Réglages
 
 Les anciens noms (`/ledger`, `/ledgersettings`) fonctionnent toujours.
 
-- `/fledger` ouvrir le résumé
+- `/fledger`, `/finv` ouvrir le résumé
 - `/fledger start` le guide Commencer ici
-- `/fledger guide` comment fonctionne le registre, sur une seule page
+- `/fledger guide` comment fonctionne l'addon, sur une seule page
 - `/fledger window` la fenêtre d'inventaire (aussi `/fledger inv`)
 - `/fledger find <words>` où se trouve un objet ou un ensemble, sur chaque personnage et chaque compte
 - `/fledger copy` la fenêtre de copie
@@ -196,7 +198,7 @@ Les anciens noms (`/ledger`, `/ledgersettings`) fonctionnent toujours.
 
 ## Questions
 
-**Il manque un objet.** Regardez **Reste à lire** dans le résumé. Le registre ne peut lister que les lieux qu'il a vus. Connectez-vous sur ce personnage, ou ouvrez une fois ce coffre.
+**Il manque un objet.** Regardez **Reste à lire** dans le résumé. L'addon ne peut lister que les lieux qu'il a vus. Connectez-vous sur ce personnage, ou ouvrez une fois ce coffre.
 
 **J'ai supprimé un personnage, mais il est toujours listé.** Tapez `/fledger forget` suivi de son nom.
 
@@ -208,7 +210,7 @@ Les anciens noms (`/ledger`, `/ledgersettings`) fonctionnent toujours.
 
 ## Facultatif : Fury's Command Center
 
-Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installé, cet addon ajoute des tuiles à la bande du Command Center et une carte à sa fenêtre : peu de place dans le sac ou la banque, matériaux en baisse, or sur tous les personnages, et mises en vente en boutique de guilde bientôt finies. Réglez-les dans les réglages d'Inventory Ledger > Tuiles du Command Center : à partir de combien d'emplacements libres la place est jugée faible, et quels matériaux garder en stock.
+Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installé, cet addon ajoute des tuiles à la bande du Command Center et une carte à sa fenêtre : peu de place dans le sac ou la banque, matériaux en baisse, or sur tous les personnages, et mises en vente en boutique de guilde bientôt finies. Réglez-les dans les réglages d'Inventory Toolset > Tuiles du Command Center : à partir de combien d'emplacements libres la place est jugée faible, et quels matériaux garder en stock.
 
 ## Données enregistrées
 

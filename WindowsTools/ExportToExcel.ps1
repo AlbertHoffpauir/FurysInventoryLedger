@@ -1,6 +1,6 @@
-# Fury's Inventory Ledger - exporter
+# Fury's Inventory Toolset - exporter
 # Reads the addon's SavedVariables and writes a CSV that opens straight into Excel.
-# In game first: Settings > Addons > Fury's Inventory Ledger > Prepare the Excel file (or /ledger export).
+# In game first: Settings > Addons > Fury's Inventory Toolset > Prepare the Excel file (or /ledger export).
 # ESO only writes SavedVariables when the interface reloads or you log out.
 
 param(
@@ -42,7 +42,7 @@ foreach ($m in [regex]::Matches($text, '"FIL\|((?:[^"\\]|\\.)*)"')) {
 
 if ($rows.Count -le 1) {
     Write-Host "The saved file has no Excel list yet." -ForegroundColor Yellow
-    Write-Host "In game, open Settings > Addons > Fury's Inventory Ledger and click 'Prepare the Excel file'"
+    Write-Host "In game, open Settings > Addons > Fury's Inventory Toolset and click 'Prepare the Excel file'"
     Write-Host "(or type /ledger export). Let it reload the interface, then run this again."
     exit 1
 }

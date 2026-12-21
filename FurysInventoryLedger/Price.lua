@@ -1,4 +1,4 @@
--- Fury's Inventory Ledger - market value (2026.12.16.01)
+-- Fury's Inventory Toolset - market value (2026.12.16.01)
 -- What your items would sell for to other players, for the Summary and the inventory window.
 -- Prices come from a price addon the player already has: with LibPrice, from Tamriel Trade
 -- Centre, Master Merchant or Arkadius' Trade Tools (the one picked in settings); without

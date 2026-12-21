@@ -1,4 +1,4 @@
--- Fury's Inventory Ledger - summary page
+-- Fury's Inventory Toolset - summary page
 -- Totals by location, item type and quality, currency running totals with day-over-day and
 -- week-over-week changes, most-owned items and a line per character.
 

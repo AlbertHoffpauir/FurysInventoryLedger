@@ -1,6 +1,8 @@
-![Fury's Inventory Ledger](docs/images/banner.png)
+![Fury's Inventory Toolset](docs/images/banner.png)
 
-# Fury's Inventory Ledger
+# Fury's Inventory Toolset
+
+Früher Fury's Inventory Ledger. Der Ordner in AddOns heißt weiterhin `FurysInventoryLedger`.
 
 [English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
@@ -12,7 +14,7 @@
 **Jeder Gegenstand, den du besitzt, in einer Liste.**
 <!-- /md-only -->
 
-Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele du von etwas wirklich hast? Das Ledger führt eine Liste von jedem Gegenstand, den du besitzt: auf jedem Charakter, in der Bank, im Handwerksbeutel, in deinem Hauslager, im Einrichtungsspeicher und bei den Möbeln, die in deinen Häusern platziert sind. Es merkt sich auch dein Gold und jede andere Art von Geld. Sieh dir alles auf einer Übersichtsseite an, finde jeden Gegenstand in Sekunden, oder nimm die Liste mit nach Excel.
+Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele du von etwas wirklich hast? Das Addon führt eine Liste von jedem Gegenstand, den du besitzt: auf jedem Charakter, in der Bank, im Handwerksbeutel, in deinem Hauslager, im Einrichtungsspeicher und bei den Möbeln, die in deinen Häusern platziert sind. Es merkt sich auch dein Gold und jede andere Art von Geld. Sieh dir alles auf einer Übersichtsseite an, finde jeden Gegenstand in Sekunden, oder nimm die Liste mit nach Excel.
 
 ## Was du brauchst
 
@@ -48,7 +50,7 @@ Hier starten ist eine kurze Tour, die dich Schritt für Schritt durch das Addon 
 
 Die zehn Schritte:
 
-1. **Willkommen**: was Inventory Ledger tut.
+1. **Willkommen**: was Inventory Toolset tut.
 2. **Zusammenfassung**: `/fledger`, der Knopf oder eine Taste.
 3. **Die Liste füllen**: die Liste Noch einzulesen in der Zusammenfassung sagt dir, was fehlt.
 4. **Finde alles, was du besitzt**: das Suchfeld und `/fledger find`.
@@ -63,7 +65,7 @@ Die zehn Schritte:
 
 - **Zusammenfassung:** gib `/fledger` ein und drücke Enter.
 - **Inventarfenster:** gib `/fledger window` ein, oder schalte es neben dem Inventar oder der Bank ein (siehe unten).
-- **Tasten:** drücke Esc, klicke **Steuerung**, dann **Fury's Addons**. Unter **Fury's Inventory Ledger** kannst du eine Taste festlegen, um die Zusammenfassung, das Kopierfenster und das Inventarfenster zu öffnen oder zu schließen. Am Anfang ist keinem davon eine Taste zugewiesen.
+- **Tasten:** drücke Esc, klicke **Steuerung**, dann **Fury's Addons**. Unter **Fury's Inventory Toolset** kannst du eine Taste festlegen, um die Zusammenfassung, das Kopierfenster und das Inventarfenster zu öffnen oder zu schließen. Am Anfang ist keinem davon eine Taste zugewiesen.
 
 ## Was es auflistet
 
@@ -104,13 +106,13 @@ Grüne Zahlen sind gestiegen. Rosa Zahlen sind gesunken. Gold wird in Gold mit d
 
 ## Gegenstands-Tooltips
 
-Schalte **Meinen Besitz in Gegenstands-Tooltips zeigen** ein (Inventory Ledger-Einstellungen > Inventar-Tooltips, oder in der Anleitung Hier starten). Fahre dann mit der Maus über einen beliebigen Gegenstand. Du siehst eine Zeile wie „Du besitzt 412: Bank 200, Handwerksbeutel 212“. Sie zählt jeden Charakter und Account, den das Addon eingelesen hat.
+Schalte **Meinen Besitz in Gegenstands-Tooltips zeigen** ein (Inventory Toolset-Einstellungen > Inventar-Tooltips, oder in der Anleitung Hier starten). Fahre dann mit der Maus über einen beliebigen Gegenstand. Du siehst eine Zeile wie „Du besitzt 412: Bank 200, Handwerksbeutel 212“. Sie zählt jeden Charakter und Account, den das Addon eingelesen hat.
 
 Schalte auch **Eine Zeile pro Ort** ein, dann bekommt jeder Ort eine eigene Zeile mit einem kleinen Symbol (Inventar, getragen, Bank, Handwerksbeutel, Haus) und seinem Account. Bis zu 10 Orte.
 
 ## Das Inventarfenster
 
-Eine Liste von jedem Gegenstand, den du auf jedem Account besitzt, mit Filtern. Es kann neben dem Inventar, der Bank, der Gildenbank und dem Hauslager stehen. Jedes davon ist am Anfang aus: Schalte sie unter Inventory Ledger-Einstellungen > Inventarfenster ein. Oder öffne es einzeln mit `/fledger window` oder einer Taste.
+Eine Liste von jedem Gegenstand, den du auf jedem Account besitzt, mit Filtern. Es kann neben dem Inventar, der Bank, der Gildenbank und dem Hauslager stehen. Jedes davon ist am Anfang aus: Schalte sie unter Inventory Toolset-Einstellungen > Inventarfenster ein. Oder öffne es einzeln mit `/fledger window` oder einer Taste.
 
 So nutzt du es:
 
@@ -126,11 +128,11 @@ Mehr:
 - Fahre mit der Maus über die Münze oder klicke sie, um jede Art von Geld auf allen Accounts und Gold pro Account zu sehen. Fahre über das Inventar für Inventar- und Bankplatz.
 - Ziehe den Titel, um das Fenster zu verschieben. Ziehe einen Rand oder eine Ecke, um die Größe zu ändern. Neben dem Inventar und einzeln merkt sich jedes seine eigene Stelle. **Position und Größe zurücksetzen** in den Einstellungen stellt es zurück.
 
-**Gildenbanken (optional):** Schalte Inventory Ledger-Einstellungen > Inventarfenster > **Gildenbanken einlesen** ein. Öffne dann die Bank jeder Gilde einmal. Gildenbanken erscheinen in der Liste Ort. Sie werden getrennt von deinem Besitz gehalten: Gegenstands-Tooltips führen jede Gildenbank in einer eigenen Zeile auf, und die Zusammenfassung, das Suchfeld und die Excel-Datei lassen sie weg.
+**Gildenbanken (optional):** Schalte Inventory Toolset-Einstellungen > Inventarfenster > **Gildenbanken einlesen** ein. Öffne dann die Bank jeder Gilde einmal. Gildenbanken erscheinen in der Liste Ort. Sie werden getrennt von deinem Besitz gehalten: Gegenstands-Tooltips führen jede Gildenbank in einer eigenen Zeile auf, und die Zusammenfassung, das Suchfeld und die Excel-Datei lassen sie weg.
 
 ## Marktwert (optional)
 
-Was deine Gegenstände bei anderen Spielern bringen würden. Schalte es unter Inventory Ledger-Einstellungen > Marktwert ein, und wähle unter **Preise von**, woher die Preise kommen. Nur die Preis-Addons, die du eingeschaltet hast, werden aufgeführt.
+Was deine Gegenstände bei anderen Spielern bringen würden. Schalte es unter Inventory Toolset-Einstellungen > Marktwert ein, und wähle unter **Preise von**, woher die Preise kommen. Nur die Preis-Addons, die du eingeschaltet hast, werden aufgeführt.
 
 - **Zusammenfassung:** eine Kachel Marktwert neben Händlerwert, und eine Spalte Marktwert in Wo es ist, Nach Gegenstandsart und Nach Qualität. Die Zeile Handwerksbeutel sagt dir, was deine Handwerksmaterialien wert sind.
 - **Inventarfenster:** eine Spalte Wert, nach der du sortieren kannst, und der Gesamtwert dessen, was die Filter zeigen. Ein zweiter Schalter im selben Feld blendet die Spalte aus.
@@ -164,7 +166,7 @@ Die .cmd- und .ps1-Dateien sind reiner Text. Du kannst sie im Editor öffnen, um
 
 ## Einstellungen
 
-Öffne sie mit dem Zahnrad in der Zusammenfassung oder im Kopierfenster, unter Einstellungen > Erweiterungen > Fury's Inventory Ledger oder mit `/fledger settings`. Jede Funktion hat ihr eigenes Feld. Klicke auf ein Feld, um es zu öffnen.
+Öffne sie mit dem Zahnrad in der Zusammenfassung oder im Kopierfenster, unter Einstellungen > Erweiterungen > Fury's Inventory Toolset oder mit `/fledger settings`. Jede Funktion hat ihr eigenes Feld. Klicke auf ein Feld, um es zu öffnen.
 
 - **Kopierfenster:** Tab oder Komma zwischen den Spalten, und ein Knopf, um es zu öffnen.
 - **Inventar-Tooltips:** die Zeile „Du besitzt“ und eine Zeile pro Ort.
@@ -180,9 +182,9 @@ Die .cmd- und .ps1-Dateien sind reiner Text. Du kannst sie im Editor öffnen, um
 
 Die alten Namen (`/ledger`, `/ledgersettings`) funktionieren weiterhin.
 
-- `/fledger` die Zusammenfassung öffnen
+- `/fledger`, `/finv` die Zusammenfassung öffnen
 - `/fledger start` die Anleitung Hier starten
-- `/fledger guide` so funktioniert das Ledger, auf einer Seite
+- `/fledger guide` so funktioniert das Addon, auf einer Seite
 - `/fledger window` das Inventarfenster (auch `/fledger inv`)
 - `/fledger find <words>` wo ein Gegenstand oder Set ist, auf jedem Charakter und Account
 - `/fledger copy` das Kopierfenster
@@ -196,7 +198,7 @@ Die alten Namen (`/ledger`, `/ledgersettings`) funktionieren weiterhin.
 
 ## Fragen
 
-**Ein Gegenstand fehlt.** Sieh unter **Noch einzulesen** in der Zusammenfassung nach. Das Ledger kann nur Orte auflisten, die es gesehen hat. Logge dich mit diesem Charakter ein, oder öffne diese Lagertruhe einmal.
+**Ein Gegenstand fehlt.** Sieh unter **Noch einzulesen** in der Zusammenfassung nach. Das Addon kann nur Orte auflisten, die es gesehen hat. Logge dich mit diesem Charakter ein, oder öffne diese Lagertruhe einmal.
 
 **Ich habe einen Charakter gelöscht, aber er wird noch aufgeführt.** Gib `/fledger forget` und seinen Namen ein.
 
@@ -208,7 +210,7 @@ Die alten Namen (`/ledger`, `/ledgersettings`) funktionieren weiterhin.
 
 ## Optional: Fury's Command Center
 
-Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installiert ist, fügt dieses Addon der Command-Center-Leiste Kacheln und seinem Fenster eine Karte hinzu: wenig Platz in Inventar oder Bank, knapp werdende Materialien, Gold auf allen Charakteren und bald endende Angebote im Gildenladen. Stelle sie unter Inventory Ledger-Einstellungen > Command-Center-Kacheln ein: ab wie wenigen freien Plätzen der Platz als knapp gilt, und welche Materialien vorrätig bleiben sollen.
+Wenn [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installiert ist, fügt dieses Addon der Command-Center-Leiste Kacheln und seinem Fenster eine Karte hinzu: wenig Platz in Inventar oder Bank, knapp werdende Materialien, Gold auf allen Charakteren und bald endende Angebote im Gildenladen. Stelle sie unter Inventory Toolset-Einstellungen > Command-Center-Kacheln ein: ab wie wenigen freien Plätzen der Platz als knapp gilt, und welche Materialien vorrätig bleiben sollen.
 
 ## Gespeicherte Daten
 

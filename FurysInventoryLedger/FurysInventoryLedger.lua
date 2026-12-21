@@ -1,4 +1,4 @@
--- Fury's Inventory Ledger
+-- Fury's Inventory Toolset
 -- Catalogs every item you own, everywhere, and exports it in an Excel-friendly format.
 -- Author: Furyous
 
@@ -6,8 +6,8 @@ FurysInventoryLedger = FurysInventoryLedger or {}
 local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
-FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.21.09"
+FIL.title   = "Fury's Inventory Toolset"
+FIL.version = "2026.12.21.10"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -319,7 +319,7 @@ end
 
 local function ScanBank() RunAll(BankSteps({})) end
 
--- 2026.12.08.14: guild banks (opt-in, Inventory Ledger settings > Inventory window). Read when you
+-- 2026.12.08.14: guild banks (opt-in, Inventory Toolset settings > Inventory window). Read when you
 -- open one, kept in acct.guild by guild id, apart from what you own: the summary, Find, tooltips
 -- and the Excel file never see them, only the inventory window does. A guild bank is the same for
 -- every member, so a read on one account replaces the copy another account on this server made.
@@ -1150,7 +1150,7 @@ function FIL.PrepareExport()
     local count = SaveExport()
     exportPrepared = true
     -- 1.6.4: the pop-up is the shared one (LibFury), the same in every Fury addon.
-    FIL.Theme.Confirm("Fury's Inventory Ledger", zo_strformat(RELOAD_TEXT, LibFury.Num(count)), GetString(LIBFURY_THEME_RELOAD_NOW), ReloadNow, ReloadLater)
+    FIL.Theme.Confirm("Fury's Inventory Toolset", zo_strformat(RELOAD_TEXT, LibFury.Num(count)), GetString(LIBFURY_THEME_RELOAD_NOW), ReloadNow, ReloadLater)
 end
 
 local function CsvField(s)
@@ -1406,7 +1406,7 @@ function FIL.CreateScene(sceneName, control)
 end
 
 ------------------------------------------------------------------------------
--- Settings page (Settings > Addons > Fury's Inventory Ledger), LibAddonMenu-2.0
+-- Settings page (Settings > Addons > Fury's Inventory Toolset), LibAddonMenu-2.0
 ------------------------------------------------------------------------------
 local settingsPanel
 
@@ -2127,7 +2127,7 @@ local function OnLoaded(_, addonName)
     FIL.HookTooltips()
     FurysInventoryLedgerSummary:GetNamedChild("FindBg"):GetNamedChild("Edit"):SetDefaultText(GetString(FURYSINVENTORYLEDGER_FIND_AN_ITEM_OR_SET))
 
-    FIL.Theme.Slash(Slash, "/furyledger", "/fledger", "/ledger")   -- 2026.12.08.01: /ledger only when it is free
+    FIL.Theme.Slash(Slash, "/furyledger", "/fledger", "/ledger", "/finv")   -- 2026.12.08.01: /ledger only when it is free; 2026.12.21.10: /finv (Inventory Toolset name), also only when free
     BuildSettings()
     FIL.newInstall = newInstall
 end

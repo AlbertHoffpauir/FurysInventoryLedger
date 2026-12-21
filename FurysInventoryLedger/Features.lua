@@ -1,4 +1,4 @@
--- Fury's Inventory Ledger - find, split stacks, sets and the tooltip line
+-- Fury's Inventory Toolset - find, split stacks, sets and the tooltip line
 -- Everything here reads the saved containers through FIL.Items and never changes them.
 
 local FIL = FurysInventoryLedger

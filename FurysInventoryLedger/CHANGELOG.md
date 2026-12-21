@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.21.10
+- **New name: Fury's Inventory Toolset** (was Fury's Inventory Ledger), to match the other Fury toolsets. Only the name you see changed: the folder (FurysInventoryLedger), your saved data, settings and key bindings stay as they were, and Minion keeps updating it as before.
+- `/finv` opens the summary too (only when no other addon uses it). `/fledger` and every other command work as before.
+- All seven languages. Needs LibFury 2026.12.21.27.
+
 ## 2026.12.21.09
 - Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
 

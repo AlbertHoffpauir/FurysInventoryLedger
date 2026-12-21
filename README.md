@@ -1,6 +1,8 @@
-![Fury's Inventory Ledger](docs/images/banner.png)
+![Fury's Inventory Toolset](docs/images/banner.png)
 
-# Fury's Inventory Ledger
+# Fury's Inventory Toolset
+
+Formerly Fury's Inventory Ledger. Its folder in AddOns is still `FurysInventoryLedger`.
 
 **English** | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
@@ -10,7 +12,7 @@
 **Every item you own, in one list.**
 <!-- /md-only -->
 
-Ever wonder where that one item went, or how many of something you really have? The ledger keeps a list of every item you own: on every character, in the bank, the craft bag, your house storage, the Furniture Vault, and the furniture placed in your houses. It also keeps your gold and every other kind of money. Look it all up on one summary page, find any item in seconds, or take the list to Excel.
+Ever wonder where that one item went, or how many of something you really have? The addon keeps a list of every item you own: on every character, in the bank, the craft bag, your house storage, the Furniture Vault, and the furniture placed in your houses. It also keeps your gold and every other kind of money. Look it all up on one summary page, find any item in seconds, or take the list to Excel.
 
 ## What you need
 
@@ -46,7 +48,7 @@ Start here is a short tour that walks you through the addon one step at a time. 
 
 The ten steps:
 
-1. **Welcome**: what the ledger does.
+1. **Welcome**: what the addon does.
 2. **Open the summary**: `/fledger`, the button, or a key.
 3. **Fill the list**: the summary's Still to read list tells you what is missing.
 4. **Find anything you own**: the Find box and `/fledger find`.
@@ -61,7 +63,7 @@ The ten steps:
 
 - **Summary:** type `/fledger` and press Enter.
 - **Inventory window:** type `/fledger window`, or turn it on beside the bag or bank (see below).
-- **Keys:** press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Inventory Ledger** you can set a key to open or close the summary, the copy window and the inventory window. They all start with no key.
+- **Keys:** press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Inventory Toolset** you can set a key to open or close the summary, the copy window and the inventory window. They all start with no key.
 
 ## What it lists
 
@@ -102,13 +104,13 @@ Green numbers went up. Rose numbers went down. Gold shows in gold with the coin 
 
 ## Item tooltips
 
-Turn on **Show what I own on item tooltips** (Inventory Ledger settings > Inventory tooltips, or in the Start here guide). Then rest your mouse on any item. You'll see a line like "You own 412: Bank 200, Craft Bag 212". It counts every character and account the addon has read.
+Turn on **Show what I own on item tooltips** (Inventory Toolset settings > Inventory tooltips, or in the Start here guide). Then rest your mouse on any item. You'll see a line like "You own 412: Bank 200, Craft Bag 212". It counts every character and account the addon has read.
 
 Turn on **One line per place** too, and each place gets its own line with a small icon (bag, worn, bank, craft bag, house) and its account. Up to 10 places.
 
 ## The inventory window
 
-A list of every item you own on every account, with filters. It can sit beside the bag, the bank, the guild bank and house storage. Each starts off: turn them on in Inventory Ledger settings > Inventory window. Or open it on its own with `/fledger window` or a key.
+A list of every item you own on every account, with filters. It can sit beside the bag, the bank, the guild bank and house storage. Each starts off: turn them on in Inventory Toolset settings > Inventory window. Or open it on its own with `/fledger window` or a key.
 
 How to use it:
 
@@ -124,11 +126,11 @@ More:
 - Rest your mouse on the coin, or click it, to see every kind of money on all accounts and gold per account. Rest it on the bag for bag and bank space.
 - Drag the title to move the window. Drag an edge or a corner to resize it. Beside the bag and on its own each remember their own spot. **Reset place and size** in the settings puts it back.
 
-**Guild banks (optional):** turn on Inventory Ledger settings > Inventory window > **Read guild banks**. Then open each guild's bank once. Guild banks show up in the Place list. They are kept apart from what you own: item tooltips list each guild bank on its own line, and the summary, Find and the Excel file leave them out.
+**Guild banks (optional):** turn on Inventory Toolset settings > Inventory window > **Read guild banks**. Then open each guild's bank once. Guild banks show up in the Place list. They are kept apart from what you own: item tooltips list each guild bank on its own line, and the summary, Find and the Excel file leave them out.
 
 ## Market value (optional)
 
-What your items would sell for to other players. Turn it on in Inventory Ledger settings > Market value, and pick where the prices come from under **Prices from**. Only the price addons you have turned on are listed.
+What your items would sell for to other players. Turn it on in Inventory Toolset settings > Market value, and pick where the prices come from under **Prices from**. Only the price addons you have turned on are listed.
 
 - **Summary:** a Market value tile next to Vendor value, and a Market value column in Where it is, By item type and By quality. The craft bag row tells you what your crafting materials are worth.
 - **Inventory window:** a Worth column you can sort by, and the total worth of what the filters show. A second switch in the same box hides the column.
@@ -162,7 +164,7 @@ The .cmd and .ps1 files are plain text. You can open them in Notepad to see what
 
 ## Settings
 
-Open them with the gear on the summary or the copy window, or Settings > Addons > Fury's Inventory Ledger, or `/fledger settings`. Each feature has its own box. Click a box to open it.
+Open them with the gear on the summary or the copy window, or Settings > Addons > Fury's Inventory Toolset, or `/fledger settings`. Each feature has its own box. Click a box to open it.
 
 - **Copy window:** tab or comma between columns, and a button to open it.
 - **Inventory tooltips:** the "You own" line, and one line per place.
@@ -178,9 +180,9 @@ Open them with the gear on the summary or the copy window, or Settings > Addons 
 
 The old names (`/ledger`, `/ledgersettings`) still work.
 
-- `/fledger` open the summary
+- `/fledger`, `/finv` open the summary
 - `/fledger start` the Start here guide
-- `/fledger guide` how the ledger works, on one page
+- `/fledger guide` how the addon works, on one page
 - `/fledger window` the inventory window (also `/fledger inv`)
 - `/fledger find <words>` where an item or set is, on every character and account
 - `/fledger copy` the copy window
@@ -194,7 +196,7 @@ The old names (`/ledger`, `/ledgersettings`) still work.
 
 ## Questions
 
-**An item is missing.** Check **Still to read** on the summary. The ledger can only list places it has seen. Log in on that character, or open that coffer once.
+**An item is missing.** Check **Still to read** on the summary. The addon can only list places it has seen. Log in on that character, or open that coffer once.
 
 **I deleted a character, but it's still listed.** Type `/fledger forget` and its name.
 
@@ -206,7 +208,7 @@ The old names (`/ledger`, `/ledgersettings`) still work.
 
 ## Optional: Fury's Command Center
 
-With [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installed, this addon adds tiles to the Command Center strip and a card to its window: bag or bank space low, materials running low, gold on all characters, and guild store listings ending soon. Set them in Inventory Ledger settings > Command Center tiles: how few free slots counts as low, and which materials to keep stocked.
+With [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installed, this addon adds tiles to the Command Center strip and a card to its window: bag or bank space low, materials running low, gold on all characters, and guild store listings ending soon. Set them in Inventory Toolset settings > Command Center tiles: how few free slots counts as low, and which materials to keep stocked.
 
 ## Saved data
 

@@ -1,6 +1,8 @@
-![Fury's Inventory Ledger](docs/images/banner.png)
+![Fury's Inventory Toolset](docs/images/banner.png)
 
-# Fury's Inventory Ledger
+# Fury's Inventory Toolset
+
+Antes Fury's Inventory Ledger. Su carpeta en AddOns sigue siendo `FurysInventoryLedger`.
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español** | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
@@ -12,7 +14,7 @@
 **Cada objeto que tienes, en una sola lista.**
 <!-- /md-only -->
 
-¿Te has preguntado alguna vez dónde acabó aquel objeto, o cuántos tienes de verdad de algo? El registro guarda una lista de cada objeto que tienes: en cada personaje, en el banco, el arcón de artesanía, el almacén de tu casa, la Cámara de mobiliario y los muebles colocados en tus casas. También guarda tu oro y cualquier otro tipo de dinero. Consúltalo todo en una sola página de resumen, encuentra cualquier objeto en segundos o lleva la lista a Excel.
+¿Te has preguntado alguna vez dónde acabó aquel objeto, o cuántos tienes de verdad de algo? El addon guarda una lista de cada objeto que tienes: en cada personaje, en el banco, el arcón de artesanía, el almacén de tu casa, la Cámara de mobiliario y los muebles colocados en tus casas. También guarda tu oro y cualquier otro tipo de dinero. Consúltalo todo en una sola página de resumen, encuentra cualquier objeto en segundos o lleva la lista a Excel.
 
 ## Lo que necesitas
 
@@ -48,7 +50,7 @@ Empieza aquí es un recorrido corto que te enseña el addon paso a paso. Cada pa
 
 Los diez pasos:
 
-1. **Bienvenida**: qué hace el registro.
+1. **Bienvenida**: qué hace el addon.
 2. **Abrir el resumen**: `/fledger`, el botón o una tecla.
 3. **Llena la lista**: la lista Por leer del resumen te dice lo que falta.
 4. **Busca cualquier cosa que tengas**: la casilla Buscar y `/fledger find`.
@@ -63,7 +65,7 @@ Los diez pasos:
 
 - **Resumen:** escribe `/fledger` y pulsa Enter.
 - **Ventana de inventario:** escribe `/fledger window`, o actívala junto a la bolsa o el banco (ver más abajo).
-- **Teclas:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. Bajo **Fury's Inventory Ledger** puedes poner una tecla para abrir o cerrar el resumen, la ventana de copia y la ventana de inventario. Todas empiezan sin tecla.
+- **Teclas:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. Bajo **Fury's Inventory Toolset** puedes poner una tecla para abrir o cerrar el resumen, la ventana de copia y la ventana de inventario. Todas empiezan sin tecla.
 
 ## Qué lista
 
@@ -104,13 +106,13 @@ Los números verdes subieron. Los números en rosa bajaron. El oro se ve en dora
 
 ## Descripciones emergentes de objetos
 
-Activa **Mostrar lo que tengo en las descripciones emergentes** (ajustes de Inventory Ledger > Descripciones emergentes, o en la guía Empieza aquí). Luego deja el ratón sobre cualquier objeto. Verás una línea como «Tienes 412: Banco 200, Arcón de artesanía 212». Cuenta todos los personajes y cuentas que el addon ha leído.
+Activa **Mostrar lo que tengo en las descripciones emergentes** (ajustes de Inventory Toolset > Descripciones emergentes, o en la guía Empieza aquí). Luego deja el ratón sobre cualquier objeto. Verás una línea como «Tienes 412: Banco 200, Arcón de artesanía 212». Cuenta todos los personajes y cuentas que el addon ha leído.
 
 Activa también **Una línea por lugar**, y cada lugar tiene su propia línea con un pequeño icono (bolsa, equipado, banco, arcón de artesanía, casa) y su cuenta. Hasta 10 lugares.
 
 ## La ventana de inventario
 
-Una lista de cada objeto que tienes en todas las cuentas, con filtros. Puede ir junto a la bolsa, el banco, el banco del gremio y el almacén de casa. Cada una empieza apagada: actívalas en ajustes de Inventory Ledger > Ventana de inventario. O ábrela por separado con `/fledger window` o una tecla.
+Una lista de cada objeto que tienes en todas las cuentas, con filtros. Puede ir junto a la bolsa, el banco, el banco del gremio y el almacén de casa. Cada una empieza apagada: actívalas en ajustes de Inventory Toolset > Ventana de inventario. O ábrela por separado con `/fledger window` o una tecla.
 
 Cómo usarla:
 
@@ -126,11 +128,11 @@ Más:
 - Deja el ratón sobre la moneda, o haz clic en ella, para ver cada tipo de dinero en todas las cuentas y el oro por cuenta. Déjalo sobre la bolsa para ver el espacio de bolsa y banco.
 - Arrastra el título para mover la ventana. Arrastra un borde o una esquina para cambiar su tamaño. Junto a la bolsa y por separado, cada una recuerda su propio sitio. **Restablecer posición y tamaño** en los ajustes la devuelve a su sitio.
 
-**Bancos del gremio (opcional):** activa ajustes de Inventory Ledger > Ventana de inventario > **Leer bancos del gremio**. Luego abre una vez el banco de cada gremio. Los bancos del gremio aparecen en la lista Lugar. Se mantienen aparte de lo que tienes: las descripciones emergentes de objetos listan cada banco del gremio en su propia línea, y el resumen, Buscar y el archivo de Excel los dejan fuera.
+**Bancos del gremio (opcional):** activa ajustes de Inventory Toolset > Ventana de inventario > **Leer bancos del gremio**. Luego abre una vez el banco de cada gremio. Los bancos del gremio aparecen en la lista Lugar. Se mantienen aparte de lo que tienes: las descripciones emergentes de objetos listan cada banco del gremio en su propia línea, y el resumen, Buscar y el archivo de Excel los dejan fuera.
 
 ## Valor de mercado (opcional)
 
-Lo que valdrían tus objetos vendidos a otros jugadores. Actívalo en ajustes de Inventory Ledger > Valor de mercado, y elige de dónde salen los precios en **Precios de**. Solo se listan los addons de precios que tienes activados.
+Lo que valdrían tus objetos vendidos a otros jugadores. Actívalo en ajustes de Inventory Toolset > Valor de mercado, y elige de dónde salen los precios en **Precios de**. Solo se listan los addons de precios que tienes activados.
 
 - **Resumen:** una ficha Valor de mercado junto a Valor en tienda, y una columna Valor de mercado en Dónde está, Por tipo de objeto y Por calidad. La fila del arcón de artesanía te dice cuánto valen tus materiales de artesanía.
 - **Ventana de inventario:** una columna Valor por la que puedes ordenar, y el valor total de lo que muestran los filtros. Un segundo interruptor en la misma casilla oculta la columna.
@@ -164,7 +166,7 @@ Los archivos .cmd y .ps1 son texto plano. Puedes abrirlos en el Bloc de notas pa
 
 ## Ajustes
 
-Ábrelos con el engranaje del resumen o de la ventana de copia, o en Ajustes > Addons > Fury's Inventory Ledger, o con `/fledger settings`. Cada función tiene su propia casilla. Haz clic en una casilla para abrirla.
+Ábrelos con el engranaje del resumen o de la ventana de copia, o en Ajustes > Addons > Fury's Inventory Toolset, o con `/fledger settings`. Cada función tiene su propia casilla. Haz clic en una casilla para abrirla.
 
 - **Ventana de copia:** tabulador o coma entre columnas, y un botón para abrirla.
 - **Descripciones emergentes:** la línea «Tienes», y una línea por lugar.
@@ -180,9 +182,9 @@ Los archivos .cmd y .ps1 son texto plano. Puedes abrirlos en el Bloc de notas pa
 
 Los nombres antiguos (`/ledger`, `/ledgersettings`) siguen funcionando.
 
-- `/fledger` abre el resumen
+- `/fledger`, `/finv` abre el resumen
 - `/fledger start` la guía Empieza aquí
-- `/fledger guide` cómo funciona el registro, en una página
+- `/fledger guide` cómo funciona el addon, en una página
 - `/fledger window` la ventana de inventario (también `/fledger inv`)
 - `/fledger find <words>` dónde está un objeto o set, en todos los personajes y cuentas
 - `/fledger copy` la ventana de copia
@@ -196,7 +198,7 @@ Los nombres antiguos (`/ledger`, `/ledgersettings`) siguen funcionando.
 
 ## Preguntas
 
-**Falta un objeto.** Mira **Por leer** en el resumen. El registro solo puede listar los lugares que ha visto. Inicia sesión con ese personaje, o abre ese cofre una vez.
+**Falta un objeto.** Mira **Por leer** en el resumen. El addon solo puede listar los lugares que ha visto. Inicia sesión con ese personaje, o abre ese cofre una vez.
 
 **Borré un personaje, pero sigue en la lista.** Escribe `/fledger forget` y su nombre.
 
@@ -208,7 +210,7 @@ Los nombres antiguos (`/ledger`, `/ledgersettings`) siguen funcionando.
 
 ## Opcional: Fury's Command Center
 
-Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) instalado, este addon añade fichas a la barra del Command Center y una tarjeta a su ventana: poco espacio en bolsa o banco, materiales que se agotan, oro en todos los personajes y ventas de la tienda del gremio que acaban pronto. Ajústalas en ajustes de Inventory Ledger > Fichas del Command Center: cuántos huecos libres cuentan como poco espacio, y qué materiales mantener con existencias.
+Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) instalado, este addon añade fichas a la barra del Command Center y una tarjeta a su ventana: poco espacio en bolsa o banco, materiales que se agotan, oro en todos los personajes y ventas de la tienda del gremio que acaban pronto. Ajústalas en ajustes de Inventory Toolset > Fichas del Command Center: cuántos huecos libres cuentan como poco espacio, y qué materiales mantener con existencias.
 
 ## Datos guardados
 

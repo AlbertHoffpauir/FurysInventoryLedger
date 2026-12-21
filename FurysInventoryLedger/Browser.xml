@@ -16,7 +16,7 @@
                     <Dimensions x="70" y="24" />
                     <Anchor point="RIGHT" offsetX="-8" />
                 </Label>
-                <!-- 2026.12.16.01: market value of the row (Inventory Ledger settings > Market value); placed in Browser.lua -->
+                <!-- 2026.12.16.01: market value of the row (Inventory Toolset settings > Market value); placed in Browser.lua -->
                 <Label name="$(parent)Worth" font="$(ANTIQUE_FONT)|18|soft-shadow-thin" color="ECEAF8" horizontalAlignment="RIGHT" hidden="true">
                     <Dimensions x="100" y="24" />
                     <Anchor point="RIGHT" offsetX="-8" />
@@ -47,7 +47,7 @@
                     <OnInitialized>self:SetCenterColor(0.059, 0.055, 0.122, 1)</OnInitialized>
                 </Backdrop>
 
-                <Label name="$(parent)Title" font="$(ANTIQUE_FONT)|26|soft-shadow-thick" color="ECEAF8" text="Fury's Inventory Ledger">
+                <Label name="$(parent)Title" font="$(ANTIQUE_FONT)|26|soft-shadow-thick" color="ECEAF8" text="Fury's Inventory Toolset">
                     <Anchor point="TOPLEFT" offsetX="20" offsetY="14" />
                 </Label>
 

@@ -1,4 +1,4 @@
--- Fury's Inventory Ledger - the inventory window (2026.12.08.04)
+-- Fury's Inventory Toolset - the inventory window (2026.12.08.04)
 -- Every item you own on every account, in a window that sits beside the bag, the bank, the guild
 -- bank and house storage, or opens on its own (/ledger window or a key you bind). Filters: account,
 -- place, item type, slot, weight, quality and trait, each with several picks at once (any of the
@@ -475,7 +475,7 @@ local function SetupRow(row, data)
 end
 
 ------------------------------------------------------------------------------
--- 2026.12.16.01: the Worth column and line (Inventory Ledger settings > Market value)
+-- 2026.12.16.01: the Worth column and line (Inventory Toolset settings > Market value)
 ------------------------------------------------------------------------------
 local rowControls = {}    -- the rows on screen, top to bottom (2026.12.16.02: declared above LayOutWorth, which uses it)
 local worthLaidOut = false   -- the rows and headings are placed for the Worth column
