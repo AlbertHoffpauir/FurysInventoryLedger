@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.07
+- With Fury's Armory Toolset installed: a build's missing piece now shows where the Ledger last saw a copy (another character, a storage chest, a house). Nothing to turn on.
+
 ## 2026.12.21.06
 - The same words work after every Fury command now: `/fledger move` unlocks every Fury window on the game screen so you can drag it, and `options` or `config` open the settings like `settings` does. The help list ends with the same two lines in every Fury addon.
 

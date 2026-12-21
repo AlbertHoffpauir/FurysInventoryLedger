@@ -114,6 +114,54 @@ local function PlacesText(entry, maxPlaces)
 end
 FIL.PlacesText = PlacesText
 
+-- 2026.12.21.07 (one-product review, C1): where copies of items are, for another Fury addon (Fury's
+-- Armory Toolset asks for a build's missing pieces). ids = { [item id] = true }; the answer is
+-- { [item id] = "Name, Chest" } with up to two places on this account. This character's own bag,
+-- worn gear and the bank are left out: the asker has just looked there. Kept for 10 seconds.
+local whereCache, whereAt = {}, 0
+function FIL.WhereIds(ids)
+    local now = GetGameTimeMilliseconds()
+    if now - whereAt > 10000 then whereCache, whereAt = {}, now end
+    local need = false
+    for id in pairs(ids) do
+        if whereCache[id] == nil then need = true end
+    end
+    if need then
+        local me = zo_strformat("<<1>>", GetUnitName("player"))
+        local found = {}
+        EachContainer(function(cont)
+            if cont.location == "Bank" or (cont.location == "Character" and cont.owner == me) then return end
+            local label
+            for _, it in ipairs(FIL.Items(cont)) do
+                local id = it.l and tonumber(string.match(it.l, ":item:(%d+)"))
+                if id and ids[id] and whereCache[id] == nil then
+                    label = label or PlaceLabel(cont)
+                    local places = found[id]
+                    if not places then
+                        places = {}
+                        found[id] = places
+                    end
+                    if not places[label] then
+                        places[label] = true
+                        places[#places + 1] = label
+                    end
+                end
+            end
+        end)
+        for id in pairs(ids) do
+            if whereCache[id] == nil then
+                local places = found[id]
+                whereCache[id] = places and table.concat(places, ", ", 1, zo_min(#places, 2)) or false
+            end
+        end
+    end
+    local out = {}
+    for id in pairs(ids) do
+        if whereCache[id] then out[id] = whereCache[id] end
+    end
+    return out
+end
+
 local function ByQtyThenName(a, b)
     if a.qty ~= b.qty then return a.qty > b.qty end
     return a.name < b.name
