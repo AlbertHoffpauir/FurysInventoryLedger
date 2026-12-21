@@ -220,7 +220,7 @@
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): このPCのほかのアカウントをメインアカウントに合わせます: 設定、キー割り当て、アドオンの設定、ビルド。
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): 武装の枠より多くのビルドを: スキル、バー、能力値、装備、チャンピオンポイントのバリエーションを無制限に保存し、1ステップずつのチェックリストで読み込みます。
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): すべての Fury アドオンのライブカウント（応募、銀行の警告、依頼、バッグの空きなど）を並べた小さなバーと、アドオンごとのカードが入ったウィンドウ1つ。
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): オフィサーのための道具箱: 銀行の警告、メンバーと非アクティブのレポート、トレーダーの週間合計、くじ引き、イベント参加登録、募集。
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): 毎日のプレイを少し快適に: 解体時の「すべて選択」、正しい餌を教える釣りの当たり通知、キュー通知、身に着けているものすべてのロック。
