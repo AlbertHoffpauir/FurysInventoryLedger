@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Ledger"
-FIL.version = "2026.12.20.02"
+FIL.version = "2026.12.21.01"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -651,8 +651,9 @@ local CALM_MS = 2000
 local lastChangeMs = 0
 local function Touch() lastChangeMs = GetGameTimeMilliseconds() end
 local function AtStation() return GetCraftingInteractionType() ~= CRAFTING_TYPE_INVALID end
+local worldReady = false   -- false from the moment a loading screen starts until you are back in the world
 local function Calm()
-    if IsUnitInCombat("player") or AtStation() then return false end
+    if not worldReady or IsUnitInCombat("player") or AtStation() then return false end
     return GetGameTimeMilliseconds() - lastChangeMs >= CALM_MS
 end
 FIL.Calm = Calm
@@ -772,8 +773,10 @@ end
 
 -- Everything that is noted, here and now. For the moments something needs the data at once.
 local function FlushPending()
-    EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
-    houseSettling = false
+    -- a house you just entered is still loading its furniture: that one read keeps waiting for
+    -- its own timer, or a half-loaded list would replace the saved one
+    local settling = houseSettling
+    if not settling then EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce") end
     StopReader()
     if not HasPending() then return end
     if pending.char then ScanCharacterBags(); ScanCurrencies() end
@@ -782,9 +785,9 @@ local function FlushPending()
     if pending.craft then ScanCraftBag() end
     if pending.storage and openStorageBag then ScanStorageBag(openStorageBag) end
     if pending.storageAll then ScanStorageIfReadable() end
-    if pending.house then ScanPlacedFurniture() end
+    if pending.house and not settling then ScanPlacedFurniture() end
     charRec.updated = GetTimeStamp()
-    pending = {}
+    pending = settling and { house = true } or {}
 end
 
 -- 1.8.1: the full read at login, in steps (the reader), starting two seconds after the loading
@@ -884,6 +887,8 @@ local firstActivation = true
 local WARM_DELAY_MS = 20000   -- 1.8.18: after the login reading (ReadInParts)
 
 local function OnPlayerActivated()
+    worldReady = true
+    Touch()
     if firstActivation then
         firstActivation = false
         ReadInParts()
@@ -1096,6 +1101,7 @@ end
 -- a few seconds after your next arrival.
 -- Today's totals are written on the way out of the game (SaveBeforeExit).
 local function OnDeactivated()
+    worldReady = false
     EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Debounce")
     houseSettling = false
     pending.house = nil
@@ -1292,7 +1298,7 @@ function FIL.PickCopyType(itemType)
 end
 
 function FIL.OpenWindow()
-    FlushPending()
+    FIL.FlushPending()   -- the guarded one: never in combat, at a station or in a loading screen
     allRows = BuildRows()
     FillFromCombo()
     FillTypeCombo()
@@ -1904,7 +1910,7 @@ function FIL.ShowTime(ts)
 end
 -- 2026.12.13.09: the other files ask through this. At a crafting station it reads nothing and
 -- they show what was known. Leaving the game (SaveBeforeExit) still reads everything.
-FIL.FlushPending  = function() if not AtStation() then FlushPending() end end
+FIL.FlushPending  = function() if worldReady and not AtStation() and not IsUnitInCombat("player") then FlushPending() end end
 FIL.HasPending    = HasPending
 FIL.Msg           = Msg
 function FIL.GetAccount() return acct end

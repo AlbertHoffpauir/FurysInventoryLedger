@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.01
+- Full code review, fixes: opening the window during a loading screen, at a crafting station or in combat no longer forces a full read at that moment; a house read waits until the house has finished loading.
+
 ## 2026.12.20.02
 - Summary page: the Characters heading and the Refresh button had no words. The game strings they used exist only on the login screens, not in the game.
 
