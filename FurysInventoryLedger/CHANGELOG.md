@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.11
+- Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
+
 ## 2026.12.21.10
 - **New name: Fury's Inventory Toolset** (was Fury's Inventory Ledger), to match the other Fury toolsets. Only the name you see changed: the folder (FurysInventoryLedger), your saved data, settings and key bindings stay as they were, and Minion keeps updating it as before.
 - `/finv` opens the summary too (only when no other addon uses it). `/fledger` and every other command work as before.
