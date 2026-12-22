@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.22.01"
+FIL.version = "2026.12.22.02"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -829,30 +829,12 @@ local function ReadInParts()
 end
 
 -- Notes that something needs reading again. No reading here.
--- 2026.12.08.01: what changed is also read five minutes after the first change, out of combat,
--- not only on the way out of the game. Leaving by Alt+F4 or losing the connection never runs the
--- way-out step, and the changes of that session were then missing until that character logged in
--- again. One timer, armed by a change, gone again once it has run.
-local QUIET_READ_MS = 5 * 60 * 1000
-local quietArmed = false
-local function QuietRead()
-    if IsUnitInCombat("player") then return end   -- the timer stays and tries again in five minutes
-    EVENT_MANAGER:UnregisterForUpdate(FIL.name .. "Quiet")
-    quietArmed = false
-    StartReader()   -- 2026.12.13.01: in steps (it was everything in one frame)
-end
-
--- 2026.12.13.10: the five-minute read is switched off (QUIET_READ_ON). Crashes came about five
--- minutes after an item change while the player stood still, which is when this timer ran.
--- What changed is read when a tooltip or a Ledger window asks, and on the way out of the game.
-local QUIET_READ_ON = false
+-- 2026.12.22.02: the old five-minute quiet read (off since 2026.12.13.10, a crash suspect) is
+-- removed. What changed is read when a tooltip or an Inventory Toolset window asks, and on the
+-- way out of the game.
 local function Mark(what)
     pending[what] = true
     Touch()   -- 2026.12.13.09
-    if QUIET_READ_ON and not quietArmed then
-        quietArmed = true
-        EVENT_MANAGER:RegisterForUpdate(FIL.name .. "Quiet", QUIET_READ_MS, QuietRead)
-    end
 end
 
 -- Placed furniture can only be read while you are in the house, so it still gets a short timer:

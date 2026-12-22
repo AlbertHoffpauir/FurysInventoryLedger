@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.02
+- Removed the old five-minute background read, which had been switched off since 2026.12.13. Nothing you see changes.
+
 ## 2026.12.21.12
 - Export: the "copied with tabs (the | marks are only on screen)" line and the Columns setting tip show the | mark again. The game hid it as a formatting character.
 
