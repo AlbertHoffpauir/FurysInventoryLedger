@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.12
+- Export: the "copied with tabs (the | marks are only on screen)" line and the Columns setting tip show the | mark again. The game hid it as a formatting character.
+
 ## 2026.12.21.11
 - Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
 
