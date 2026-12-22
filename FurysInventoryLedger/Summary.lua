@@ -629,11 +629,10 @@ local function Draw()
     local P = FIL.Price
 
     -- Characters on this account right now, to tell scanned, missing and deleted ones apart.
-    local onAccount, numOnAccount = {}, GetNumCharacters()
-    for i = 1, numOnAccount do
-        local name, _, _, _, _, _, id = GetCharacterInfo(i)
-        onAccount[id] = zo_strformat("<<1>>", name)
-    end
+    -- 2026.12.22.01: from the one list every Fury addon reads (LibFury.Chars)
+    local onAccount, mine = {}, LibFury.Chars.List()
+    local numOnAccount = #mine
+    for _, entry in ipairs(mine) do onAccount[entry.id] = entry.name end
     local scanned, seen = 0, {}
     for _, c in ipairs(r.chars) do
         seen[c.id] = true
@@ -641,9 +640,8 @@ local function Draw()
         if not c.gone then scanned = scanned + 1 end
     end
     local missingChars = {}
-    for i = 1, numOnAccount do
-        local _, _, _, _, _, _, id = GetCharacterInfo(i)
-        if not seen[id] then missingChars[#missingChars + 1] = onAccount[id] end
+    for _, entry in ipairs(mine) do
+        if not seen[entry.id] then missingChars[#missingChars + 1] = entry.name end
     end
 
     local win = FurysInventoryLedgerSummary

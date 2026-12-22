@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.21.12"
+FIL.version = "2026.12.22.01"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1596,9 +1596,9 @@ local function ListCharacters()
         Msg("  <<1>> - <<2>>", ch.name, FIL.ShowTime(ch.updated))
     end
     local missing = {}
-    for i = 1, GetNumCharacters() do
-        local name, _, _, _, _, _, id = GetCharacterInfo(i)
-        if not seen[id] then missing[#missing + 1] = zo_strformat("<<1>>", name) end
+    -- 2026.12.22.01: from the one list every Fury addon reads (LibFury.Chars)
+    for _, entry in ipairs(LibFury.Chars.List()) do
+        if not seen[entry.id] then missing[#missing + 1] = entry.name end
     end
     if #missing > 0 then
         Msg(GetString(SI_FURYSINVENTORYLEDGER_NOT_SCANNED_YET_LOG_IN_ONCE), table.concat(missing, ", "))
