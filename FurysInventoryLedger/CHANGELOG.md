@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.01
+- Summary: column widths are measured right at any UI scale and on 1440p and 4K screens.
+
 ## 2026.12.22.02
 - Removed the old five-minute background read, which had been switched off since 2026.12.13. Nothing you see changes.
 
