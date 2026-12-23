@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.02
+- The save on the way out of the game can no longer stop Log Out or Quit from working if it ever hits an error: it now runs after the game's own function instead of in front of it.
+
 ## 2026.12.23.01
 - Summary: column widths are measured right at any UI scale and on 1440p and 4K screens.
 
