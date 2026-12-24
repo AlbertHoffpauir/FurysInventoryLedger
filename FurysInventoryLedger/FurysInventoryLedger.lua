@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.23.06"
+FIL.version = "2026.12.23.07"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -326,7 +326,7 @@ local function StoreGuildBank(guildId, c)
     acct.guild[guildId] = c
     FIL.dataRev = FIL.dataRev + 1
     -- The inventory window follows in steps, not in this same frame
-    if FIL.QueueBrowserRefresh then FIL.QueueBrowserRefresh() end
+    FIL.QueueBrowserRefresh()
 end
 
 -- Guild banks of guilds you left are kept for a number of days (slider, 30 recommended), then removed
@@ -353,7 +353,7 @@ local function PruneLeftGuilds()
     end
     if removed then
         FIL.dataRev = FIL.dataRev + 1
-        if FIL.QueueBrowserRefresh then FIL.QueueBrowserRefresh() end
+        FIL.QueueBrowserRefresh()
     end
 end
 
@@ -445,7 +445,7 @@ function FIL.SetGuildBanks(value)
     SV.settings.guildBanks = value or nil
     ApplyGuildBanks()
     FIL.dataRev = FIL.dataRev + 1
-    if FIL.RefreshBrowser then FIL.RefreshBrowser() end
+    FIL.RefreshBrowser()
 end
 
 function FIL.GuildBanksOn() return SV.settings.guildBanks == true end
