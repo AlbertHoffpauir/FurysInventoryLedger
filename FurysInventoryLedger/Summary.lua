@@ -285,14 +285,9 @@ end
 -- The labels and fills are made by these two, either while drawing or ahead of time (WarmSummary
 -- below). Making about 900 of them in one go was most of the freeze the first time the Summary opened.
 local function MakeLabel(i)
-    local l = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerSummaryLabel" .. i, child, CT_LABEL)
-    l:SetVerticalAlignment(TEXT_ALIGN_CENTER)
-    l:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
-    -- A cell that is cut short shows its full text on hover.
-    l:SetMouseEnabled(true)
-    l:SetHandler("OnMouseEnter", FIL.ShowCutText)
-    l:SetHandler("OnMouseExit", FIL.HideCutText)
-    l:SetHidden(true)
+    -- Summary.xml's template: centered, cut short with "...", full text on hover, hidden
+    local l = WINDOW_MANAGER:CreateControlFromVirtual("FurysInventoryLedgerSummaryLabel" .. i, child,
+        "FurysInventoryLedgerSummaryCell")
     labels[i] = l
     return l
 end

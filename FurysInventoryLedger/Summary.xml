@@ -1,5 +1,12 @@
 <GuiXml>
     <Controls>
+        <!-- One Summary cell. The hover handlers are part of the template, so making the 1,000 cells
+             ahead of time needs no SetHandler call per cell. A cut-short cell shows its full text. -->
+        <Label name="FurysInventoryLedgerSummaryCell" virtual="true" hidden="true" mouseEnabled="true"
+               verticalAlignment="CENTER" wrapMode="ELLIPSIS">
+            <OnMouseEnter>FurysInventoryLedger.ShowCutText(self)</OnMouseEnter>
+            <OnMouseExit>FurysInventoryLedger.HideCutText()</OnMouseExit>
+        </Label>
         <TopLevelControl name="FurysInventoryLedgerSummary" hidden="true" mouseEnabled="true" movable="true" clampedToScreen="true" tier="HIGH">
             <Dimensions x="980" y="760" />
             <Anchor point="CENTER" />
