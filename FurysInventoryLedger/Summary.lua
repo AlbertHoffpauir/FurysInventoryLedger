@@ -128,6 +128,21 @@ function FIL.SummaryAggregate()
         c[where] = c[where] + qty
     end
 
+    local function marketWorth(it, key)
+        if not (market and P.Sellable(it)) then return 0 end
+        local worth = P.Worth(it.l, it.q)
+        if worth == nil then
+            P.Want(it.l)
+            r.reading = true
+            return 0
+        end
+        if P.Get(it.l) == false and not r.noPriceSeen[key] then
+            r.noPriceSeen[key] = true
+            r.noPrice = r.noPrice + 1
+        end
+        return worth
+    end
+
     local function addContainer(cont, charEntry)
         for _, it in ipairs(FIL.Items(cont)) do
             if it.cur then
@@ -141,17 +156,7 @@ function FIL.SummaryAggregate()
                 if itype == "" then itype = GetString(SI_FURYSINVENTORYLEDGER_OTHER) end
                 local value = (info and info.value or 0) * it.q
                 local key = info and (itype .. ":" .. tostring(info.id)) or ("name:" .. tostring(it.n))
-                local worth = 0
-                if market and P.Sellable(it) then
-                    worth = P.Worth(it.l, it.q)
-                    if worth == nil then
-                        P.Want(it.l)
-                        r.reading, worth = true, 0
-                    elseif P.Get(it.l) == false and not r.noPriceSeen[key] then
-                        r.noPriceSeen[key] = true
-                        r.noPrice = r.noPrice + 1
-                    end
-                end
+                local worth = marketWorth(it, key)
 
                 r.qty, r.stacks, r.value, r.market = r.qty + it.q, r.stacks + 1, r.value + value, r.market + worth
                 Bump(r.byLoc, cont.location, it.q, value, worth)
@@ -169,13 +174,8 @@ function FIL.SummaryAggregate()
                 item.qty, item.stacks, item.value = item.qty + it.q, item.stacks + 1, item.value + value
                 item.places[cont.location] = true
 
-                if charEntry then
-                    if cont.container == "Backpack" then
-                        charEntry.carried = charEntry.carried + it.q
-                    else
-                        charEntry.equipped = charEntry.equipped + it.q
-                    end
-                end
+                local held = cont.container == "Backpack" and "carried" or "equipped"
+                if charEntry then charEntry[held] = charEntry[held] + it.q end
             end
         end
     end
@@ -429,11 +429,10 @@ local function FitCols(cols, rows)
         grows[ci] = true
         for _, row in ipairs(rows) do
             local cell = row.cells[ci]
-            if cell and cell ~= "" and cell ~= "-" then
-                if not LooksNumeric(cell) then grows[ci] = false end
-                local width = TextWidth(T.FONT_BODY, cell) + 14
-                if width > need[ci] then need[ci] = width end
-            end
+            local filled = cell and cell ~= "" and cell ~= "-"
+            if filled and not LooksNumeric(cell) then grows[ci] = false end
+            local width = filled and TextWidth(T.FONT_BODY, cell) + 14 or 0
+            if width > need[ci] then need[ci] = width end
         end
         if need[ci] > c[2] then
             if grows[ci] then short = short + need[ci] - c[2] end

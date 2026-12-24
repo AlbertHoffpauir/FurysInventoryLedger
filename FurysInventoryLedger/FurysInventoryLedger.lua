@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.23.03"
+FIL.version = "2026.12.23.04"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -518,6 +518,19 @@ end
 
 -- Reads up to `limit` more pieces (all that are left without one). Returns true when the last
 -- piece has been read.
+-- A placed piece with no link is counted by its name.
+local function AddNamed(c, index, itemName)
+    local key = "name:" .. itemName
+    local e = index[key]
+    if e then
+        e.q = e.q + 1
+        return
+    end
+    e = { n = FormatName(itemName), q = 1 }
+    index[key] = e
+    c.items[#c.items + 1] = e
+end
+
 local function ReadFurniture(job, limit)
     local c, index = job.c, job.index
     local read = 0
@@ -530,15 +543,7 @@ local function ReadFurniture(job, limit)
             AddItem(c, index, collectibleLink, 1, false, false)
         else
             local itemName = GetPlacedHousingFurnitureInfo(fid)
-            if itemName and itemName ~= "" then
-                local key = "name:" .. itemName
-                local e = index[key]
-                if e then e.q = e.q + 1 else
-                    e = { n = FormatName(itemName), q = 1 }
-                    index[key] = e
-                    c.items[#c.items + 1] = e
-                end
-            end
+            if itemName and itemName ~= "" then AddNamed(c, index, itemName) end
         end
         job.count = job.count + 1
         job.last = fid
@@ -989,6 +994,13 @@ end
 
 -- In Stealth mode (LibFury) hidden accounts are left out and gold reads •••. Only the rows on screen:
 -- the Excel file keeps everything.
+local function Masked(r)
+    local row = {}
+    for i = 1, #r do row[i] = r[i] end
+    row[6] = LibFury.MASK
+    return row
+end
+
 local function BuildRows()
     local rows = {}
     local stealth = FIL.Theme.Stealth()
@@ -996,13 +1008,8 @@ local function BuildRows()
     for _, entry in ipairs(SortedContainers()) do
         for _, r in ipairs(entry.rows) do
             if not (stealth and FIL.Theme.HiddenAccount(r[1])) then
-                local row = r
-                if gold and r[8] == "Currency" and r[5] == gold then
-                    row = {}
-                    for i = 1, #r do row[i] = r[i] end
-                    row[6] = LibFury.MASK
-                end
-                rows[#rows + 1] = row
+                local hide = gold and r[8] == "Currency" and r[5] == gold
+                rows[#rows + 1] = hide and Masked(r) or r
             end
         end
     end
@@ -1887,6 +1894,38 @@ function FIL.GetSettings() return SV.settings end
 function FIL.GetSV() return SV end
 
 -- Init
+local function SealOld(cont)
+    if not cont.p and cont.items then Seal(cont) end
+end
+
+local function SealUnbound(cont)
+    if cont.p or not cont.items then return end
+    for _, it in ipairs(cont.items) do it.b = nil end
+    Seal(cont)
+end
+
+-- The newest copy of each companion's gear is kept on the account, the others are dropped.
+local function CompanionToAccount(a, ch, key, cont)
+    local have = a.shared[key]
+    if not have or (cont.updated or 0) > (have.updated or 0) then
+        cont.owner = ACCOUNT_OWNER
+        Drop(have)
+        a.shared[key] = cont
+    else
+        Drop(cont)
+    end
+    ch.containers[key] = nil
+end
+
+local function CompanionsToAccount(a)
+    a.shared = a.shared or {}
+    for _, ch in pairs(a.chars or {}) do
+        for key, cont in pairs(ch.containers or {}) do
+            if key:find("^companion_") then CompanionToAccount(a, ch, key, cont) end
+        end
+    end
+end
+
 local function OnLoaded(_, addonName)
     if addonName ~= FIL.name then return end
     EVENT_MANAGER:UnregisterForEvent(FIL.name, EVENT_ADD_ON_LOADED)
@@ -1895,49 +1934,22 @@ local function OnLoaded(_, addonName)
     SV, newInstall = FIL.Theme.SavedVars("FurysInventoryLedger_SV")
     -- Version 2: items packed one line each. Containers saved by an older build are packed here once;
     -- Seal checks every line and leaves a container alone if it cannot.
-    if (SV.dataVersion or 1) < 2 and SV.accounts then
-        for _, a in pairs(SV.accounts) do
-            for _, ch in pairs(a.chars or {}) do
-                for _, cont in pairs(ch.containers or {}) do
-                    if not cont.p and cont.items then Seal(cont) end
-                end
-            end
-            for _, cont in pairs(a.shared or {}) do
-                if not cont.p and cont.items then Seal(cont) end
-            end
+    local unpacked = (SV.dataVersion or 1) < 2 and SV.accounts or {}
+    for _, a in pairs(unpacked) do
+        for _, ch in pairs(a.chars or {}) do
+            for _, cont in pairs(ch.containers or {}) do SealOld(cont) end
         end
+        for _, cont in pairs(a.shared or {}) do SealOld(cont) end
     end
     SV.dataVersion = 2
     -- Guild banks read by earlier builds had every item marked bound (the largest stack size sat in
     -- that place) and so were never packed. Put right once, here.
     for _, a in pairs(SV.accounts or {}) do
-        for _, cont in pairs(a.guild or {}) do
-            if not cont.p and cont.items then
-                for _, it in ipairs(cont.items) do it.b = nil end
-                Seal(cont)
-            end
-        end
+        for _, cont in pairs(a.guild or {}) do SealUnbound(cont) end
     end
     -- Companion gear saved per character by earlier builds moves to the account, once: the newest copy
     -- of each companion is kept, the others are dropped.
-    for _, a in pairs(SV.accounts or {}) do
-        a.shared = a.shared or {}
-        for _, ch in pairs(a.chars or {}) do
-            for key, cont in pairs(ch.containers or {}) do
-                if key:find("^companion_") then
-                    local have = a.shared[key]
-                    if not have or (cont.updated or 0) > (have.updated or 0) then
-                        cont.owner = ACCOUNT_OWNER
-                        Drop(have)
-                        a.shared[key] = cont
-                    else
-                        Drop(cont)
-                    end
-                    ch.containers[key] = nil
-                end
-            end
-        end
-    end
+    for _, a in pairs(SV.accounts or {}) do CompanionsToAccount(a) end
     SV.settings = SV.settings or { sep = "tab" }
     -- "Keep the Excel file ready" is gone. Where it was on, the list it kept leaves the saved file
     -- now; Prepare the Excel file makes one when it is wanted.

@@ -268,10 +268,9 @@ if CC.RegisterTimeline then
             for _, guild in pairs(FIL.GetAccount().listings or {}) do
                 local first, count = nil, 0
                 for _, it in ipairs(guild.items) do
-                    if it.e > now and it.e - now <= WEEK then
-                        count = count + 1
-                        if not first or it.e < first.e then first = it end
-                    end
+                    local due = it.e > now and it.e - now <= WEEK
+                    if due then count = count + 1 end
+                    if due and (not first or it.e < first.e) then first = it end
                 end
                 if first then
                     items[#items + 1] = { at = first.e,

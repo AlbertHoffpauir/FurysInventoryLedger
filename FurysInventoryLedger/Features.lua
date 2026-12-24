@@ -55,19 +55,21 @@ FIL.PlaceKind = PlaceKind
 
 -- Calls fn(cont, accountKey) for every saved container; this account only unless allAccounts.
 -- WithGuild adds the guild banks read on each account (only the inventory window asks).
+local function AccountContainers(a, acctKey, fn, withGuild)
+    for _, ch in pairs(a.chars) do
+        for _, cont in pairs(ch.containers) do fn(cont, acctKey) end
+    end
+    for _, cont in pairs(a.shared) do fn(cont, acctKey) end
+    for _, cont in pairs(withGuild and a.guild or {}) do fn(cont, acctKey) end
+end
+
 local function EachContainer(fn, allAccounts, withGuild)
     -- Changes are only noted while you play; read them now, before anything is shown.
     if FIL.HasPending() then FIL.FlushPending() end
     for acctKey, a in pairs(FIL.GetAllAccounts()) do
         -- Hidden accounts are left out in Stealth mode (LibFury)
         if (allAccounts or acctKey == FIL.accountKey) and not FIL.Theme.HiddenAccount(acctKey) then
-            for _, ch in pairs(a.chars) do
-                for _, cont in pairs(ch.containers) do fn(cont, acctKey) end
-            end
-            for _, cont in pairs(a.shared) do fn(cont, acctKey) end
-            if withGuild then
-                for _, cont in pairs(a.guild or {}) do fn(cont, acctKey) end
-            end
+            AccountContainers(a, acctKey, fn, withGuild)
         end
     end
 end
@@ -307,15 +309,7 @@ end
 local function EachStored(fn)
     local withGuild = FIL.GuildBanksOn()
     for acctKey, a in pairs(FIL.GetAllAccounts()) do
-        if not FIL.Theme.HiddenAccount(acctKey) then
-            for _, ch in pairs(a.chars) do
-                for _, cont in pairs(ch.containers) do fn(cont, acctKey) end
-            end
-            for _, cont in pairs(a.shared) do fn(cont, acctKey) end
-            if withGuild then
-                for _, cont in pairs(a.guild or {}) do fn(cont, acctKey) end
-            end
-        end
+        if not FIL.Theme.HiddenAccount(acctKey) then AccountContainers(a, acctKey, fn, withGuild) end
     end
 end
 

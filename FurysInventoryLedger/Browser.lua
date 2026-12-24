@@ -70,6 +70,16 @@ local CHECK_ORDER = {
 
 local infoCache = {}
 
+local function LinkCategory(link)
+    if GetItemLinkActorCategory(link) == GAMEPLAY_ACTOR_CATEGORY_COMPANION then
+        return ITEM_TYPE_DISPLAY_CATEGORY_COMPANION
+    end
+    for _, cat in ipairs(CHECK_ORDER) do
+        if ZO_ItemFilterUtils.IsItemLinkFilterDataInItemTypeDisplayCategory(link, cat) then return cat end
+    end
+    return ITEM_TYPE_DISPLAY_CATEGORY_MISCELLANEOUS
+end
+
 local function ItemInfo(link)
     local info = infoCache[link]
     if info then return info end
@@ -95,17 +105,7 @@ local function ItemInfo(link)
         if info.trait and info.trait ~= ITEM_TRAIT_TYPE_NONE then
             info.traitName = GetString("SI_ITEMTRAITTYPE", info.trait)
         end
-        if GetItemLinkActorCategory(link) == GAMEPLAY_ACTOR_CATEGORY_COMPANION then
-            info.cat = ITEM_TYPE_DISPLAY_CATEGORY_COMPANION
-        else
-            info.cat = ITEM_TYPE_DISPLAY_CATEGORY_MISCELLANEOUS
-            for _, cat in ipairs(CHECK_ORDER) do
-                if ZO_ItemFilterUtils.IsItemLinkFilterDataInItemTypeDisplayCategory(link, cat) then
-                    info.cat = cat
-                    break
-                end
-            end
-        end
+        info.cat = LinkCategory(link)
         -- One row per item, kept apart only where it matters: gear by quality, trait and level.
         local id = GetItemLinkItemId(link)
         if info.equip ~= EQUIP_TYPE_INVALID then
@@ -637,6 +637,14 @@ local function ShowingText(f)
     return string.format(GetString(SI_FURYSINVENTORYLEDGER_SHOWING_FILTERS), table.concat(parts, " \194\183 "))
 end
 
+-- Rows i to j share a name: the one with the most comes first.
+local function MostFirst(rows, i, j)
+    local run = {}
+    for k = i, j do run[#run + 1] = rows[k] end
+    table.sort(run, function(a, b) return a.qty > b.qty end)
+    for k = i, j do rows[k] = run[k - i + 1] end
+end
+
 local function SortRows(rows)
     local up = sortUp
     if sortKey == "worth" then
@@ -670,12 +678,7 @@ local function SortRows(rows)
             local j = i
             local low = rows[i].entry.info.lowName
             while j < n and rows[j + 1].entry.info.lowName == low do j = j + 1 end
-            if j > i then
-                local run = {}
-                for k = i, j do run[#run + 1] = rows[k] end
-                table.sort(run, function(a, b) return a.qty > b.qty end)
-                for k = i, j do rows[k] = run[k - i + 1] end
-            end
+            if j > i then MostFirst(rows, i, j) end
             i = j + 1
         end
     end
@@ -794,6 +797,42 @@ function FIL.QueueBrowserRefresh(delay)
     StartSteps(delay or OPEN_DELAY_MS)
 end
 
+-- The places of an entry that pass the account and place filters, and how many pieces they hold.
+local function ShownPlaces(entry, f)
+    local qty, places = 0, entry.places
+    if not (f.account or f.place) then
+        for _, p in ipairs(places) do qty = qty + p.qty end
+        return qty, places
+    end
+    places = {}
+    for _, p in ipairs(entry.places) do
+        if (not f.account or f.account[p.acct] or p.kind == "guildbank") and (not f.place or f.place[p.kind]) then
+            places[#places + 1] = p
+            qty = qty + p.qty
+        end
+    end
+    return qty, places
+end
+
+-- Market value of one row. tally adds up the total and the rows with no price, and notes a price still being read.
+local function PriceRow(row, tally)
+    local P = FIL.Price
+    local link = row.entry.link
+    for _, p in ipairs(row.places) do row.sell = row.sell + (p.sell or 0) end
+    if row.sell <= 0 then return end
+    local worth = P.Worth(link, row.sell)
+    if worth == nil then
+        P.Want(link)
+        tally.reading = true
+    elseif P.Get(link) == false then
+        row.worth = false
+        tally.noPrice = tally.noPrice + 1
+    else
+        row.worth = worth
+        tally.total = tally.total + worth
+    end
+end
+
 function FIL.RefreshBrowser()
     if not built or not open then return end
     StopSteps()   -- everything is done here and now
@@ -809,44 +848,18 @@ function FIL.RefreshBrowser()
     local worthOn = WorthWanted()
     LayOutWorth(worthOn)
     if worthOn then P.Begin() end
-    local total, reading, noPrice = 0, false, 0
+    local tally = { total = 0, reading = false, noPrice = 0 }
     for _, entry in ipairs(all) do
-        if Matches(entry, f) then
-            local qty, places = 0, entry.places
-            if f.account or f.place then
-                places = {}
-                for _, p in ipairs(entry.places) do
-                    if (not f.account or f.account[p.acct] or p.kind == "guildbank") and (not f.place or f.place[p.kind]) then
-                        places[#places + 1] = p
-                        qty = qty + p.qty
-                    end
-                end
-            else
-                for _, p in ipairs(places) do qty = qty + p.qty end
-            end
-            if qty > 0 then
-                local row = { entry = entry, qty = qty, places = places, sell = 0 }
-                if worthOn then
-                    for _, p in ipairs(places) do row.sell = row.sell + (p.sell or 0) end
-                    if row.sell > 0 then
-                        local worth = P.Worth(entry.link, row.sell)
-                        if worth == nil then
-                            P.Want(entry.link)
-                            reading = true
-                        elseif P.Get(entry.link) == false then
-                            row.worth = false
-                            noPrice = noPrice + 1
-                        else
-                            row.worth = worth
-                            total = total + worth
-                        end
-                    end
-                end
-                rows[#rows + 1] = row
-                pieces = pieces + qty
-            end
+        local qty, places = 0, nil
+        if Matches(entry, f) then qty, places = ShownPlaces(entry, f) end
+        if qty > 0 then
+            local row = { entry = entry, qty = qty, places = places, sell = 0 }
+            if worthOn then PriceRow(row, tally) end
+            rows[#rows + 1] = row
+            pieces = pieces + qty
         end
     end
+    local total, reading, noPrice = tally.total, tally.reading, tally.noPrice
     SortRows(rows)
     shown = rows
     PaintRows()   -- fixed rows, no scrolling area (see PaintRows)
@@ -968,13 +981,11 @@ local function GoldTip()
     local gold = zo_strformat("<<1>>", GetCurrencyName(CURT_MONEY, false, false))
     local perAccount, totals, names = {}, {}, {}
     FIL.EachContainer(function(cont, acctKey)
-        if CURRENCY_WALLETS[cont.container] then
-            for _, it in ipairs(FIL.Items(cont)) do
-                if it.cur and it.n then
-                    if not totals[it.n] then totals[it.n] = 0; names[#names + 1] = it.n end
-                    totals[it.n] = totals[it.n] + it.q
-                    if it.n == gold then perAccount[acctKey] = (perAccount[acctKey] or 0) + it.q end
-                end
+        for _, it in ipairs(CURRENCY_WALLETS[cont.container] and FIL.Items(cont) or {}) do
+            if it.cur and it.n then
+                if not totals[it.n] then totals[it.n] = 0; names[#names + 1] = it.n end
+                totals[it.n] = totals[it.n] + it.q
+                if it.n == gold then perAccount[acctKey] = (perAccount[acctKey] or 0) + it.q end
             end
         end
     end, true)
@@ -1188,12 +1199,11 @@ function FIL.ApplyBrowserDock()
     Build()
     for _, d in ipairs(DOCK_SCENES) do
         local scene = SCENE_MANAGER:GetScene(d.scene)
-        if scene then
-            if dock[d.key] then
-                if not scene:HasFragment(fragment) then scene:AddFragment(fragment) end
-            elseif scene:HasFragment(fragment) then
-                scene:RemoveFragment(fragment)
-            end
+        local has = scene and scene:HasFragment(fragment)
+        if scene and dock[d.key] and not has then
+            scene:AddFragment(fragment)
+        elseif scene and not dock[d.key] and has then
+            scene:RemoveFragment(fragment)
         end
     end
 end
