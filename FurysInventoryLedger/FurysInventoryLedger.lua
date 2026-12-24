@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.24.01"
+FIL.version = "2026.12.24.02"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -581,6 +581,21 @@ local CURRENCIES = {
     CURT_IMPERIAL_FRAGMENTS, CURT_STYLE_STONES, CURT_TOME_POINTS, CURT_TOME_TOKENS,
     CURT_TRADE_BARS, CURT_UNDAUNTED_CRESTS, CURT_CROWNS, CURT_CROWN_GEMS,
 }
+
+-- The game's icon and a space, for a currency by its saved name. Empty for a name the game does not
+-- know now (saved while the game ran in another language).
+local ICON_SIZE = 18
+local currencyIcons
+function FIL.CurrencyIcon(name)
+    if not currencyIcons then
+        currencyIcons = {}
+        for _, ctype in ipairs(CURRENCIES) do
+            local cname = zo_strformat("<<1>>", GetCurrencyName(ctype, false, false))
+            currencyIcons[cname] = ZO_Currency_GetKeyboardFormattedCurrencyIcon(ctype, ICON_SIZE) .. " "
+        end
+    end
+    return currencyIcons[name] or ""
+end
 
 local function ReadCurrencies()
     local charC = NewContainer(charRec.name, "Character", "Wallet")

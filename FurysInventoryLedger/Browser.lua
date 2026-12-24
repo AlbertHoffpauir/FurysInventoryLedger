@@ -979,15 +979,26 @@ function FIL.BrowserRowClick(row, button, upInside)
     ShowMenu(row)
 end
 
--- Gold and bag space pop-ups Every currency, all accounts together, then gold per account. Hover or
--- click the coin.
+-- Gold and bag space pop-ups. Every currency of the accounts ticked in the Account filter (none ticked:
+-- all of them) together, then gold per account. Hover or click the coin.
 local CURRENCY_WALLETS = { ["Wallet"] = true, ["Bank Wallet"] = true, ["Account Wallet"] = true }
+
+-- "Currencies, all accounts", or the ticked accounts by name (a count when there are many).
+local TITLE_NAMES = 3
+local function GoldTitle()
+    local names = PickedNames("Account")
+    if #names == 0 then return GetString(SI_FURYSINVENTORYLEDGER_CURRENCIES_ALL_ACCOUNTS) end
+    local who = #names > TITLE_NAMES and string.format(GetString(SI_LIBFURY_PICKED), #names) or table.concat(names, ", ")
+    return zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_CURRENCIES_OF), who)
+end
 
 local function GoldTip()
     local T = FIL.Theme
     local gold = zo_strformat("<<1>>", GetCurrencyName(CURT_MONEY, false, false))
     local perAccount, totals, names = {}, {}, {}
+    local accounts = Picked("Account")
     FIL.EachContainer(function(cont, acctKey)
+        if accounts and not accounts[acctKey] then return end
         for _, it in ipairs(CURRENCY_WALLETS[cont.container] and FIL.Items(cont) or {}) do
             if it.cur and it.n then
                 if not totals[it.n] then totals[it.n] = 0; names[#names + 1] = it.n end
@@ -1006,7 +1017,7 @@ local function GoldTip()
     for _, n in ipairs(names) do
         local amount = LibFury.Num(totals[n])
         if n == gold then amount = T.Secret(amount) end
-        lines[#lines + 1] = n .. ": " .. amount
+        lines[#lines + 1] = FIL.CurrencyIcon(n) .. n .. ": " .. amount
     end
     local keys = {}
     for k in pairs(perAccount) do keys[#keys + 1] = k end
@@ -1018,7 +1029,7 @@ local function GoldTip()
             lines[#lines + 1] = ShortAccount(k) .. ": " .. T.Secret(LibFury.Num(perAccount[k]))
         end
     end
-    return { title = GetString(SI_FURYSINVENTORYLEDGER_CURRENCIES_ALL_ACCOUNTS),
+    return { title = GoldTitle(),
              text = (#names > 0 and table.concat(lines, "\n") or GetString(SI_FURYSINVENTORYLEDGER_NO_CURRENCIES_READ_YET))
                  .. GetString(SI_FURYSINVENTORYLEDGER_CHARACTERS_BANK_AND_ACCOUNT_WIDE_TOGETHER) }
 end

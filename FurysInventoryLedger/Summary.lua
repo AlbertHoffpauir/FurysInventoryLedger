@@ -753,7 +753,7 @@ local function Draw()
         if secret then changeY, changeW = nil, nil end
         curRows[#curRows + 1] = {
             cells = {
-                c.name,
+                FIL.CurrencyIcon(c.name) .. c.name,
                 secret and mask or (c.chars > 0 and Num(c.chars) or ""),
                 secret and mask or ((c.bank + c.account) > 0 and Num(c.bank + c.account) or ""),
                 isGold and Gold(c.total) or Num(c.total),

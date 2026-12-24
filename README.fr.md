@@ -125,7 +125,7 @@ Mode d'emploi :
 En plus :
 
 - Posez la souris sur une ligne pour voir l'objet. Double-cliquez dessus pour le lier dans le chat. Clic droit pour le lier, n'afficher que cet objet, ou afficher tout son ensemble.
-- Posez la souris sur la pièce, ou cliquez dessus, pour voir chaque sorte de monnaie sur tous les comptes et l'or par compte. Posez-la sur le sac pour la place dans le sac et la banque.
+- Posez la souris sur la pièce, ou cliquez dessus, pour voir chaque sorte de monnaie sur tous les comptes et l'or par compte. Cochez des comptes dans le filtre des comptes pour ne compter que ceux-là. Posez-la sur le sac pour la place dans le sac et la banque.
 - Faites glisser le titre pour déplacer la fenêtre. Faites glisser un bord ou un coin pour la redimensionner. À côté du sac et seule, elle retient chaque fois sa propre position. **Réinitialiser position et taille** dans les réglages la remet en place.
 
 **Banques de guilde (facultatif) :** activez réglages d'Inventory Toolset > Fenêtre d'inventaire > **Lire les banques de guilde**. Puis ouvrez une fois la banque de chaque guilde. Les banques de guilde apparaissent dans la liste Lieu. Elles sont tenues à part de ce que vous possédez : les infobulles d'objet listent chaque banque de guilde sur sa propre ligne, et le résumé, la Recherche et le fichier Excel les laissent de côté.

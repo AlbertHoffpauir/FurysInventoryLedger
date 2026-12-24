@@ -101,7 +101,7 @@ How to use it:
 More:
 [LIST]
 [*]Rest your mouse on a row to see the item. Double-click it to link it in chat. Right-click to link it, show only that item, or show its whole set.
-[*]Rest your mouse on the coin, or click it, to see every kind of money on all accounts and gold per account. Rest it on the bag for bag and bank space.
+[*]Rest your mouse on the coin, or click it, to see every kind of money on all accounts and gold per account. Tick accounts in the Account filter to count only those. Rest it on the bag for bag and bank space.
 [*]Drag the title to move the window. Drag an edge or a corner to resize it. Beside the bag and on its own each remember their own spot. [B]Reset place and size[/B] in the settings puts it back.
 [/LIST]
 [B]Guild banks (optional):[/B] turn on Inventory Toolset settings > Inventory window > [B]Read guild banks[/B]. Then open each guild's bank once. Guild banks show up in the Place list. They are kept apart from what you own: item tooltips list each guild bank on its own line, and the summary, Find and the Excel file leave them out.

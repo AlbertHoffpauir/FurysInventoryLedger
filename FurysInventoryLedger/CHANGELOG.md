@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.24.02
+- The coin in the inventory window now follows the Account filter: tick accounts there and its pop-up adds up the currencies of those accounts only, and names them. With none ticked it still counts every account.
+- Every currency has the game's icon in front of its name, in the coin's pop-up and in the Summary's Currencies table.
+
 ## 2026.12.23.07
 - Code tidy: three checks for functions that are always there removed. README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
 

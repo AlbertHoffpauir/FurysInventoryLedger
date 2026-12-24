@@ -125,7 +125,7 @@ So nutzt du es:
 Mehr:
 
 - Fahre mit der Maus über eine Zeile, um den Gegenstand zu sehen. Doppelklicke, um ihn im Chat zu verlinken. Rechtsklicke, um ihn zu verlinken, nur diesen Gegenstand zu zeigen oder sein ganzes Set zu zeigen.
-- Fahre mit der Maus über die Münze oder klicke sie, um jede Art von Geld auf allen Accounts und Gold pro Account zu sehen. Fahre über das Inventar für Inventar- und Bankplatz.
+- Fahre mit der Maus über die Münze oder klicke sie, um jede Art von Geld auf allen Accounts und Gold pro Account zu sehen. Hake Accounts im Account-Filter an, um nur diese zu zählen. Fahre über das Inventar für Inventar- und Bankplatz.
 - Ziehe den Titel, um das Fenster zu verschieben. Ziehe einen Rand oder eine Ecke, um die Größe zu ändern. Neben dem Inventar und einzeln merkt sich jedes seine eigene Stelle. **Position und Größe zurücksetzen** in den Einstellungen stellt es zurück.
 
 **Gildenbanken (optional):** Schalte Inventory Toolset-Einstellungen > Inventarfenster > **Gildenbanken einlesen** ein. Öffne dann die Bank jeder Gilde einmal. Gildenbanken erscheinen in der Liste Ort. Sie werden getrennt von deinem Besitz gehalten: Gegenstands-Tooltips führen jede Gildenbank in einer eigenen Zeile auf, und die Zusammenfassung, das Suchfeld und die Excel-Datei lassen sie weg.

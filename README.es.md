@@ -125,7 +125,7 @@ Cómo usarla:
 Más:
 
 - Deja el ratón sobre una fila para ver el objeto. Haz doble clic para enlazarlo en el chat. Clic derecho para enlazarlo, mostrar solo ese objeto o mostrar su set entero.
-- Deja el ratón sobre la moneda, o haz clic en ella, para ver cada tipo de dinero en todas las cuentas y el oro por cuenta. Déjalo sobre la bolsa para ver el espacio de bolsa y banco.
+- Deja el ratón sobre la moneda, o haz clic en ella, para ver cada tipo de dinero en todas las cuentas y el oro por cuenta. Marca cuentas en el filtro de cuentas para contar solo esas. Déjalo sobre la bolsa para ver el espacio de bolsa y banco.
 - Arrastra el título para mover la ventana. Arrastra un borde o una esquina para cambiar su tamaño. Junto a la bolsa y por separado, cada una recuerda su propio sitio. **Restablecer posición y tamaño** en los ajustes la devuelve a su sitio.
 
 **Bancos del gremio (opcional):** activa ajustes de Inventory Toolset > Ventana de inventario > **Leer bancos del gremio**. Luego abre una vez el banco de cada gremio. Los bancos del gremio aparecen en la lista Lugar. Se mantienen aparte de lo que tienes: las descripciones emergentes de objetos listan cada banco del gremio en su propia línea, y el resumen, Buscar y el archivo de Excel los dejan fuera.
