@@ -251,7 +251,9 @@ end
 local function Baseline(history, onOrBefore, field)
     local best
     for day, snap in pairs(history) do
-        if day <= onOrBefore and (not best or day > best) and (not field or snap[field] ~= nil) then best = day end
+        if day <= onOrBefore and (not best or day > best) and (not field or snap[field] ~= nil) then
+            best = day
+        end
     end
     return best and history[best], best
 end
@@ -544,7 +546,8 @@ local function DrawFind()
         y = y + 24
     else
         Table({
-            { GetString(SI_LIBFURY_W_ITEM), 280, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_TYPE_OR_SET), 190, LEFT }, { GetString(SI_LIBFURY_W_COUNT), 80, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_WHERE), 370, LEFT },
+            { GetString(SI_LIBFURY_W_ITEM), 280, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_TYPE_OR_SET), 190, LEFT },
+                { GetString(SI_LIBFURY_W_COUNT), 80, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_WHERE), 370, LEFT },
         }, rows)
     end
     y = y + 24
@@ -558,7 +561,8 @@ local function GoldChart(history, goldName)
         if snap.cur and snap.cur[goldName] then days[#days + 1] = day end
     end
     table.sort(days)
-    Section(GetString(SI_FURYSINVENTORYLEDGER_GOLD_OVER_TIME), (#days > 1) and zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_SAVED_DAYS_TO), #days, days[1], days[#days]) or nil)
+    Section(GetString(SI_FURYSINVENTORYLEDGER_GOLD_OVER_TIME), (#days > 1)
+        and zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_SAVED_DAYS_TO), #days, days[1], days[#days]) or nil)
     if #days < 2 then
         NewLabel(0, y, CONTENT_WIDTH, ROW_H, GetString(SI_FURYSINVENTORYLEDGER_THE_CHART_STARTS_ON_YOUR_SECOND), T.FONT_BODY, T.SUB)
         y = y + ROW_H
@@ -581,7 +585,8 @@ local function GoldChart(history, goldName)
         local g = history[day].cur[goldName]
         -- the lowest day still gets a short bar, so every saved day is visible
         local h = 8 + ((span > 0) and math.floor((g - low) * (CHART_H - 8) / span) or 0)
-        NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD or (T.ESO and T.MUTED or T.VIOLET))   -- the ESO theme's accent is white; its bars are the game's grey-tan
+        NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD
+            or (T.ESO and T.MUTED or T.VIOLET))   -- the ESO theme's accent is white; its bars are the game's grey-tan
     end
     y = y + CHART_H + 6
     NewLabel(LABEL_W, y, plotW, 18, GetString(SI_FURYSINVENTORYLEDGER_EACH_BAR_IS_ONE_SAVED_DAY), LibFury.FONT_16, T.MUTED)
@@ -643,7 +648,9 @@ local function Draw()
         if not base then return "" end
         local before = curName and base.cur and base.cur[curName] or (not curName and base[field])
         if not before then return "" end
-        return zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_CHANGE_SINCE), Signed(now - before), SinceLabel(baseDay, Day(1), GetString(SI_FURYSINVENTORYLEDGER_YESTERDAY))), now - before
+        return zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_CHANGE_SINCE), Signed(now - before),
+                SinceLabel(baseDay, Day(1), GetString(SI_FURYSINVENTORYLEDGER_YESTERDAY))),
+            now - before
     end
     local itemsText, itemsDelta = vsYesterday(r.qty, "items")
     local goldText,  goldDelta  = vsYesterday(r.gold, nil, r.goldName)
@@ -658,9 +665,11 @@ local function Draw()
     -- Market value, with how old the prices are when they are out of date
     if r.marketOn then
         if r.reading then
-            Tile(6, "...", GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), GetString(SI_FURYSINVENTORYLEDGER_READING_PRICES), nil, nil, T.MUTED)
+            Tile(6, "...", GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), GetString(SI_FURYSINVENTORYLEDGER_READING_PRICES), nil, nil,
+                T.MUTED)
         elseif P.IsOld() then
-            Tile(6, Num(r.market), GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_DAYS_OLD), P.AgeDays()), nil, nil, T.WARN)
+            Tile(6, Num(r.market), GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE),
+                zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_DAYS_OLD), P.AgeDays()), nil, nil, T.WARN)
         else
             local marketText, marketDelta = vsYesterday(r.market, "market", nil, marketBase, mDay)
             Tile(6, Num(r.market), GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), marketText, marketDelta)
@@ -683,10 +692,12 @@ local function Draw()
                 NewLabel(0, y, CONTENT_WIDTH, 20, old, small, T.WARN)
                 y = y + 22
             end
-            NewLabel(0, y, CONTENT_WIDTH, 20, zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE_SOURCE_ONLY_UNBOUND), P.HowText()), small, T.MUTED)
+            NewLabel(0, y, CONTENT_WIDTH, 20, zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE_SOURCE_ONLY_UNBOUND), P.HowText()),
+                small, T.MUTED)
             y = y + 22
             if r.noPrice > 0 and not r.reading then
-                NewLabel(0, y, CONTENT_WIDTH, 20, zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_KINDS_OF_ITEM_HAVE_NO_PRICE), Num(r.noPrice)), small, T.WARN)
+                NewLabel(0, y, CONTENT_WIDTH, 20,
+                    zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_KINDS_OF_ITEM_HAVE_NO_PRICE), Num(r.noPrice)), small, T.WARN)
                 y = y + 22
             end
         end
@@ -710,7 +721,8 @@ local function Draw()
             string.format(GetString(SI_FURYSINVENTORYLEDGER_OPEN_EACH_ONE_ONCE_IN_YOUR_HOUSE_NAMES), table.concat(coffers, ", ")) } }
     end
     if not acct.shared.vault and GetBagSize(BAG_FURNITURE_VAULT) > 0 then
-        todo[#todo + 1] = { cells = { GetString(SI_FURYSINVENTORYLEDGER_FURNITURE_VAULT), GetString(SI_FURYSINVENTORYLEDGER_OPEN_IT_ONCE_IN_ANY_HOUSE) } }
+        todo[#todo + 1] = { cells = { GetString(SI_FURYSINVENTORYLEDGER_FURNITURE_VAULT),
+            GetString(SI_FURYSINVENTORYLEDGER_OPEN_IT_ONCE_IN_ANY_HOUSE) } }
     end
     local housesRead = 0
     for key in pairs(acct.shared) do
@@ -723,7 +735,8 @@ local function Draw()
     end
     if #todo > 0 then
         Section(GetString(SI_FURYSINVENTORYLEDGER_STILL_TO_READ), GetString(SI_FURYSINVENTORYLEDGER_THIS_LIST_GETS_SHORTER_AS_YOU))
-        Table({ { GetString(SI_FURYSINVENTORYLEDGER_WHAT), 220, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_HOW_TO_ADD_IT), 700, LEFT } }, todo)
+        Table({ { GetString(SI_FURYSINVENTORYLEDGER_WHAT), 220, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_HOW_TO_ADD_IT), 700, LEFT } },
+            todo)
     end
 
     -- Currencies
@@ -759,9 +772,13 @@ local function Draw()
         or GetString(SI_FURYSINVENTORYLEDGER_CHANGE_COLUMNS_FILL_IN_FROM_TOMORROW)
     Section(GetString(SI_INVENTORY_CURRENCIES), note)
     Table({
-        { GetString(SI_INVENTORY_MODE_CURRENCY), 260, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_ON_CHARACTERS), 140, RIGHT }, { GetString(SI_BAG2), 160, RIGHT },
+        { GetString(SI_INVENTORY_MODE_CURRENCY), 260, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_ON_CHARACTERS), 140, RIGHT },
+            { GetString(SI_BAG2), 160, RIGHT },
         { GetString(SI_FURYSINVENTORYLEDGER_TOTAL), 140, RIGHT },
-        { zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_VS_DAY), SinceLabel(yDay, Day(1), GetString(SI_FURYSINVENTORYLEDGER_YESTERDAY))), 110, RIGHT }, { zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_VS_DAY), SinceLabel(wDay, Day(7), GetString(SI_FURYSINVENTORYLEDGER_N7_DAYS))), 110, RIGHT },
+        { zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_VS_DAY), SinceLabel(yDay, Day(1), GetString(SI_FURYSINVENTORYLEDGER_YESTERDAY))),
+                110, RIGHT },
+            { zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_VS_DAY), SinceLabel(wDay, Day(7), GetString(SI_FURYSINVENTORYLEDGER_N7_DAYS))),
+                110, RIGHT },
     }, curRows)
 
     GoldChart(history, r.goldName)
@@ -774,13 +791,18 @@ local function Draw()
     local function Cols(first)
         if r.marketOn then
             return {
-                { first, 250, LEFT }, { GetString(SI_INVENTORY_MODE_ITEMS), 120, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_STACKS), 110, RIGHT },
-                { GetString(SI_FURYSINVENTORYLEDGER_VENDOR_VALUE), 150, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), 160, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_SHARE_OF_ITEMS), 130, RIGHT },
+                { first, 250, LEFT }, { GetString(SI_INVENTORY_MODE_ITEMS), 120, RIGHT },
+                    { GetString(SI_FURYSINVENTORYLEDGER_STACKS), 110, RIGHT },
+                { GetString(SI_FURYSINVENTORYLEDGER_VENDOR_VALUE), 150, RIGHT },
+                    { GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), 160, RIGHT },
+                    { GetString(SI_FURYSINVENTORYLEDGER_SHARE_OF_ITEMS), 130, RIGHT },
             }
         end
         return {
-            { first, 300, LEFT }, { GetString(SI_INVENTORY_MODE_ITEMS), 150, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_STACKS), 150, RIGHT },
-            { GetString(SI_FURYSINVENTORYLEDGER_VENDOR_VALUE), 170, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_SHARE_OF_ITEMS), 150, RIGHT },
+            { first, 300, LEFT }, { GetString(SI_INVENTORY_MODE_ITEMS), 150, RIGHT },
+                { GetString(SI_FURYSINVENTORYLEDGER_STACKS), 150, RIGHT },
+            { GetString(SI_FURYSINVENTORYLEDGER_VENDOR_VALUE), 170, RIGHT },
+                { GetString(SI_FURYSINVENTORYLEDGER_SHARE_OF_ITEMS), 150, RIGHT },
         }
     end
     local function Cells(name, e)
@@ -825,7 +847,8 @@ local function Draw()
         y = y + ROW_H
     else
         Table({
-            { GetString(SI_FURYSINVENTORYLEDGER_PLACE), 400, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_USED), 170, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_SLOTS), 170, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_FREE), 180, RIGHT },
+            { GetString(SI_FURYSINVENTORYLEDGER_PLACE), 400, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_USED), 170, RIGHT },
+                { GetString(SI_FURYSINVENTORYLEDGER_SLOTS), 170, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_FREE), 180, RIGHT },
         }, spaceRows)
     end
 
@@ -856,7 +879,8 @@ local function Draw()
     end
     Section(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_MOST_OWNED_TOP), TOP_ITEMS))
     Table({
-        { GetString(SI_LIBFURY_W_ITEM), 300, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_TYPE_2), 190, LEFT }, { GetString(SI_LIBFURY_W_COUNT), 110, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_KEPT_IN), 320, LEFT },
+        { GetString(SI_LIBFURY_W_ITEM), 300, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_TYPE_2), 190, LEFT },
+            { GetString(SI_LIBFURY_W_COUNT), 110, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_KEPT_IN), 320, LEFT },
     }, itemRows)
 
     -- Split stacks
@@ -867,14 +891,16 @@ local function Draw()
         if i > SPLIT_ROWS then break end
         splitRows[#splitRows + 1] = { cells = { e.name, Num(#e.places), Num(e.qty), FIL.PlacesText(e, 8) } }
     end
-    Section(GetString(SI_FURYSINVENTORYLEDGER_SPLIT_STACKS), (#split > SPLIT_ROWS) and zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_OF_MOST_PLACES_FIRST), SPLIT_ROWS, #split)
+    Section(GetString(SI_FURYSINVENTORYLEDGER_SPLIT_STACKS), (#split > SPLIT_ROWS)
+        and zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_OF_MOST_PLACES_FIRST), SPLIT_ROWS, #split)
         or GetString(SI_FURYSINVENTORYLEDGER_THE_SAME_STACKABLE_ITEM_KEPT_IN))
     if #splitRows == 0 then
         NewLabel(0, y, CONTENT_WIDTH, ROW_H, GetString(SI_FURYSINVENTORYLEDGER_NOTHING_IS_SPLIT_ACROSS_PLACES_EVERY), T.FONT_BODY, T.SUB)
         y = y + ROW_H
     else
         Table({
-            { GetString(SI_LIBFURY_W_ITEM), 280, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_PLACES), 80, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_TOTAL), 90, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_WHERE), 470, LEFT },
+            { GetString(SI_LIBFURY_W_ITEM), 280, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_PLACES), 80, RIGHT },
+                { GetString(SI_FURYSINVENTORYLEDGER_TOTAL), 90, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_WHERE), 470, LEFT },
         }, splitRows)
     end
 
@@ -886,14 +912,16 @@ local function Draw()
         if i > SET_ROWS then break end
         setRows[#setRows + 1] = { cells = { e.name, Num(e.qty), FIL.PlacesText(e, 8) } }
     end
-    Section(GetString(SI_FURYSINVENTORYLEDGER_GEAR_BY_SET), (#sets > SET_ROWS) and zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_OF_SETS_TYPE_A_SET_NAME), SET_ROWS, #sets)
+    Section(GetString(SI_FURYSINVENTORYLEDGER_GEAR_BY_SET), (#sets > SET_ROWS)
+        and zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_OF_SETS_TYPE_A_SET_NAME), SET_ROWS, #sets)
         or GetString(SI_FURYSINVENTORYLEDGER_TYPE_A_SET_NAME_IN_FIND))
     if #setRows == 0 then
         NewLabel(0, y, CONTENT_WIDTH, ROW_H, GetString(SI_FURYSINVENTORYLEDGER_NO_SET_PIECES_READ_YET), T.FONT_BODY, T.SUB)
         y = y + ROW_H
     else
         Table({
-            { GetString(SI_FURYSINVENTORYLEDGER_SET_2), 300, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_PIECES), 90, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_WHO_HOLDS_THEM), 530, LEFT },
+            { GetString(SI_FURYSINVENTORYLEDGER_SET_2), 300, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_PIECES), 90, RIGHT },
+                { GetString(SI_FURYSINVENTORYLEDGER_WHO_HOLDS_THEM), 530, LEFT },
         }, setRows)
     end
 
@@ -904,7 +932,8 @@ local function Draw()
         if c.gone then
             -- Still counted in the totals until the player drops it.
             charRows[#charRows + 1] = { dim = true,
-                cells = { c.name, Num(c.carried), "", Num(c.equipped), Gold(c.gold), string.format(GetString(SI_FURYSINVENTORYLEDGER_DELETED_FLEDGER_FORGET_NAME), c.name) } }
+                cells = { c.name, Num(c.carried), "", Num(c.equipped), Gold(c.gold),
+                    string.format(GetString(SI_FURYSINVENTORYLEDGER_DELETED_FLEDGER_FORGET_NAME), c.name) } }
         else
             charRows[#charRows + 1] = {
                 cells  = { c.name, Num(c.carried), FreeText(c.size, c.used), Num(c.equipped), Gold(c.gold), FIL.ShowTime(c.updated) },
@@ -913,11 +942,13 @@ local function Draw()
         end
     end
     for _, name in ipairs(missingChars) do
-        charRows[#charRows + 1] = { dim = true, cells = { name, "", "", "", "", GetString(SI_FURYSINVENTORYLEDGER_NOT_READ_YET_LOG_IN_ONCE) } }
+        charRows[#charRows + 1] = { dim = true,
+            cells = { name, "", "", "", "", GetString(SI_FURYSINVENTORYLEDGER_NOT_READ_YET_LOG_IN_ONCE) } }
     end
     Section(GetString(SI_LIBFURY_W_CHARACTERS))
     Table({
-        { GetString(SI_CURRENCYLOCATION0), 230, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_CARRIED), 90, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_BAG_SPACE), 150, RIGHT }, { GetString(SI_CHARACTER_EQUIP_TITLE), 90, RIGHT },
+        { GetString(SI_CURRENCYLOCATION0), 230, LEFT }, { GetString(SI_FURYSINVENTORYLEDGER_CARRIED), 90, RIGHT },
+            { GetString(SI_FURYSINVENTORYLEDGER_BAG_SPACE), 150, RIGHT }, { GetString(SI_CHARACTER_EQUIP_TITLE), 90, RIGHT },
         { r.goldName, 140, RIGHT }, { GetString(SI_FURYSINVENTORYLEDGER_LAST_READ), 220, RIGHT },
     }, charRows)
 

@@ -76,7 +76,9 @@ function P.HowText()
     if key == "ttc" then
         return GetString(SI_FURYSINVENTORYLEDGER_TAMRIEL_TRADE_CENTRE_SALE_AVERAGE_OR)
     end
-    if key then return zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_SOURCE_AVERAGE_SALE_PRICE), P.SourceName()) end
+    if key then
+        return zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_SOURCE_AVERAGE_SALE_PRICE), P.SourceName())
+    end
     return ""
 end
 

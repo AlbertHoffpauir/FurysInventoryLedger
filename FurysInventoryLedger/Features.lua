@@ -23,7 +23,9 @@ end
 -- Short name for the place a container is: "Bank", "Vexating", "Vexating (worn)", a coffer or house name.
 local function PlaceLabel(cont)
     if cont.owner == FIL.ACCOUNT_OWNER then
-        if cont.location == "Guild Bank" then return string.format(GetString(SI_FURYSINVENTORYLEDGER_GUILD_BANK_NAMED), cont.container) end
+        if cont.location == "Guild Bank" then
+            return string.format(GetString(SI_FURYSINVENTORYLEDGER_GUILD_BANK_NAMED), cont.container)
+        end
         if cont.location == "Placed in House" then
             -- The game's own house name only; the saved "Nickname (House)" is too long to read
             return string.format(GetString(SI_FURYSINVENTORYLEDGER_HOUSE_PLACED), cont.container:match("%(([^()]+)%)$") or cont.container)
@@ -31,7 +33,9 @@ local function PlaceLabel(cont)
         return FIL.PlaceText(cont.container)
     end
     if cont.container == "Backpack" or cont.container == "Wallet" then return cont.owner end
-    if cont.container == "Equipped" then return string.format(GetString(SI_FURYSINVENTORYLEDGER_CHARACTER_WORN), cont.owner) end
+    if cont.container == "Equipped" then
+        return string.format(GetString(SI_FURYSINVENTORYLEDGER_CHARACTER_WORN), cont.owner)
+    end
     return cont.owner .. ": " .. cont.container
 end
 FIL.PlaceLabel = PlaceLabel
@@ -384,7 +388,8 @@ local function AddOwnedLine(tooltip, link)
     local r, g, b = FIL.Theme.VIOLET:UnpackRGB()
     if not FIL.GetSettings().tooltipLines then
         if entry.qty > 0 then
-            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_YOU_OWN), LibFury.Num(entry.qty), PlacesText(entry, 6)), TIP_FONT, r, g, b)
+            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_YOU_OWN), LibFury.Num(entry.qty), PlacesText(entry, 6)), TIP_FONT,
+                r, g, b)
         else
             tooltip:AddLine(string.format(GetString(SI_FURYSINVENTORYLEDGER_IN_GUILD_BANKS_PLACES), PlacesText(entry, 6)), TIP_FONT, r, g, b)
         end
@@ -402,7 +407,8 @@ local function AddOwnedLine(tooltip, link)
     tooltip:AddLine(head, TIP_FONT, r, g, b)
     for i, p in ipairs(entry.places) do
         if i > TIP_MAX_PLACES then
-            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_AND_MORE_PLACES), #entry.places - TIP_MAX_PLACES), TIP_FONT, r, g, b)
+            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_AND_MORE_PLACES), #entry.places - TIP_MAX_PLACES), TIP_FONT, r, g,
+                b)
             break
         end
         local icon = KIND_ICON[p.kind]
@@ -422,7 +428,8 @@ function FIL.HookTooltips()
     ZO_PostHook(ItemTooltip, "SetWornItem", function(tooltip, slot, bagId) AddOwnedLine(tooltip, GetItemLink(bagId or BAG_WORN, slot)) end)
     ZO_PostHook(ItemTooltip, "SetLootItem", function(tooltip, lootId) AddOwnedLine(tooltip, GetLootItemLink(lootId)) end)
     ZO_PostHook(ItemTooltip, "SetStoreItem", function(tooltip, index) AddOwnedLine(tooltip, GetStoreItemLink(index)) end)
-    ZO_PostHook(ItemTooltip, "SetTradingHouseItem", function(tooltip, index) AddOwnedLine(tooltip, GetTradingHouseSearchResultItemLink(index)) end)
+    ZO_PostHook(ItemTooltip, "SetTradingHouseItem",
+        function(tooltip, index) AddOwnedLine(tooltip, GetTradingHouseSearchResultItemLink(index)) end)
     ZO_PostHook(ItemTooltip, "SetLink", function(tooltip, link) AddOwnedLine(tooltip, link) end)
     ZO_PostHook(PopupTooltip, "SetLink", function(tooltip, link) AddOwnedLine(tooltip, link) end)
 end

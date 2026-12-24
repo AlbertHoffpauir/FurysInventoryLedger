@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.06
+- Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
+
 ## 2026.12.23.05
 - Fix: an error in the item browser ("number expected for loop variables") after the 2026.12.23.04 code tidy. Two helpers shared one name.
 

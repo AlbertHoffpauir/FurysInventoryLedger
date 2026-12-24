@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.23.05"
+FIL.version = "2026.12.23.06"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1074,7 +1074,8 @@ function FIL.PrepareExport()
     local count = SaveExport()
     exportPrepared = true
     -- The pop-up is the shared one (LibFury), the same in every Fury addon.
-    FIL.Theme.Confirm("Fury's Inventory Toolset", zo_strformat(RELOAD_TEXT, LibFury.Num(count)), GetString(SI_LIBFURY_THEME_RELOAD_NOW), ReloadNow, ReloadLater)
+    FIL.Theme.Confirm("Fury's Inventory Toolset", zo_strformat(RELOAD_TEXT, LibFury.Num(count)), GetString(SI_LIBFURY_THEME_RELOAD_NOW),
+        ReloadNow, ReloadLater)
 end
 
 local function CsvField(s)
@@ -1191,7 +1192,8 @@ local function ApplyCopyFilter()
     pages, copyPages = Paginate(BuildCopyLines(rows))
     pageIndex = 1
     local win = FurysInventoryLedgerWindow
-    local sepName = (SV.settings.sep == "comma") and (GetString(SI_FURYSINVENTORYLEDGER_COMMA_SEPARATED)) or GetString(SI_FURYSINVENTORYLEDGER_COPIED_WITH_TABS_THE_MARKS_ARE)
+    local sepName = (SV.settings.sep == "comma") and (GetString(SI_FURYSINVENTORYLEDGER_COMMA_SEPARATED))
+        or GetString(SI_FURYSINVENTORYLEDGER_COPIED_WITH_TABS_THE_MARKS_ARE)
     win:GetNamedChild("Info"):SetText(zo_strformat(
         (#pages > 1) and (GetString(SI_FURYSINVENTORYLEDGER_ROWS_ON_PAGES_ON_EACH_PAGE))
             or GetString(SI_FURYSINVENTORYLEDGER_ROWS_CLICK_SELECT_ALL_PRESS_CTRL),
@@ -1357,7 +1359,9 @@ local function BuildSettings()
     if SLASH_COMMANDS["/fledgersettings"] == nil then SLASH_COMMANDS["/fledgersettings"] = function() LAM:OpenToPanel(settingsPanel) end end
     -- The price add-ons installed, for Market value > Prices from
     local marketNames, marketKeys = FIL.Price.Choices()
-    if #marketKeys == 0 then marketNames, marketKeys = { GetString(SI_FURYSINVENTORYLEDGER_NONE_INSTALLED) }, { "none" } end
+    if #marketKeys == 0 then
+        marketNames, marketKeys = { GetString(SI_FURYSINVENTORYLEDGER_NONE_INSTALLED) }, { "none" }
+    end
     local options = {
         { type = "description",
           text = GetString(SI_FURYSINVENTORYLEDGER_EVERY_ITEM_YOU_OWN_IN_ONE_LIST_OPENS) },
@@ -1368,7 +1372,8 @@ local function BuildSettings()
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_WINDOW_FLEDGER_DOES),
           func = function() FIL.OpenSummary() end },
 
-        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_COPY_WINDOW), tip = GetString(SI_FURYSINVENTORYLEDGER_THE_WHOLE_LIST_AS_TEXT_TO) },
+        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_COPY_WINDOW),
+            tip = GetString(SI_FURYSINVENTORYLEDGER_THE_WHOLE_LIST_AS_TEXT_TO) },
         { type = "dropdown", name = GetString(SI_FURYSINVENTORYLEDGER_SEPARATOR),
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE),
           choices = { GetString(SI_FURYSINVENTORYLEDGER_TAB), GetString(SI_FURYSINVENTORYLEDGER_COMMA) }, choicesValues = { "tab", "comma" },
@@ -1378,7 +1383,8 @@ local function BuildSettings()
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_OPENS_THE_WHOLE_LIST_AS_TEXT),
           func = function() FIL.OpenWindow() end },
 
-        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_INVENTORY_TOOLTIPS), tip = GetString(SI_FURYSINVENTORYLEDGER_HOW_MANY_OF_AN_ITEM_YOU),
+        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_INVENTORY_TOOLTIPS),
+            tip = GetString(SI_FURYSINVENTORYLEDGER_HOW_MANY_OF_AN_ITEM_YOU),
           state = function() return SV.settings.tooltip == true end },
         { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_WHAT_I_OWN_ON_ITEM),
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_ADDS_ONE_LINE_TO_ITEM_TOOLTIPS),
@@ -1391,7 +1397,8 @@ local function BuildSettings()
           setFunc = function(value) SV.settings.tooltipLines = value end },
 
         -- The inventory window (Browser.lua), modeled on Inventory Insight.
-        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_INVENTORY_WINDOW), tip = GetString(SI_FURYSINVENTORYLEDGER_EVERY_ITEM_ON_EVERY_ACCOUNT_BESIDE),
+        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_INVENTORY_WINDOW),
+            tip = GetString(SI_FURYSINVENTORYLEDGER_EVERY_ITEM_ON_EVERY_ACCOUNT_BESIDE),
           state = function()
               for _, on in pairs(SV.settings.browserDock or {}) do if on then return true end end
               return false
@@ -1431,7 +1438,8 @@ local function BuildSettings()
           func = function() FIL.ResetBrowserSpot() end },
 
         -- Market value (Price.lua)
-        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), tip = GetString(SI_FURYSINVENTORYLEDGER_WHAT_YOUR_ITEMS_WOULD_SELL_FOR),
+        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE),
+            tip = GetString(SI_FURYSINVENTORYLEDGER_WHAT_YOUR_ITEMS_WOULD_SELL_FOR),
           state = function() return SV.settings.market == true end },
         { type = "description",
           text = GetString(SI_FURYSINVENTORYLEDGER_ADDS_WHAT_YOUR_ITEMS_WOULD_SELL_FOR_TILE) },
@@ -1461,7 +1469,8 @@ local function BuildSettings()
               FIL.MarketChanged()
           end },
 
-        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_SCANNING), tip = GetString(SI_FURYSINVENTORYLEDGER_READING_THIS_CHARACTER_AND_YOUR_STORAGE) },
+        { type = "header", name = GetString(SI_FURYSINVENTORYLEDGER_SCANNING),
+            tip = GetString(SI_FURYSINVENTORYLEDGER_READING_THIS_CHARACTER_AND_YOUR_STORAGE) },
         { type = "button", name = GetString(SI_FURYSINVENTORYLEDGER_RESCAN_NOW),
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_READS_THIS_CHARACTER_THE_BANK_THE),
           func = function()
@@ -1476,7 +1485,8 @@ local function BuildSettings()
     if FIL.CommandCenterOptions then FIL.CommandCenterOptions(options) end
     -- The Windows tools box (it was "Export to Excel (Windows)") sits last, after the tiles.
     local windowsTools = {
-        { type = "header", name = GetString(SI_LIBFURY_W_WINDOWS_TOOLS), fixed = true, tip = GetString(SI_FURYSINVENTORYLEDGER_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM) },
+        { type = "header", name = GetString(SI_LIBFURY_W_WINDOWS_TOOLS), fixed = true,
+            tip = GetString(SI_FURYSINVENTORYLEDGER_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM) },
         { type = "description",
           text = GetString(SI_FURYSINVENTORYLEDGER_FOR_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM_CLICK) },
         { type = "button", name = GetString(SI_FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE),
@@ -1530,7 +1540,10 @@ local function Forget(name)
     if name == "" then Msg(GetString(SI_FURYSINVENTORYLEDGER_USAGE_FLEDGER_FORGET_CHARACTER_NAME)) return end
     for id, ch in pairs(acct.chars) do
         if ch.name:lower() == name then
-            if id == GetCurrentCharacterId() then Msg(GetString(SI_FURYSINVENTORYLEDGER_CAN_T_FORGET_THE_CHARACTER_YOU)) return end
+            if id == GetCurrentCharacterId() then
+                Msg(GetString(SI_FURYSINVENTORYLEDGER_CAN_T_FORGET_THE_CHARACTER_YOU))
+                return
+            end
             for _, cont in pairs(ch.containers or {}) do Drop(cont) end
             acct.chars[id] = nil
             dirty = true
@@ -1596,7 +1609,8 @@ local function Add(controls, more)
 end
 
 local function SummaryButton()
-    return { type = "button", name = GetString(SI_FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY), tooltip = GetString(SI_FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU),
+    return { type = "button", name = GetString(SI_FURYSINVENTORYLEDGER_OPEN_THE_SUMMARY),
+        tooltip = GetString(SI_FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU),
         func = function() FIL.OpenSummary() end }
 end
 
@@ -1683,9 +1697,12 @@ local function StepWindow()
     return { title = GetString(SI_FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW),
         intro = GetString(SI_FURYSINVENTORYLEDGER_SH_WINDOW_INTRO),
         controls = {
-            Dock("bag", GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG), GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_5)),
-            Dock("bank", GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK), GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_6)),
-            { type = "button", name = GetString(SI_LIBFURY_W_OPEN_THE_WINDOW), tooltip = GetString(SI_FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS),
+            Dock("bag", GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG),
+                GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_5)),
+            Dock("bank", GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK),
+                GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_6)),
+            { type = "button", name = GetString(SI_LIBFURY_W_OPEN_THE_WINDOW),
+                tooltip = GetString(SI_FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS),
               func = function() FIL.ToggleBrowser() end },
             { type = "description", text = GetString(SI_FURYSINVENTORYLEDGER_SH_WINDOW_1) },
             { type = "description", text = GetString(SI_FURYSINVENTORYLEDGER_SH_WINDOW_2) },
@@ -1739,7 +1756,8 @@ local function StepCopy()
               func = function() FIL.OpenWindow() end },
             { type = "dropdown", name = GetString(SI_FURYSINVENTORYLEDGER_SEPARATOR),
               tooltip = GetString(SI_FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE_2),
-              choices = { GetString(SI_FURYSINVENTORYLEDGER_TAB), GetString(SI_FURYSINVENTORYLEDGER_COMMA) }, choicesValues = { "tab", "comma" },
+              choices = { GetString(SI_FURYSINVENTORYLEDGER_TAB), GetString(SI_FURYSINVENTORYLEDGER_COMMA) },
+                  choicesValues = { "tab", "comma" },
               getFunc = function() return SV.settings.sep end,
               setFunc = function(value) SV.settings.sep = value end },
             { type = "description", text = GetString(SI_FURYSINVENTORYLEDGER_SH_COPY_PICK) },
@@ -1980,7 +1998,8 @@ local function OnLoaded(_, addonName)
     EVENT_MANAGER:RegisterForEvent(FIL.name, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnSlotUpdate)
     -- Only real item changes (added, removed, stack size). Skips durability, charge and other updates
     -- that fire constantly in combat and never change what you own.
-    EVENT_MANAGER:AddFilterForEvent(FIL.name, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_INVENTORY_UPDATE_REASON, INVENTORY_UPDATE_REASON_DEFAULT)
+    EVENT_MANAGER:AddFilterForEvent(FIL.name, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_INVENTORY_UPDATE_REASON,
+        INVENTORY_UPDATE_REASON_DEFAULT)
     -- Gold, AP, Tel Var, vouchers and the rest: keep the wallet current for the summary's running totals.
     EVENT_MANAGER:RegisterForEvent(FIL.name, EVENT_CURRENCY_UPDATE, function() Mark("cur") end)
     EVENT_MANAGER:RegisterForEvent(FIL.name, EVENT_OPEN_BANK, OnOpenBank)
@@ -2036,7 +2055,8 @@ local function OnLoaded(_, addonName)
     FIL.HookTooltips()
     FurysInventoryLedgerSummary:GetNamedChild("FindBg"):GetNamedChild("Edit"):SetDefaultText(GetString(SI_FURYSINVENTORYLEDGER_FIND_AN_ITEM_OR_SET))
 
-    FIL.Theme.Slash(Slash, "/furyledger", "/fledger", "/ledger", "/finv")   -- /ledger only when it is free; /finv (Inventory Toolset name), also only when free
+    FIL.Theme.Slash(Slash, "/furyledger", "/fledger", "/ledger",
+        "/finv")   -- /ledger only when it is free; /finv (Inventory Toolset name), also only when free
     BuildSettings()
     FIL.newInstall = newInstall
 end
