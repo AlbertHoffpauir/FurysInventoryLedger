@@ -1,4 +1,4 @@
--- Fury's Inventory Toolset - summary page
+-- Fury's Inventory Toolset - summary page.
 -- Totals by location, item type and quality, currency running totals with day-over-day and
 -- week-over-week changes, most-owned items and a line per character.
 
@@ -7,8 +7,8 @@ local FIL = FurysInventoryLedger
 local T = FIL.Theme   -- Fury Night colors and fonts (LibFury)
 
 local BASE_WIDTH = 920      -- the page in the smallest window (980 wide)
-local CONTENT_WIDTH = 920   -- 1.8.14: the page follows the window; set each time it is drawn
-local ROW_H         = 28   -- 1.8.10: the same row height as the other Fury windows
+local CONTENT_WIDTH = 920   -- the page follows the window; set each time it is drawn
+local ROW_H         = 28   -- the same row height as the other Fury windows
 local TOP_ITEMS     = 25
 local HISTORY_DAYS  = 120
 
@@ -16,9 +16,7 @@ local LOCATION_ORDER = {
     "Character", "Companion", "Bank", "Craft Bag", "House Storage", "Furniture Vault", "Placed in House",
 }
 
-------------------------------------------------------------------------------
 -- Numbers and dates
-------------------------------------------------------------------------------
 local function Num(n)
     return LibFury.Num(n or 0)
 end
@@ -43,7 +41,7 @@ end
 
 -- Gold amount with the game's own coin icon.
 local function Gold(n)
-    if LibFury:HidesGold() then return LibFury.MASK_TEXT end   -- 1.8.20: Stealth mode (LibFury)
+    if LibFury:HidesGold() then return LibFury.MASK_TEXT end   -- Stealth mode (LibFury)
     return ZO_Currency_FormatKeyboard(CURT_MONEY, n or 0, ZO_CURRENCY_FORMAT_AMOUNT_ICON)
 end
 
@@ -59,9 +57,7 @@ local function Pct(part, whole)
     return string.format("%.1f%%", part * 100 / whole)
 end
 
-------------------------------------------------------------------------------
 -- Aggregation
-------------------------------------------------------------------------------
 local function Bump(tbl, key, qty, value, market)
     local e = tbl[key]
     if not e then
@@ -87,8 +83,7 @@ local function ByQtyDesc(a, b)
     return a.name < b.name
 end
 
--- 2026.12.21.03 (ESO Profiler: sorting every item you own to show the top ones took most of a
--- redraw): the first `count` values in `less` order, without sorting the whole table.
+-- The first `count` values in `less` order, without sorting the whole table.
 local function TopValues(tbl, less, count)
     local top = {}
     for _, v in pairs(tbl) do
@@ -111,9 +106,9 @@ function FIL.SummaryAggregate()
     local goldName = zo_strformat("<<1>>", GetCurrencyName(CURT_MONEY, false, false))
     local furnType = GetString("SI_ITEMTYPE", ITEMTYPE_FURNISHING)
 
-    -- 2026.12.16.01: market value (Price.lua), when it is turned on and a price addon is there.
-    -- A price not looked up yet is noted (P.Want) and r.reading is set: the Summary draws again
-    -- once the prices are in (Draw starts that).
+    -- Market value (Price.lua), when it is turned on and a price addon is there. A price not looked up
+    -- yet is noted (P.Want) and r.reading is set: the Summary draws again once the prices are in (Draw
+    -- starts that).
     local P = FIL.Price
     local market = P.On() and P.Source() ~= nil
     if market then P.Begin() end
@@ -199,9 +194,7 @@ function FIL.SummaryAggregate()
     return r
 end
 
-------------------------------------------------------------------------------
 -- Daily snapshots for the change columns
-------------------------------------------------------------------------------
 local function SaveSnapshot(acct, snap)
     acct.history = acct.history or {}
     acct.history[Day(0)] = snap
@@ -218,7 +211,7 @@ function FIL.RecordSnapshot(r)
     r = r or FIL.SummaryAggregate()
     local snap = { items = r.qty, value = r.value, cur = {} }
     for name, c in pairs(r.cur) do snap.cur[name] = c.total end
-    -- 2026.12.16.01: the market value, once every price is in (a half-read total is not saved)
+    -- The market value, once every price is in (a half-read total is not saved)
     local today = acct.history and acct.history[Day(0)]
     if r.marketOn and not r.reading then
         snap.market = r.market
@@ -228,11 +221,8 @@ function FIL.RecordSnapshot(r)
     SaveSnapshot(acct, snap)
 end
 
--- 2026.12.13.04: today's totals on the way out of the game (logout, character switch, quit,
--- reload): how many items and how much of each currency, counted from the saved lists alone.
--- The vendor value is left to the Summary (FIL.RecordSnapshot, each time it is drawn): adding it
--- up means asking the game about every different item you own, and that was done here, in one
--- frame, at every logout. A value the Summary saved earlier today is kept.
+-- Today's totals on the way out of the game (logout, character switch, quit, reload): how many items
+-- and how much of each currency, counted from the saved lists alone.
 function FIL.RecordTotals()
     local acct = FIL.GetAccount()
     if not acct then return end
@@ -252,12 +242,12 @@ function FIL.RecordTotals()
     for _, cont in pairs(acct.shared) do add(cont) end
     local today = acct.history and acct.history[Day(0)]
     snap.value = today and today.value
-    snap.market = today and today.market   -- 2026.12.16.01
+    snap.market = today and today.market
     SaveSnapshot(acct, snap)
 end
 
--- Latest snapshot dated on or before the given day. With `field`, the latest one that holds
--- that total (2026.12.13.04: a day the Summary was not opened has no vendor value).
+-- Latest snapshot dated on or before the given day. With `field`, the latest one that holds that total
+-- (a day the Summary was not opened has no vendor value).
 local function Baseline(history, onOrBefore, field)
     local best
     for day, snap in pairs(history) do
@@ -266,9 +256,7 @@ local function Baseline(history, onOrBefore, field)
     return best and history[best], best
 end
 
-------------------------------------------------------------------------------
 -- Drawing: a pool of labels and textures inside the scroll child
-------------------------------------------------------------------------------
 local child
 local labels, textures = {}, {}
 local usedLabels, usedTextures = 0, 0
@@ -285,16 +273,15 @@ end
 
 local function ResetCanvas()
     CONTENT_WIDTH = zo_max(BASE_WIDTH, zo_floor(FurysInventoryLedgerSummary:GetWidth()) - 60)
-    -- 2026.12.13.02: a place can be counted before its control is made (see "in chunks" below)
+    -- A place can be counted before its control is made (see "in chunks" below)
     for i = 1, zo_min(usedLabels, #labels) do labels[i]:SetHidden(true) end
     for i = 1, zo_min(usedTextures, #textures) do textures[i]:SetHidden(true) end
     usedLabels, usedTextures, y = 0, 0, 0
     FIL.SummaryNewDraw()
 end
 
--- 1.8.18: the labels and fills are made by these two, either while drawing or ahead of time
--- (WarmSummary below). Making about 900 of them in one go was most of the freeze the first
--- time the Summary opened.
+-- The labels and fills are made by these two, either while drawing or ahead of time (WarmSummary
+-- below). Making about 900 of them in one go was most of the freeze the first time the Summary opened.
 local function MakeLabel(i)
     local l = WINDOW_MANAGER:CreateControl("FurysInventoryLedgerSummaryLabel" .. i, child, CT_LABEL)
     l:SetVerticalAlignment(TEXT_ALIGN_CENTER)
@@ -316,13 +303,9 @@ local function MakeRect(i)
     return t
 end
 
--- 2026.12.13.02: in chunks. On a character where the rows were not made ahead, drawing the
--- Summary had to make about a thousand controls in one frame (a freeze of a second or more).
--- Now one drawing makes at most MAKE_FIRST new controls. Every row past that is noted and made
--- over the next frames, top to bottom. Controls that already exist are used at once, as before,
--- so a later drawing is complete in one go.
--- 2026.12.13.12: the noted rows are made through LibAsync, one control per step, as many each
--- frame as this computer's frame time has room for. It was 20 a frame on every computer.
+-- In chunks. On a character where the rows were not made ahead, drawing the Summary had to make about
+-- a thousand controls in one frame (a freeze of a second or more). Now one drawing makes at most
+-- MAKE_FIRST new controls.
 local MAKE_FIRST = 40
 local chunkTask = LibAsync:Create("FurysInventoryLedgerSummaryChunks")
 local waiting, nextWaiting = {}, 1
@@ -416,8 +399,8 @@ local function Section(title, note)
     y = y + 6
 end
 
--- 1.8.13 (Albert: "numbers are wider" in the header font): text widths, measured with a
--- hidden label, so number columns and tiles can make room for their digits.
+-- Text widths, measured with a hidden label, so number columns and tiles can make room for their
+-- digits.
 local measure
 local function TextWidth(font, text)
     if not measure then
@@ -428,7 +411,7 @@ local function TextWidth(font, text)
     text = tostring(text or ""):gsub("|c%x%x%x%x%x%x", ""):gsub("|r", "")
     local icons = 0
     text = text:gsub("|t(%d+):[^|]*|t", function(size) icons = icons + tonumber(size); return "" end)
-    -- 2026.12.23.01 (full review E7): GetStringWidth is in pixels, columns are in UI units
+    -- GetStringWidth is in pixels, columns are in UI units
     return measure:GetStringWidth(text) / GetUIGlobalScale() + icons
 end
 
@@ -476,7 +459,7 @@ end
 -- cols: { { title, width, align }, ... }
 -- rows: list of { cells = {...}, dim = bool, colors = { [column] = color } }
 local function Table(cols, rows)
-    -- 1.8.14: in a wider window the extra room is shared out over the columns.
+    -- In a wider window the extra room is shared out over the columns.
     local extra = CONTENT_WIDTH - BASE_WIDTH
     if extra > 0 then
         local total, spread = 0, {}
@@ -504,7 +487,7 @@ local function Table(cols, rows)
     end
 end
 
--- 2026.12.16.01: seven tiles with Market value on; they get narrower to fit the page.
+-- Seven tiles with Market value on; they get narrower to fit the page.
 local tileCount = 6
 local function Tile(index, value, caption, change, delta, valueColor, changeColor)
     local gap = 10
@@ -521,9 +504,7 @@ local function Tile(index, value, caption, change, delta, valueColor, changeColo
     NewLabel(x + 8, y + 60, width - 16, 20, change or "", LibFury.FONT_16, changeColor or ChangeColor(delta), TEXT_ALIGN_CENTER)
 end
 
-------------------------------------------------------------------------------
 -- The page
-------------------------------------------------------------------------------
 local RIGHT, LEFT = TEXT_ALIGN_RIGHT, TEXT_ALIGN_LEFT
 
 local FIND_ROWS = 150
@@ -601,7 +582,7 @@ local function GoldChart(history, goldName)
         local g = history[day].cur[goldName]
         -- the lowest day still gets a short bar, so every saved day is visible
         local h = 8 + ((span > 0) and math.floor((g - low) * (CHART_H - 8) / span) or 0)
-        NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD or (T.ESO and T.MUTED or T.VIOLET))   -- 2026.12.19.04: the ESO theme's accent is white; its bars are the game's grey-tan
+        NewRect(LABEL_W + (i - 1) * barW, y + CHART_H - h, math.max(barW - 2, 1), h, (i == #days) and T.GOLD or (T.ESO and T.MUTED or T.VIOLET))   -- the ESO theme's accent is white; its bars are the game's grey-tan
     end
     y = y + CHART_H + 6
     NewLabel(LABEL_W, y, plotW, 18, GetString(SI_FURYSINVENTORYLEDGER_EACH_BAR_IS_ONE_SAVED_DAY), LibFury.FONT_16, T.MUTED)
@@ -613,7 +594,7 @@ local function Draw()
     local acct = FIL.GetAccount()
     local r = FIL.SummaryAggregate()
     FIL.RecordSnapshot(r)
-    -- 2026.12.16.01: prices still to look up are looked up in steps; then the page is drawn again
+    -- Prices still to look up are looked up in steps; then the page is drawn again
     if r.reading then
         FIL.Price.Warm("summary", function()
             if SCENE_MANAGER:IsShowing(FIL.SUMMARY_SCENE) then FIL.RefreshSummary() end
@@ -623,14 +604,14 @@ local function Draw()
     local history = acct.history or {}
     local yesterday, yDay = Baseline(history, Day(1))
     local lastWeek, wDay  = Baseline(history, Day(7))
-    -- 2026.12.13.04: the vendor value is only saved on days the Summary is opened, so its change
-    -- is counted from the last such day (the tile names the day when it is not yesterday).
+    -- The vendor value is only saved on days the Summary is opened, so its change is counted from the
+    -- last such day (the tile names the day when it is not yesterday).
     local valueBase, vDay = Baseline(history, Day(1), "value")
-    local marketBase, mDay = Baseline(history, Day(1), "market")   -- 2026.12.16.01
+    local marketBase, mDay = Baseline(history, Day(1), "market")
     local P = FIL.Price
 
-    -- Characters on this account right now, to tell scanned, missing and deleted ones apart.
-    -- 2026.12.22.01: from the one list every Fury addon reads (LibFury.Chars)
+    -- Characters on this account right now, to tell scanned, missing and deleted ones apart. From the
+    -- one list every Fury addon reads (LibFury.Chars)
     local onAccount, mine = {}, LibFury.Chars.List()
     local numOnAccount = #mine
     for _, entry in ipairs(mine) do onAccount[entry.id] = entry.name end
@@ -667,7 +648,7 @@ local function Draw()
     end
     local itemsText, itemsDelta = vsYesterday(r.qty, "items")
     local goldText,  goldDelta  = vsYesterday(r.gold, nil, r.goldName)
-    if LibFury:HidesGold() then goldText, goldDelta = "", nil end   -- 1.8.20: Stealth mode
+    if LibFury:HidesGold() then goldText, goldDelta = "", nil end   -- Stealth mode
     local valueText, valueDelta = vsYesterday(r.value, "value", nil, valueBase, vDay)
     tileCount = r.marketOn and 7 or 6
     Tile(1, Num(r.qty),    GetString(SI_INVENTORY_MODE_ITEMS),           itemsText, itemsDelta)
@@ -675,7 +656,7 @@ local function Draw()
     Tile(3, Num(r.stacks), GetString(SI_FURYSINVENTORYLEDGER_STACKS),          "")
     Tile(4, Gold(r.gold),  r.goldName,        goldText, goldDelta, T.GOLD)
     Tile(5, Num(r.value),  GetString(SI_FURYSINVENTORYLEDGER_VENDOR_VALUE),    valueText, valueDelta)
-    -- 2026.12.16.01: Market value, with how old the prices are when they are out of date
+    -- Market value, with how old the prices are when they are out of date
     if r.marketOn then
         if r.reading then
             Tile(6, "...", GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE), GetString(SI_FURYSINVENTORYLEDGER_READING_PRICES), nil, nil, T.MUTED)
@@ -690,7 +671,7 @@ local function Draw()
         (scanned < numOnAccount) and (GetString(SI_FURYSINVENTORYLEDGER_LOG_IN_ON_THE_REST)) or GetString(SI_FURYSINVENTORYLEDGER_ALL_READ))
     y = y + 86
 
-    -- 2026.12.16.01: where the market value comes from, and what to know about it
+    -- Where the market value comes from, and what to know about it
     if P.On() then
         local small = LibFury.FONT_16
         y = y + 6
@@ -759,7 +740,7 @@ local function Draw()
         local amount = isGold and T.GOLD or T.TEXT
         local changeY = dY and (c.total - dY)
         local changeW = dW and (c.total - dW)
-        -- 1.8.21: in Stealth mode the whole gold row reads ••• (characters, bank, total, both changes)
+        -- In Stealth mode the whole gold row reads ••• (characters, bank, total, both changes)
         local secret = isGold and LibFury:HidesGold()
         local mask = LibFury.MASK_TEXT
         if secret then changeY, changeW = nil, nil end
@@ -786,7 +767,7 @@ local function Draw()
 
     GoldChart(history, r.goldName)
 
-    -- 2026.12.16.01: the Market value column, when it is on
+    -- The Market value column, when it is on
     local function MarketCell(e)
         if r.reading then return "..." end
         return Num(e.market)
@@ -949,23 +930,21 @@ local function Draw()
     NewRect(0, y, CONTENT_WIDTH, 1, ZO_ColorDef:New(0, 0, 0, 0))   -- sets the scroll extent
 end
 
-------------------------------------------------------------------------------
 -- Window
-------------------------------------------------------------------------------
 function FIL.OpenSummary()
     local win = FurysInventoryLedgerSummary
     local scroll = win:GetNamedChild("Body")
     child = scroll:GetNamedChild("ScrollChild")
-    if FIL.summaryResize then FIL.summaryResize:Fit() end   -- 1.8.14: saved size, inside the screen
+    if FIL.summaryResize then FIL.summaryResize:Fit() end   -- saved size, inside the screen
     Draw()
     FIL.NotePool()
-    -- 2026.12.13.01: which characters open the Summary (WarmSummary makes rows ahead only for them)
+    -- Which characters open the Summary (WarmSummary makes rows ahead only for them)
     local sv = FIL.GetSV()
     sv.summaryUsed = sv.summaryUsed or {}
     sv.summaryUsed[GetCurrentCharacterId()] = GetTimeStamp()
     ZO_Scroll_ResetToTop(scroll)
     SCENE_MANAGER:Show(FIL.SUMMARY_SCENE)
-    FIL.WalkthroughIfPending()   -- 1.8.22: Start here, the first time on a new install
+    FIL.WalkthroughIfPending()   -- Start here, the first time on a new install
 end
 
 -- The Find box: redraw a moment after the last key, so typing stays smooth.
@@ -995,8 +974,8 @@ function FIL.RefreshSummary()
     FIL.NotePool()
 end
 
--- 1.8.18: how many labels and fills the Summary needed, kept for the next session (at most
--- POOL_CAP of each), so WarmSummary knows how many to make ahead.
+-- How many labels and fills the Summary needed, kept for the next session (at most POOL_CAP of each),
+-- so WarmSummary knows how many to make ahead.
 local POOL_CAP = 1500
 function FIL.NotePool()
     local pool = FIL.GetSV().summaryPool or {}
@@ -1005,19 +984,17 @@ function FIL.NotePool()
     FIL.GetSV().summaryPool = pool
 end
 
--- 1.8.18: makes the Summary's labels and fills ahead, a few each frame and never in combat,
--- so opening it later doesn't freeze the game while they are made. Only for players who have
--- opened the Summary before: for anyone else this makes nothing.
--- 2026.12.13.12: through LibAsync, one control per step (it was 8 a frame on every computer).
+-- Makes the Summary's labels and fills ahead, a few each frame and never in combat, so opening it
+-- later doesn't freeze the game while they are made. Only for players who have opened the Summary
+-- before: for anyone else this makes nothing.
 local warmTask = LibAsync:Create("FurysInventoryLedgerWarm")
 local WARM_COMBAT_WAIT_MS = 1000
 local WARM_USED_S = 7 * 86400
 function FIL.WarmSummary()
     local pool = FIL.GetSV().summaryPool
     if not pool then return end
-    -- 2026.12.13.01: only on a character that opened the Summary in the last seven days. It used
-    -- to make about a thousand controls after every login of every character, also the ones
-    -- that never open it.
+    -- Only on a character that opened the Summary in the last seven days. It used to make about a
+    -- thousand controls after every login of every character, also the ones that never open it.
     local used = FIL.GetSV().summaryUsed
     local last = used and used[GetCurrentCharacterId()]
     if not last or GetTimeStamp() - last > WARM_USED_S then return end
@@ -1049,7 +1026,7 @@ function FIL.SummaryToCopy()
     FIL.OpenWindow()
 end
 
--- 1.8.20: Stealth mode turned on or off (LibFury): the open summary and list are drawn again.
+-- Stealth mode turned on or off (LibFury): the open summary and list are drawn again.
 T.OnStealth(function()
     if SCENE_MANAGER:IsShowing(FIL.SUMMARY_SCENE) then FIL.RefreshSummary() end
     if not FurysInventoryLedgerWindow:IsHidden() then FIL.OpenWindow() end

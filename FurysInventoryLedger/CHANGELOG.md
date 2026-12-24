@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.03
+- Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
+
 ## 2026.12.23.02
 - The save on the way out of the game can no longer stop Log Out or Quit from working if it ever hits an error: it now runs after the game's own function instead of in front of it.
 

@@ -16,9 +16,7 @@ local function Num(n) return LibFury.Num(n) end
 
 local function Settings() return FIL.GetSettings() end
 
-------------------------------------------------------------------------------
 -- D3a: bag and bank space low (on at install, the one kind of tile that is)
-------------------------------------------------------------------------------
 local function LowLimit() return Settings().ccLowSpace or LOW_SPACE end
 
 -- { { place, free } } for each place at or below the limit, and the free slots of both.
@@ -56,9 +54,7 @@ CC:RegisterTile({
     open = function() FIL.OpenSummary() end,
 })
 
-------------------------------------------------------------------------------
 -- D3b: craft bag materials below the amounts on your watch list
-------------------------------------------------------------------------------
 -- The watch list, as typed in the settings: one "Name = amount" per line.
 local function WatchList()
     local list = {}
@@ -129,9 +125,7 @@ CC:RegisterTile({
     open = function() FIL.OpenSettings() end,
 })
 
-------------------------------------------------------------------------------
 -- D3c: gold on all your characters and in the bank
-------------------------------------------------------------------------------
 local goldName
 local function GoldOf(acct)
     goldName = goldName or zo_strformat("<<1>>", GetCurrencyName(CURT_MONEY, false, false))
@@ -157,7 +151,7 @@ CC:RegisterTile({
     tip = function()
         local lines = { GetString(SI_FURYSINVENTORYLEDGER_GOLD_ON_EVERY_CHARACTER_OF_EACH) }
         local keys = {}
-        -- 1.8.20: in Stealth mode (LibFury) hidden accounts are left out and gold reads •••
+        -- In Stealth mode (LibFury) hidden accounts are left out and gold reads •••
         for key in pairs(FIL.GetAllAccounts()) do
             if not FIL.Theme.HiddenAccount(key) then keys[#keys + 1] = key end
         end
@@ -169,10 +163,8 @@ CC:RegisterTile({
     open = function() FIL.OpenSummary() end,
 })
 
-------------------------------------------------------------------------------
 -- D3d: guild store listings about to run out. The game only shows your listings at a guild
 -- trader, so they are written down each time you look at them there.
-------------------------------------------------------------------------------
 local function ReadListings()
     local guildId = GetSelectedTradingHouseGuildId()
     if not guildId or guildId == 0 then return end
@@ -263,10 +255,8 @@ CC:RegisterTile({
     end,
 })
 
-------------------------------------------------------------------------------
--- 2026.12.21.08 (one-product review, C6): Coming up. Per guild, the next listing that runs out within a
--- week, as of your last look at your listings there. A click opens the Ledger.
-------------------------------------------------------------------------------
+-- Coming up. Per guild, the next listing that runs out within a week, as of your last look at your
+-- listings there. A click opens the Ledger.
 if CC.RegisterTimeline then
     local WEEK = 7 * DAY
     CC:RegisterTimeline({
@@ -295,9 +285,7 @@ if CC.RegisterTimeline then
     })
 end
 
-------------------------------------------------------------------------------
 -- The settings for these tiles, on this addon's settings page (only with the Command Center).
-------------------------------------------------------------------------------
 function FIL.CommandCenterOptions(options)
     options[#options + 1] = { type = "header", name = GetString(SI_LIBFURY_W_COMMAND_CENTER_TILES), fixed = true, tip = GetString(SI_FURYSINVENTORYLEDGER_THIS_ADDON_S_TILES_ON_THE) }
     options[#options + 1] = { type = "description",
