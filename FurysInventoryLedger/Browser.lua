@@ -392,7 +392,7 @@ local function MakeTypeButtons()
     local prev
     for _, cat in ipairs(TYPES) do
         local icons = ZO_ItemFilterUtils.GetItemTypeDisplayCategoryFilterIcons(cat)
-        local b = WINDOW_MANAGER:CreateControl(holder:GetName() .. "Type" .. cat, holder, CT_BUTTON)
+        local b = LibFury.Make(holder:GetName() .. "Type" .. cat, holder, "Button", { OnClicked = function() OnTypeClicked(cat) end })
         b:SetDimensions(40, 40)
         if prev then b:SetAnchor(LEFT, prev, RIGHT, 4, 0) else b:SetAnchor(LEFT, holder, LEFT, 0, 0) end
         b:SetNormalTexture(icons.up)
@@ -405,7 +405,6 @@ local function MakeTypeButtons()
         light:SetAnchor(BOTTOMRIGHT, b, BOTTOMRIGHT, 2, 2)
         light:SetAlpha(0.35)
         b.light = light
-        b:SetHandler("OnClicked", function() OnTypeClicked(cat) end)
         local name = GetString("SI_ITEMTYPEDISPLAYCATEGORY", cat)
         T.Tip(b, cat == ITEM_TYPE_DISPLAY_CATEGORY_ALL and (GetString(SI_LIBFURY_W_ALL_TYPES)) or
             { title = name, text = zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_CLICK_SHOW_ONLY_TYPE), name) })
@@ -530,7 +529,6 @@ local function PaintRows()
         row:SetAnchor(TOPLEFT, list, TOPLEFT, 0, (i - 1) * ROW_HEIGHT)
         row:SetAnchor(TOPRIGHT, list, TOPRIGHT, -BAR_W, (i - 1) * ROW_HEIGHT)
         row.highlight = WINDOW_MANAGER:CreateControlFromVirtual(row:GetName() .. "Highlight", row, "ZO_ThinListHighlight")
-        row:SetHandler("OnMouseWheel", function(_, delta) FIL.BrowserWheel(delta) end)
         rowControls[i] = row
         if worthLaidOut then LayOutRow(row, true) end
     end

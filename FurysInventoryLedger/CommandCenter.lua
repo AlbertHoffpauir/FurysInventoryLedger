@@ -295,7 +295,8 @@ if CC.RegisterTimeline then
                 if first then
                     items[#items + 1] = { at = first.e,
                         text = string.format(GetString(SI_FURYSINVENTORYLEDGER_LISTING_ENDS), first.n),
-                        sub = guild.name .. (count > 1 and (", " .. zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_MORE), count - 1)) or ""),
+                        sub = guild.name .. (count > 1 and (", " .. zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_MORE), count - 1))
+                            or ""),
                         open = function() FIL.OpenSummary() end }
                 end
             end

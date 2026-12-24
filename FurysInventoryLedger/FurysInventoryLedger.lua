@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.24.02"
+FIL.version = "2026.12.24.03"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1391,7 +1391,8 @@ local function BuildSettings()
             tip = GetString(SI_FURYSINVENTORYLEDGER_THE_WHOLE_LIST_AS_TEXT_TO) },
         { type = "dropdown", name = GetString(SI_FURYSINVENTORYLEDGER_SEPARATOR),
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE),
-          choices = { GetString(SI_FURYSINVENTORYLEDGER_TAB), GetString(SI_FURYSINVENTORYLEDGER_COMMA) }, choicesValues = { "tab", "comma" },
+          choices = { GetString(SI_FURYSINVENTORYLEDGER_TAB), GetString(SI_FURYSINVENTORYLEDGER_COMMA) },
+              choicesValues = { "tab", "comma" },
           getFunc = function() return SV.settings.sep end,
           setFunc = function(value) SV.settings.sep = value end },
         { type = "button", name = GetString(SI_FURYSINVENTORYLEDGER_OPEN_THE_COPY_WINDOW),
@@ -1497,7 +1498,7 @@ local function BuildSettings()
 
     }
     -- The Command Center tiles' settings, when the Command Center is installed (CommandCenter.lua)
-    if FIL.CommandCenterOptions then FIL.CommandCenterOptions(options) end
+    if FurysCommandCenter then FIL.CommandCenterOptions(options) end
     -- The Windows tools box (it was "Export to Excel (Windows)") sits last, after the tiles.
     local windowsTools = {
         { type = "header", name = GetString(SI_LIBFURY_W_WINDOWS_TOOLS), fixed = true,
@@ -1819,7 +1820,7 @@ local function StepDone()
         { type = "description", text = GetString(SI_FURYSINVENTORYLEDGER_SH_DONE_LOOKS) },
     }
     -- With Fury's Command Center: where this addon's tiles are set (the slider used to sit in "Fill the list").
-    if FIL.CommandCenterOptions then
+    if FurysCommandCenter then
         controls[#controls + 1] = { type = "description", text = GetString(SI_FURYSINVENTORYLEDGER_SH_DONE_TILES) }
     end
     controls[#controls + 1] = { type = "description", text = GetString(SI_FURYSINVENTORYLEDGER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK) }
@@ -2068,7 +2069,8 @@ local function OnLoaded(_, addonName)
     T.TitleIcons(FurysInventoryLedgerSummary, FurysInventoryLedgerSummary:GetNamedChild("Settings"))
 
     FIL.HookTooltips()
-    FurysInventoryLedgerSummary:GetNamedChild("FindBg"):GetNamedChild("Edit"):SetDefaultText(GetString(SI_FURYSINVENTORYLEDGER_FIND_AN_ITEM_OR_SET))
+    FurysInventoryLedgerSummary:GetNamedChild("FindBg"):GetNamedChild("Edit"):SetDefaultText(
+        GetString(SI_FURYSINVENTORYLEDGER_FIND_AN_ITEM_OR_SET))
 
     FIL.Theme.Slash(Slash, "/furyledger", "/fledger", "/ledger",
         "/finv")   -- /ledger only when it is free; /finv (Inventory Toolset name), also only when free

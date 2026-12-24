@@ -388,10 +388,12 @@ local function AddOwnedLine(tooltip, link)
     local r, g, b = FIL.Theme.VIOLET:UnpackRGB()
     if not FIL.GetSettings().tooltipLines then
         if entry.qty > 0 then
-            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_YOU_OWN), LibFury.Num(entry.qty), PlacesText(entry, 6)), TIP_FONT,
+            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_YOU_OWN), LibFury.Num(entry.qty), PlacesText(entry, 6)),
+                TIP_FONT,
                 r, g, b)
         else
-            tooltip:AddLine(string.format(GetString(SI_FURYSINVENTORYLEDGER_IN_GUILD_BANKS_PLACES), PlacesText(entry, 6)), TIP_FONT, r, g, b)
+            tooltip:AddLine(string.format(GetString(SI_FURYSINVENTORYLEDGER_IN_GUILD_BANKS_PLACES), PlacesText(entry, 6)), TIP_FONT, r,
+                g, b)
         end
         return
     end
@@ -407,7 +409,8 @@ local function AddOwnedLine(tooltip, link)
     tooltip:AddLine(head, TIP_FONT, r, g, b)
     for i, p in ipairs(entry.places) do
         if i > TIP_MAX_PLACES then
-            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_AND_MORE_PLACES), #entry.places - TIP_MAX_PLACES), TIP_FONT, r, g,
+            tooltip:AddLine(zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_AND_MORE_PLACES), #entry.places - TIP_MAX_PLACES), TIP_FONT,
+                r, g,
                 b)
             break
         end

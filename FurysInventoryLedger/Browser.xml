@@ -7,6 +7,7 @@
             <OnMouseExit>FurysInventoryLedger.BrowserRowExit(self)</OnMouseExit>
             <OnMouseUp>FurysInventoryLedger.BrowserRowClick(self, button, upInside)</OnMouseUp>
             <OnMouseDoubleClick>FurysInventoryLedger.BrowserRowDoubleClick(self, button)</OnMouseDoubleClick>
+            <OnMouseWheel>FurysInventoryLedger.BrowserWheel(delta)</OnMouseWheel>
             <Controls>
                 <Texture name="$(parent)Icon">
                     <Dimensions x="36" y="36" />

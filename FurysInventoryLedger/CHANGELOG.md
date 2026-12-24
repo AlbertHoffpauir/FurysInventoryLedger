@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.24.03
+- Tidier code, nothing you see changes: every finding of the addon checker is fixed (long lines, crammed lines, small helpers the game already has).
+- Windows with many rows, headers or tabs get their mouse handlers from a template, so opening them makes fewer slow game calls.
+- Needs LibFury 2026.12.24.13.
+
 ## 2026.12.24.02
 - The coin in the inventory window now follows the Account filter: tick accounts there and its pop-up adds up the currencies of those accounts only, and names them. With none ticked it still counts every account.
 - Every currency has the game's icon in front of its name, in the coin's pop-up and in the Summary's Currencies table.

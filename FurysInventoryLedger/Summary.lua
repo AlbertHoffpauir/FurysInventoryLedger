@@ -687,7 +687,8 @@ local function Draw()
                 NewLabel(0, y, CONTENT_WIDTH, 20, old, small, T.WARN)
                 y = y + 22
             end
-            NewLabel(0, y, CONTENT_WIDTH, 20, zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE_SOURCE_ONLY_UNBOUND), P.HowText()),
+            NewLabel(0, y, CONTENT_WIDTH, 20, zo_strformat(GetString(SI_FURYSINVENTORYLEDGER_MARKET_VALUE_SOURCE_ONLY_UNBOUND),
+                P.HowText()),
                 small, T.MUTED)
             y = y + 22
             if r.noPrice > 0 and not r.reading then
