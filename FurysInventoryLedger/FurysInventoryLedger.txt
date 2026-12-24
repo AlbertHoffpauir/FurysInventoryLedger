@@ -5,7 +5,7 @@
 ## AddOnVersion: 2026122302
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysInventoryLedger_SV
-## DependsOn: LibAddonMenu-2.0>=43 LibAsync>=30106 LibFury>=2026122202
+## DependsOn: LibAddonMenu-2.0>=43 LibAsync>=30106 LibFury>=2026122307
 ## OptionalDependsOn: FurysCommandCenter LibPrice TamrielTradeCentre MasterMerchant ArkadiusTradeTools
 
 lang/strings.lua
