@@ -638,7 +638,7 @@ local function ShowingText(f)
 end
 
 -- Rows i to j share a name: the one with the most comes first.
-local function MostFirst(rows, i, j)
+local function MostFirstInRun(rows, i, j)
     local run = {}
     for k = i, j do run[#run + 1] = rows[k] end
     table.sort(run, function(a, b) return a.qty > b.qty end)
@@ -678,7 +678,7 @@ local function SortRows(rows)
             local j = i
             local low = rows[i].entry.info.lowName
             while j < n and rows[j + 1].entry.info.lowName == low do j = j + 1 end
-            if j > i then MostFirst(rows, i, j) end
+            if j > i then MostFirstInRun(rows, i, j) end
             i = j + 1
         end
     end

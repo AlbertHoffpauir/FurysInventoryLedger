@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.05
+- Fix: an error in the item browser ("number expected for loop variables") after the 2026.12.23.04 code tidy. Two helpers shared one name.
+
 ## 2026.12.23.04
 - Nothing changes in game. Thirteen functions that nested four to six levels deep were untangled so the code is easier to read.
 
