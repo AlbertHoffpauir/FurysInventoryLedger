@@ -49,15 +49,19 @@ Ever wonder where that one item went, or how many of something you really have? 
 [*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the summary's title bar, or type [FONT="Courier New"][B]/fledger start[/B][/FONT].
 [/LIST]
-The 6 steps:
-[LIST=1]
-[*][B]Welcome to Fury's Inventory Toolset[/B]: One list of everything you own: every character, the bank, the craft bag and your houses.
-[*][B]Open it and fill it[/B]: The summary is the main window. A list called Still to read tells you what is missing.
-[*][B]Find anything you own[/B]: Looking for an item? The addon knows where it is.
-[*][B]The inventory window[/B]: A second window lists every item on every account. It can sit beside your bag or the bank.
-[*][B]Extras: worth and copy[/B]: See what it is all worth. Copy your list into a spreadsheet.
-[*][B]You're set[/B]: Good work. Here is what you turned on.
-[/LIST][/SPOILER]
+The 6 steps. The pictures are examples, with the suggested switches clicked on.
+[B]1. Welcome to Fury's Inventory Toolset[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/start-1.jpg[/IMG]
+[B]2. Open it and fill it[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/start-2.jpg[/IMG]
+[B]3. Find anything you own[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/start-3.jpg[/IMG]
+[B]4. The inventory window[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/start-4.jpg[/IMG]
+[B]5. Extras: worth and copy[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/start-5.jpg[/IMG]
+[B]6. You're set[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/start-6.jpg[/IMG][/SPOILER]
 [B]Every feature[/B]
 [SPOILER][COLOR="#5CC2FF"][B]The summary[/B][/COLOR]
 Type [FONT="Courier New"][B]/fledger[/B][/FONT]. It's one long page. Scroll down to see it all.
