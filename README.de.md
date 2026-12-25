@@ -40,26 +40,22 @@ Das ist alles. Ab jetzt hält sich die Liste beim Spielen von selbst auf dem neu
 
 ## Die Anleitung „Hier starten“
 
-Hier starten ist eine kurze Tour, die dich Schritt für Schritt durch das Addon führt. Jeder Schritt hat eine Idee und ein paar Zeilen zum Lesen. Manche Schritte haben echte Schalter und Knöpfe, sodass du die Dinge gleich ausprobieren kannst. Was du in der Anleitung einstellst, ist wirklich eingestellt.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 6 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du die Zusammenfassung zum ersten Mal öffnest.
-- Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Die Zeile im Gegenstands-Tooltip ist als guter erster Versuch mit **(empfohlen)** markiert, bleibt aber aus, bis du sie anklickst.
-- Der letzte Schritt listet auf, was ein- und was ausgeschaltet ist.
+- Der letzte Schritt zeigt, was an und was aus ist.
 - Noch einmal? Klicke **Hier starten** in der Titelleiste der Zusammenfassung, oder gib `/fledger start` ein.
 
-Die zehn Schritte:
+Die 6 Schritte:
 
-1. **Willkommen**: was Inventory Toolset tut.
-2. **Zusammenfassung**: `/fledger`, der Knopf oder eine Taste.
-3. **Die Liste füllen**: die Liste Noch einzulesen in der Zusammenfassung sagt dir, was fehlt.
-4. **Finde alles, was du besitzt**: das Suchfeld und `/fledger find`.
-5. **Bei jedem Gegenstand sehen**: die Zeile „Du besitzt“ in Gegenstands-Tooltips.
-6. **Die Zusammenfassung lesen**: die wichtigen Teile, und was erst morgen beginnt.
-7. **Das Inventarfenster**: neben dem Inventar oder der Bank, mit einem Knopf zum Öffnen.
-8. **Was ist das alles wert? (optional)**: der Marktwert, wenn du ein Addon hast, das Preise verfolgt.
-9. **Herauskopieren (optional)**: das Kopierfenster, und wo die vollständige Excel-Datei zu finden ist.
-10. **Alles bereit**: was ein- und was ausgeschaltet ist, mit Knöpfen zur Zusammenfassung, zu den Einstellungen und zur einseitigen Anleitung.
+1. **Willkommen bei Fury's Inventory Toolset**: Eine Liste von allem, was du besitzt: jeder Charakter, die Bank, der Handwerksbeutel und deine Häuser.
+2. **Öffnen und füllen**: Die Zusammenfassung ist das Hauptfenster. Eine Liste namens Noch einzulesen sagt dir, was fehlt.
+3. **Finde alles, was du besitzt**: Suchst du einen Gegenstand? Inventory Toolset weiß, wo er ist.
+4. **Das Inventarfenster**: Ein zweites Fenster listet jeden Gegenstand auf jedem Account. Es kann neben deinem Inventar oder der Bank stehen.
+5. **Extras: Wert und Kopie**: Sieh, was alles wert ist. Kopiere deine Liste in eine Tabelle.
+6. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
 
 ## So öffnest du alles
 

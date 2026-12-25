@@ -38,26 +38,22 @@ That's all. From now on the list keeps itself up to date while you play.
 
 ## The Start here guide
 
-Start here is a short tour that walks you through the addon one step at a time. Each step has one idea and a few lines to read. Some steps have real switches and buttons, so you can try things as you go. What you set in the guide is really set.
+Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 6 steps and takes about 2 minutes.
 
 - It opens by itself the first time you open the summary.
-- You can go **Back**, **Next** or **Skip** at any time.
+- **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
 - Nothing turns on by itself. The item tooltip line is tagged **(suggested)** as a good first try, but it stays off until you click it.
-- The last step lists what is on and what is off.
+- The last step shows what is on and what is off.
 - Want it again? Click **Start here** in the summary's title bar, or type `/fledger start`.
 
-The ten steps:
+The 6 steps:
 
-1. **Welcome**: what the addon does.
-2. **Open the summary**: `/fledger`, the button, or a key.
-3. **Fill the list**: the summary's Still to read list tells you what is missing.
-4. **Find anything you own**: the Find box and `/fledger find`.
-5. **See it on every item**: the "You own" line on item tooltips.
-6. **Read the summary**: the parts worth knowing, and what starts tomorrow.
-7. **The inventory window**: beside the bag or the bank, with a button to open it.
-8. **What is it all worth? (optional)**: market value, when you have an addon that tracks prices.
-9. **Copy it out (optional)**: the copy window, and where the full Excel file is.
-10. **You're all set**: what is on and what is off, with buttons to the summary, the settings and the one-page guide.
+1. **Welcome to Fury's Inventory Toolset**: One list of everything you own: every character, the bank, the craft bag and your houses.
+2. **Open it and fill it**: The summary is the main window. A list called Still to read tells you what is missing.
+3. **Find anything you own**: Looking for an item? The addon knows where it is.
+4. **The inventory window**: A second window lists every item on every account. It can sit beside your bag or the bank.
+5. **Extras: worth and copy**: See what it is all worth. Copy your list into a spreadsheet.
+6. **You're set**: Good work. Here is what you turned on.
 
 ## How to open things
 

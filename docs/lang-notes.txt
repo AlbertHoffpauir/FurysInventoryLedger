@@ -191,12 +191,7 @@ SI_FURYSINVENTORYLEDGER_THE_GEAR_AT_THE_TOP_RIGHT	How the ledger works page: bul
 SI_FURYSINVENTORYLEDGER_TYPE_FLEDGER_HELP_ANY_TIME_FOR	How the ledger works page: bullet line | wraps, no limit | inventory ledger overview
 SI_FURYSINVENTORYLEDGER_ADDON_VERSION_EVERY_ITEM_YOU_OWN	How the ledger works page subtitle, <<1>> = addon name, <<2>> = version | one line, wraps | inventory ledger overview
 SI_FURYSINVENTORYLEDGER_HOW_THE_LEDGER_WORKS	title of How the ledger works page AND LAM half-width button | button ~14 chars, cut off | inventory ledger help
-SI_FURYSINVENTORYLEDGER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES	Start here guide: note line on the first step | wraps, no limit | first setup guide
-SI_FURYSINVENTORYLEDGER_HALFWAY_THERE_EVERYTHING_FROM_HERE_ON	Start here guide: note line on the middle step | wraps, no limit | first setup guide
-SI_FURYSINVENTORYLEDGER_THAT_S_THE_WHOLE_TOUR_EVERYTHING	Start here guide: note line on the last step | wraps, no limit | first setup guide
 SI_FURYSINVENTORYLEDGER_WELCOME_TO_FURY_S_INVENTORY_LEDGER	Start here guide: step title | one line, ~40 chars | first setup guide
-SI_FURYSINVENTORYLEDGER_FILL_THE_LIST	Start here guide: step title | one line, ~40 chars | first setup guide
-SI_FURYSINVENTORYLEDGER_N1_TYPE_FLEDGER_IN_CHAT_AND	Start here guide: numbered line in a step | wraps, no limit | first setup guide, opening the summary
 SI_FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU	LAM button tooltip, Open the summary | wraps, no limit | inventory summary
 SI_FURYSINVENTORYLEDGER_FIND_ANYTHING_YOU_OWN	Start here guide: step title | one line, ~40 chars | first setup guide
 SI_FURYSINVENTORYLEDGER_ADDS_ONE_LINE_TO_ITEM_TOOLTIPS_2	LAM checkbox tooltip | wraps, no limit | item tooltip owned count
@@ -205,15 +200,10 @@ SI_FURYSINVENTORYLEDGER_THE_INVENTORY_WINDOW	Start here guide: step title | one 
 SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_5	LAM checkbox tooltip (dock option) | wraps, no limit | inventory window placement
 SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_6	LAM checkbox tooltip (dock option) | wraps, no limit | inventory window placement
 SI_FURYSINVENTORYLEDGER_OPENS_THE_INVENTORY_WINDOW_ON_ITS	LAM button tooltip, Open the window | wraps, no limit | inventory window
-SI_FURYSINVENTORYLEDGER_WHAT_IS_IT_ALL_WORTH_OPTIONAL	Start here guide: step title | one line, ~40 chars | first setup guide
 SI_FURYSINVENTORYLEDGER_A_MARKET_VALUE_TILE_AND_COLUMN	LAM checkbox tooltip | wraps, no limit | market value of items
 SI_FURYSINVENTORYLEDGER_WHICH_PRICE_ADDON_THE_PRICES_COME	LAM dropdown tooltip | wraps, no limit | price source addon
-SI_FURYSINVENTORYLEDGER_ITEMS_WITH_NO_PRICE_SAY_NO	LAM description in the guide | wraps, no limit | market value, missing prices
 SI_FURYSINVENTORYLEDGER_HOW_COLUMNS_ARE_SEPARATED_IN_THE_2	LAM dropdown tooltip | wraps, no limit | copy separator tab or comma
-SI_FURYSINVENTORYLEDGER_OPENS_THE_SUMMARY_OF_EVERYTHING_YOU_2	LAM button tooltip, Open the summary | wraps, no limit | inventory summary
-SI_FURYSINVENTORYLEDGER_OPENS_INVENTORY_LEDGER_SETTINGS_WHERE_EVERY	LAM button tooltip, Open settings | wraps, no limit | addon settings
 SI_FURYSINVENTORYLEDGER_ONE_PAGE_ON_HOW_THE_LEDGER	LAM button tooltip, How the ledger works | wraps, no limit | inventory ledger help
-SI_FURYSINVENTORYLEDGER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK	LAM description in the last guide step | wraps, no limit | first setup guide
 SI_FURYSINVENTORYLEDGER_FURY_S_INVENTORY_LEDGER_START_HERE	Start here guide window title | one line, ~45 chars | first setup guide
 SI_FURYSINVENTORYLEDGER_COUNTED_PLACED_FURNITURE_IN	chat line | no limit | <<1>> = count, <<2>> = house name, placed furniture
 SI_FURYSINVENTORYLEDGER_IN_GAME_COPY_WILL_USE_SEPARATORS	chat line | no limit | <<1>> = tab or comma, copy separator
@@ -325,15 +315,6 @@ SI_FURYSINVENTORYLEDGER_CLEAR	button, 80 px wide | very tight, ~9 chars | clears
 SI_FURYSINVENTORYLEDGER_SET_NAMES_ONLY	checkbox label right of the Find box, font 16 | ~18 chars | item search, sets only
 SI_FURYSINVENTORYLEDGER_LOC_PLACED_IN_HOUSE	place name in item tooltips and lists | short | storage place type
 SI_FURYSINVENTORYLEDGER_COMMA_SEPARATED	short name of the copy separator, used in a copy window note | short, inline | Excel export
-SI_FURYSINVENTORYLEDGER_SH_WELCOME_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WELCOME_1	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WELCOME_2	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WELCOME_3	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WELCOME_4	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_OPEN_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_OPEN_2	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_OPEN_KEY	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_FILL_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_FILL_1	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_FILL_2	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_FILL_3	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
@@ -342,39 +323,37 @@ SI_FURYSINVENTORYLEDGER_SH_FIND_INTRO	Start here guide (FurysInventoryLedger.lua
 SI_FURYSINVENTORYLEDGER_SH_FIND_1	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_FIND_2	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_FIND_3	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_FIND_CHAT	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_TIP_TITLE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_TIP_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_TIP_TRY	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_READ_TITLE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_READ_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_READ_TILES	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_READ_WHERE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_READ_SPLIT	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_READ_GOLD	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_READ_COLORS	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WINDOW_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_WINDOW_1	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_WINDOW_2	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_WINDOW_3	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WINDOW_MORE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WORTH_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WORTH_NONE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_WORTH_MORE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_COPY_TITLE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_COPY_INTRO	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_COPY_1	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_COPY_2	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_COPY_3	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_COPY_BUTTON_TIP	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_COPY_PICK	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_COPY_MORE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_DONE_ON	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_DONE_OFF	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_DONE_NOTHING	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_DONE_NOTE	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_DONE_FORGET	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_DONE_LOOKS	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
-SI_FURYSINVENTORYLEDGER_SH_DONE_TILES	Start here guide (FurysInventoryLedger.lua) | long, wraps | setup guide
 SI_FURYSINVENTORYLEDGER_SH_START_TOMORROW	How the ledger works page (/fledger guide) | long, wraps | one-page guide
 SI_FURYSINVENTORYLEDGER_SH_START_EXTRAS	How the ledger works page (/fledger guide) | long, wraps | one-page guide
+SI_FURYSINVENTORYLEDGER_SH1_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH1_2_1	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH1_2_2	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH1_2_3	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH1_2_4	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH2_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH2_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH4_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH4_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH4_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH4_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH5_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH5_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH5_NONE	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH5_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH5_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH5_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH5_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH6_2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH6_2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH6_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH6_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH6_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences

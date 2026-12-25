@@ -40,26 +40,22 @@ C'est tout. Désormais, la liste se tient à jour d'elle-même pendant que vous 
 
 ## Le guide Commencer ici
 
-Commencer ici est une courte visite qui vous fait découvrir l'addon étape par étape. Chaque étape a une idée et quelques lignes à lire. Certaines étapes ont de vrais interrupteurs et boutons, pour que vous puissiez essayer au fur et à mesure. Ce que vous réglez dans le guide est réellement réglé.
+Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 6 étapes et prend environ 2 minutes.
 
 - Il s'ouvre de lui-même la première fois que vous ouvrez le résumé.
-- Vous pouvez faire **Retour**, **Suivant** ou **Passer** à tout moment.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Rien ne s'active de soi-même. La ligne dans l'infobulle d'objet porte la mention **(conseillé)** comme bon premier essai, mais elle reste désactivée tant que vous ne cliquez pas dessus.
-- La dernière étape liste ce qui est activé et ce qui est désactivé.
+- La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - Le revoir ? Cliquez sur **Commencer ici** dans la barre de titre du résumé, ou tapez `/fledger start`.
 
-Les dix étapes :
+Les 6 étapes :
 
-1. **Bienvenue** : ce que fait l'addon.
-2. **Ouvrir le résumé** : `/fledger`, le bouton ou une touche.
-3. **Remplir la liste** : la liste Reste à lire du résumé vous dit ce qui manque.
-4. **Retrouver tout ce que vous possédez** : la case Recherche et `/fledger find`.
-5. **Le voir sur chaque objet** : la ligne « Vous en possédez » dans les infobulles d'objet.
-6. **Lire le résumé** : les parties à connaître, et ce qui ne commence que demain.
-7. **La fenêtre d'inventaire** : à côté du sac ou de la banque, avec un bouton pour l'ouvrir.
-8. **Combien vaut le tout ? (facultatif)** : la valeur de marché, si vous avez un addon qui suit les prix.
-9. **Le copier ailleurs (facultatif)** : la fenêtre de copie, et où se trouve le fichier Excel complet.
-10. **Tout est prêt** : ce qui est activé et désactivé, avec des boutons vers le résumé, les réglages et le guide en une page.
+1. **Bienvenue dans Fury's Inventory Toolset** : Une seule liste de tout ce que vous possédez : chaque personnage, la banque, le sac d'artisanat et vos maisons.
+2. **Ouvrez-le et remplissez-le** : Le résumé est la fenêtre principale. Une liste appelée Reste à lire vous dit ce qui manque.
+3. **Retrouver tout ce que vous possédez** : Vous cherchez un objet ? L'addon sait où il est.
+4. **La fenêtre d'inventaire** : Une deuxième fenêtre liste chaque objet de chaque compte. Elle peut se placer à côté de votre sac ou de la banque.
+5. **Extras : valeur et copie** : Voyez ce que tout cela vaut. Copiez votre liste dans un tableur.
+6. **C'est prêt** : Bravo. Voici ce que vous avez activé.
 
 ## Comment ouvrir les fenêtres
 

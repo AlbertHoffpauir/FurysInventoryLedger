@@ -40,26 +40,22 @@ Eso es todo. A partir de ahora la lista se mantiene al día sola mientras juegas
 
 ## La guía «Empieza aquí»
 
-Empieza aquí es un recorrido corto que te enseña el addon paso a paso. Cada paso tiene una idea y unas pocas líneas para leer. Algunos pasos tienen interruptores y botones reales, así que puedes probar cosas sobre la marcha. Lo que ajustas en la guía queda ajustado de verdad.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 6 pasos y lleva unos 2 minutos.
 
 - Se abre sola la primera vez que abres el resumen.
-- Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Nada se enciende solo. La línea en las descripciones emergentes de objetos lleva la marca **(recomendado)** como un buen primer intento, pero sigue apagada hasta que haces clic en ella.
-- El último paso enumera lo que está activado y lo que está desactivado.
+- El último paso muestra qué está activado y qué no.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título del resumen, o escribe `/fledger start`.
 
-Los diez pasos:
+Los 6 pasos:
 
-1. **Bienvenida**: qué hace el addon.
-2. **Abrir el resumen**: `/fledger`, el botón o una tecla.
-3. **Llena la lista**: la lista Por leer del resumen te dice lo que falta.
-4. **Busca cualquier cosa que tengas**: la casilla Buscar y `/fledger find`.
-5. **Verlo en cada objeto**: la línea «Tienes» en la descripción emergente de los objetos.
-6. **Leer el resumen**: las partes que conviene conocer, y lo que empieza mañana.
-7. **La ventana de inventario**: junto a la bolsa o al banco, con un botón para abrirla.
-8. **¿Cuánto vale todo? (opcional)**: el valor de mercado, si tienes un addon que sigue los precios.
-9. **Copiarlo fuera (opcional)**: la ventana de copia, y dónde está el archivo completo de Excel.
-10. **Todo listo**: lo que está activado y desactivado, con botones al resumen, a los ajustes y a la guía de una página.
+1. **Te damos la bienvenida a Fury's Inventory Toolset**: Una sola lista de todo lo que tienes: cada personaje, el banco, el arcón de artesanía y tus casas.
+2. **Ábrelo y llénalo**: El resumen es la ventana principal. Una lista llamada Por leer te dice lo que falta.
+3. **Busca cualquier cosa que tengas**: ¿Buscas un objeto? El addon sabe dónde está.
+4. **La ventana de inventario**: Una segunda ventana muestra todos los objetos de todas las cuentas. Puede ponerse junto a tu bolsa o al banco.
+5. **Extras: valor y copia**: Mira cuánto vale todo. Copia tu lista en una hoja de cálculo.
+6. **Todo listo**: Buen trabajo. Esto es lo que has activado.
 
 ## Cómo abrir cada cosa
 

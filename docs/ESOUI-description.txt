@@ -41,26 +41,22 @@ Ever wonder where that one item went, or how many of something you really have? 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a short tour, one step at a time. Each step has one subject and a few short lines. Most steps have a real switch or a button, so you try things as you read. What you set in the guide is really set.
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 6 steps and takes about 2 minutes.
 [LIST]
 [*]It opens by itself the first time you open the summary.
-[*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing turns on by itself. The item tooltip line is tagged [B](suggested)[/B] as a good first try, but it stays off until you click it.
-[*]The last step lists what is on and what is off.
+[*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the summary's title bar, or type [FONT="Courier New"][B]/fledger start[/B][/FONT].
 [/LIST]
-The ten steps:
+The 6 steps:
 [LIST=1]
-[*][B]Welcome[/B]: what the addon does.
-[*][B]Open the summary[/B]: [FONT="Courier New"][B]/fledger[/B][/FONT], the button, or a key.
-[*][B]Fill the list[/B]: the summary's Still to read list tells you what is missing.
-[*][B]Find anything you own[/B]: the Find box and [FONT="Courier New"][B]/fledger find[/B][/FONT].
-[*][B]See it on every item[/B]: the "You own" line on item tooltips.
-[*][B]Read the summary[/B]: the parts worth knowing, and what starts tomorrow.
-[*][B]The inventory window[/B]: beside the bag or the bank, with a button to open it.
-[*][B]What is it all worth? (optional)[/B]: market value, when you have an addon that tracks prices.
-[*][B]Copy it out (optional)[/B]: the copy window, and where the full Excel file is.
-[*][B]You're all set[/B]: what is on and what is off, with buttons to the summary, the settings and the one-page guide.
+[*][B]Welcome to Fury's Inventory Toolset[/B]: One list of everything you own: every character, the bank, the craft bag and your houses.
+[*][B]Open it and fill it[/B]: The summary is the main window. A list called Still to read tells you what is missing.
+[*][B]Find anything you own[/B]: Looking for an item? The addon knows where it is.
+[*][B]The inventory window[/B]: A second window lists every item on every account. It can sit beside your bag or the bank.
+[*][B]Extras: worth and copy[/B]: See what it is all worth. Copy your list into a spreadsheet.
+[*][B]You're set[/B]: Good work. Here is what you turned on.
 [/LIST][/SPOILER]
 [B]Every feature[/B]
 [SPOILER][COLOR="#5CC2FF"][B]The summary[/B][/COLOR]

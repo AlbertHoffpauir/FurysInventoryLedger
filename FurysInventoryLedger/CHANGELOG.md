@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.25.02
+- New **Start here** guide: 6 steps in plain words instead of 10, about 2 minutes. Each step has one idea, the real switches with a short line under each, and a button to try things. Dots show where you are, and Skip goes to the last step. The last step shows what is on and what is off. Nothing was removed: what left the guide is still in the settings.
+
 ## 2026.12.25.01
 - Less work after login: only the first part of the Summary is made ahead of time. The rest comes in small steps while the Summary opens.
 

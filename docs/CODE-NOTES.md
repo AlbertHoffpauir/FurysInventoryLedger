@@ -270,14 +270,12 @@ turns violet while it holds the selection. With the Comma separator both texts a
 Above `local NOTE_FIRST = GetString(SI_FURYSINVENTORYLEDGER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES)`:
 
 ```text
-Start here: a first-time walkthrough with the real settings in it (LibFury).
-It opens with the summary the first time on a new install; the Start here button on the
-summary, the settings page and /ledger start bring it back.
-Rewritten in plain words, one idea per step, every feature covered; the real
-switches and buttons stay in the steps so you try things while you read.
-Rebuilt after the review: open the summary first, then fill it from its Still to
-read list; Find and the tooltip line are a step each; guild banks and the full Excel file became
-pointer lines; the copy window has its own button; the last step lists what is on and what is off.
+Start here in LibFury's guide window (opts.dots, T.Guide): short steps, one big idea each, at most six real
+switches with a plain line under each (hint), and a recap with three things to remember on the last step. It opens
+with the summary the first time on a new install, with the Start here button, the settings page and /fledger start.
+Every switch reads and writes the same saved setting as the settings page; nothing turns itself on, and (suggested)
+is only a word. T.Guide is made with the theme, so the file-level G is filled in when the guide is first shown.
+The two price controls are gray while no price addon is found; the line above them says so.
 ```
 
 Above `SecurePostHook("Logout", function() SaveBeforeExit() end)`:
