@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.25.01
+- Less work after login: only the first part of the Summary is made ahead of time. The rest comes in small steps while the Summary opens.
+
 ## 2026.12.24.03
 - Tidier code, nothing you see changes: every finding of the addon checker is fixed (long lines, crammed lines, small helpers the game already has).
 - Windows with many rows, headers or tabs get their mouse handlers from a template, so opening them makes fewer slow game calls.

@@ -1010,21 +1010,22 @@ function FIL.NotePool()
     FIL.GetSV().summaryPool = pool
 end
 
--- Makes the Summary's labels and fills ahead, a few each frame and never in combat, so opening it
--- later doesn't freeze the game while they are made. Only for players who have opened the Summary
--- before: for anyone else this makes nothing.
+-- Makes the first screen of the Summary ahead, a few labels and fills each frame and never in combat, so
+-- opening it doesn't freeze the game. The rest comes in small steps while it draws (MakeWaiting). Players
+-- who never opened the Summary pay nothing.
+local WARM_LABELS, WARM_RECTS = 200, 40
 local warmTask = LibAsync:Create("FurysInventoryLedgerWarm")
 local WARM_COMBAT_WAIT_MS = 1000
 local WARM_USED_S = 7 * 86400
 function FIL.WarmSummary()
     local pool = FIL.GetSV().summaryPool
     if not pool then return end
-    -- Only on a character that opened the Summary in the last seven days. It used to make about a
-    -- thousand controls after every login of every character, also the ones that never open it.
+    -- Only on a character that opened the Summary in the last seven days
     local used = FIL.GetSV().summaryUsed
     local last = used and used[GetCurrentCharacterId()]
     if not last or GetTimeStamp() - last > WARM_USED_S then return end
-    local wantLabels, wantRects = pool.labels or 0, pool.rects or 0
+    local wantLabels = zo_min(WARM_LABELS, pool.labels or 0)
+    local wantRects = zo_min(WARM_RECTS, pool.rects or 0)
     if #labels >= wantLabels and #textures >= wantRects then return end
     child = FurysInventoryLedgerSummary:GetNamedChild("Body"):GetNamedChild("ScrollChild")
     local function Step(task)
