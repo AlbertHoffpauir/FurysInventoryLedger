@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.25.03
+- The tips of the buttons, search boxes and sort headers in all three windows are now in your game's language. They were always in English.
+- The percentages on the summary use your language's decimal mark (12,5% in German).
+
 ## 2026.12.25.02
 - New **Start here** guide: 6 steps in plain words instead of 10, about 2 minutes. Each step has one idea, the real switches with a short line under each, and a button to try things. Dots show where you are, and Skip goes to the last step. The last step shows what is on and what is off. Nothing was removed: what left the guide is still in the settings.
 

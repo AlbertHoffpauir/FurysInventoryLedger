@@ -54,7 +54,7 @@ end
 
 local function Pct(part, whole)
     if whole <= 0 then return "" end
-    return string.format("%.1f%%", part * 100 / whole)
+    return T.Fmt("%.1f%%", part * 100 / whole)
 end
 
 -- Aggregation
