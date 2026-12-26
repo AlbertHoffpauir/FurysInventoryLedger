@@ -247,7 +247,7 @@ function FIL.SplitStacks()
                 local key = it.l .. (it.b and "#b" or "") .. (it.s and "#s" or "")
                 local entry = found[key]
                 if not entry then
-                    entry = NewEntry(FIL.LinkInfo(it.l).name or "", "")
+                    entry = NewEntry(FIL.LinkBase(it.l).name or "", "")
                     found[key] = entry
                 end
                 AddPlace(entry, label, it.q)
@@ -270,7 +270,7 @@ function FIL.Sets()
     EachContainer(function(cont)
         local label = PlaceLabel(cont)
         for _, it in ipairs(FIL.Items(cont)) do
-            local info = it.l and FIL.LinkInfo(it.l)
+            local info = it.l and FIL.LinkBase(it.l)
             if info and info.set and info.set ~= "" then
                 local entry = found[info.set]
                 if not entry then

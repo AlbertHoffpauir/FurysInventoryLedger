@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.26.01
+- Less work after login: the item list that is made ahead for the inventory window asks the game for less about each item and puts the names in order in far fewer steps. Nothing looks or works differently.
+
 ## 2026.12.25.03
 - The tips of the buttons, search boxes and sort headers in all three windows are now in your game's language. They were always in English.
 - The percentages on the summary use your language's decimal mark (12,5% in German).
