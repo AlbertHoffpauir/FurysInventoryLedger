@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.26.04
+- **Watch the intro video** is on the first and the last step of Start here. It opens the video in your browser, and the game asks first.
+
 ## 2026.12.26.03
 - Fix: with **Show beside house storage** on, the inventory window now opens beside the Furniture Vault too. It only opened beside the storage coffers.
 

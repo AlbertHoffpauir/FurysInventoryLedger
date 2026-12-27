@@ -16,6 +16,8 @@ Früher Fury's Inventory Ledger. Der Ordner in AddOns heißt weiterhin `FurysInv
 
 Hast du dich je gefragt, wo dieser eine Gegenstand geblieben ist, oder wie viele du von etwas wirklich hast? Das Addon führt eine Liste von jedem Gegenstand, den du besitzt: auf jedem Charakter, in der Bank, im Handwerksbeutel, in deinem Hauslager, im Einrichtungsspeicher und bei den Möbeln, die in deinen Häusern platziert sind. Es merkt sich auch dein Gold und jede andere Art von Geld. Sieh dir alles auf einer Übersichtsseite an, finde jeden Gegenstand in Sekunden, oder nimm die Liste mit nach Excel.
 
+**Video-Anleitung:** Sieh in meinem Video, wie alles funktioniert. [Auf YouTube ansehen](https://youtube.com/live/t_zxZSmJ8zw) (Englisch).
+
 ## Was du brauchst
 
 Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und das Addon lädt nicht ohne sie. Suche in Minion nach jeder einzelnen und installiere sie.
@@ -46,6 +48,7 @@ Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was d
 - **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Die Zeile im Gegenstands-Tooltip ist als guter erster Versuch mit **(empfohlen)** markiert, bleibt aber aus, bis du sie anklickst.
 - Der letzte Schritt zeigt, was an und was aus ist.
+- Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
 - Noch einmal? Klicke **Hier starten** in der Titelleiste der Zusammenfassung, oder gib `/fledger start` ein.
 
 Die 6 Schritte:

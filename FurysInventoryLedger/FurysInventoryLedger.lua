@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.26.03"
+FIL.version = "2026.12.26.04"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1753,7 +1753,7 @@ function FIL.ShowWalkthrough()
         steps[#steps + 1] = StepDone(steps)
         walk = FIL.Theme.SettingsWindow(nil, {
             title = GetString(SI_FURYSINVENTORYLEDGER_FURY_S_INVENTORY_LEDGER_START_HERE), version = FIL.version,
-            dots = true, steps = steps,
+            dots = true, video = "https://youtube.com/live/t_zxZSmJ8zw", steps = steps,
         })
     end
     walk:Show(1)
