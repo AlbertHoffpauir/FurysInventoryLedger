@@ -19,6 +19,7 @@ local DOCK_SCENES = {
     { key = "bank",      scene = "bank" },
     { key = "guildBank", scene = "guildBank" },
     { key = "houseBank", scene = "houseBank" },
+    { key = "houseBank", scene = "furnitureVault" },   -- house storage too, but the game gives it its own screen
 }
 
 local built = false

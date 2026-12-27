@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.26.03
+- Fix: with **Show beside house storage** on, the inventory window now opens beside the Furniture Vault too. It only opened beside the storage coffers.
+
 ## 2026.12.26.02
 - The summary can show all your accounts together. A new **Account** drop-down at the top left offers All accounts, then each account by name, and your pick is remembered. Items, currencies, values, saved days, space left, sets and characters all follow it.
 - It opens on the account you are logged in to, as before. An account you are not logged in to shows what it had the last time you played it.
