@@ -7,7 +7,7 @@ local FIL = FurysInventoryLedger
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.27.01"
+FIL.version = "2026.12.27.02"
 -- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
 FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
@@ -1237,23 +1237,7 @@ end
 
 -- List and Type are Fury drop-downs (LibFury): "List: Bank" with an arrow, and a ticked box in front
 -- of the pick in the menu.
-local function CopyDrop(name)
-    local T = FIL.Theme
-    local button = FurysInventoryLedgerWindow:GetNamedChild(name)
-    if not button.furyDropReady then
-        button.furyDropReady = true
-        T.SkinButton(button)
-        button:SetHandler("OnClicked", function(self)
-            local d = self.furyDrop
-            if d then
-                T.HideTip()
-                T.ShowChoices(self, d.choices, d.value, d.onPick, d)
-            end
-        end)
-        T.Tip(button, function() return button.furyDrop and button.furyDrop.tip end)
-    end
-    return button
-end
+local function CopyDrop(name) return FIL.Theme.DropButton(FurysInventoryLedgerWindow:GetNamedChild(name)) end
 
 -- The "Type" picker only offers item types that the chosen list really holds.
 local function FillTypeCombo()

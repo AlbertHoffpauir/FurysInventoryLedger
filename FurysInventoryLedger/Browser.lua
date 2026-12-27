@@ -287,18 +287,8 @@ end
 
 local function MakePicker(name)
     local T = FIL.Theme
-    local button = win:GetNamedChild(name)
-    T.SkinButton(button)
-    button:SetHandler("OnClicked", function(self)
-        local d = self.furyDrop
-        if d then
-            T.HideTip()
-            T.ShowChoices(self, d.choices, d.value, d.onPick, d)
-        end
-    end)
-    T.Tip(button, function() return PICKERS[name].tip .. "\n" .. T.MULTI_HINT end)
-    drops[name] = button
-    return button
+    drops[name] = T.DropButton(win:GetNamedChild(name), function() return PICKERS[name].tip .. "\n" .. T.MULTI_HINT end)
+    return drops[name]
 end
 
 local function EnumChoices(prefix, values)
