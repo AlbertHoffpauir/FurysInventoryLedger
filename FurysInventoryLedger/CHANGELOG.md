@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.27.01
+- Summary: the note under the Characters table takes a second line in languages where it is long.
+- Export window: the line above the text shows in full when you point at it, if it is cut off.
+- Russian: the hint beside the item type buttons stays inside the window.
+
 ## 2026.12.26.04
 - **Watch the intro video** is on the first and the last step of Start here. It opens the video in your browser, and the game asks first.
 

@@ -942,10 +942,11 @@ local function Draw()
     }, charRows)
 
     y = y + 20
-    NewLabel(0, y, CONTENT_WIDTH, 20,
+    -- two lines high: the note takes a second line in the languages where it is long
+    NewLabel(0, y, CONTENT_WIDTH, 40,
         GetString(SI_FURYSINVENTORYLEDGER_OTHER_CHARACTERS_SHOW_WHAT_THEY_HELD),
         LibFury.FONT_16, T.MUTED)
-    y = y + 24
+    y = y + 44
     NewRect(0, y, CONTENT_WIDTH, 1, ZO_ColorDef:New(0, 0, 0, 0))   -- sets the scroll extent
 end
 
