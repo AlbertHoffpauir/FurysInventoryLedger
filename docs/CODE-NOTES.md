@@ -23,25 +23,6 @@ means off: nothing here is built and no event or scene is touched until the wind
 opened or one of its "show beside" switches is turned on.
 ```
 
-Above `local function ContainerPlace(cont, acctKey)`:
-
-```text
-The list is built one container at a time, so it can be made in small steps
-after the window opens (see "Refreshing in steps" below) as well as all at once.
-And a container one item at a time (AddOne), so a step is one item.
-What a container adds to every one of its items: { kind, label, acct }. nil for a container
-the window does not show.
-```
-
-Above `local BAR_W = 16`:
-
-```text
-The list no longer uses the game's scroll list. That one lays every item out in
-one tall scrolling area (5,000 items made it about 250,000 pixels high) and slides it behind a
-window. Here there is no scrolling area at all: only as many rows as fit the window exist,
-they never move, and scrolling changes which items they show. (Thanks to Dack for the pointer.)
-```
-
 Above `local browserTask = LibAsync:Create(FIL.name .. "BrowserSteps")`:
 
 ```text
@@ -54,6 +35,29 @@ The steps run through LibAsync. A step is one item (it was about 250 items
 every 30 milliseconds), and LibAsync runs as many each frame as this computer's frame time
 has room for. Putting the list in name order is in steps as well (LibAsync's own sort); it
 was one sort of the whole list in one frame.
+```
+
+## BrowserItems.lua
+
+Above `local function ContainerPlace(cont, acctKey)`:
+
+```text
+The list is built one container at a time, so it can be made in small steps
+after the window opens (see "Refreshing in steps" below) as well as all at once.
+And a container one item at a time (AddOne), so a step is one item.
+What a container adds to every one of its items: { kind, label, acct }. nil for a container
+the window does not show.
+```
+
+## BrowserRows.lua
+
+Above `local BAR_W = 16`:
+
+```text
+The list no longer uses the game's scroll list. That one lays every item out in
+one tall scrolling area (5,000 items made it about 250,000 pixels high) and slides it behind a
+window. Here there is no scrolling area at all: only as many rows as fit the window exist,
+they never move, and scrolling changes which items they show. (Thanks to Dack for the pointer.)
 ```
 
 ## Features.lua
@@ -90,16 +94,6 @@ its own, which kept running if a step failed).
 
 ## FurysInventoryLedger.lua
 
-Above `local async = LibAsync`:
-
-```text
-LibAsync (a required library) runs every piece of work nobody is waiting on:
-the readings of your bags, the inventory window's list, the Summary's rows, the tooltip
-lists. The work is cut into very small steps (one bag slot, one item, one row), and LibAsync
-runs as many steps each frame as this computer's frame time has room for. Before, each of
-them had its own timer and a fixed amount per turn, sized for a slow computer.
-```
-
 Above `FIL.dataRev = 0`:
 
 ```text
@@ -132,6 +126,130 @@ A read that found exactly what the saved container holds keeps that container
 does not build its list again, the daily totals are not counted again. walletOnly: a wallet
 holds currencies, never items, so a change in one leaves the item lists alone.
 ```
+
+Above `local reading   -- 2026.12.13.12: the part the reader is in the middle of (see "The reader" below)`:
+
+```text
+An item or currency change only notes WHAT changed (a flag, nothing else). The bags are read
+again later, all at once: when you open the summary, the copy window, Find or a tooltip line, and
+on the way out of the game (logout, character switch, quit, reload). Before, every change (each
+writ hand-in, each loot) re-read the whole backpack, the craft bag and the wallet 1.5 seconds
+later, and again at every loading screen. On a writ run that was heavy work every few seconds.
+```
+
+Above `local NOTE_FIRST = GetString(SI_FURYSINVENTORYLEDGER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES)`:
+
+```text
+Start here in LibFury's guide window (opts.dots, T.Guide): short steps, one big idea each, at most six real
+switches with a plain line under each (hint), and a recap with three things to remember on the last step. It opens
+with the summary the first time on a new install, with the Start here button, the settings page and /fledger start.
+Every switch reads and writes the same saved setting as the settings page; nothing turns itself on, and (suggested)
+is only a word. T.Guide is made with the theme, so the file-level G is filled in when the guide is first shown.
+The two price controls are gray while no price addon is found; the line above them says so.
+```
+
+## Reader.lua
+
+Above `local async = LibAsync`:
+
+```text
+LibAsync (a required library) runs every piece of work nobody is waiting on:
+the readings of your bags, the inventory window's list, the Summary's rows, the tooltip
+lists. The work is cut into very small steps (one bag slot, one item, one row), and LibAsync
+runs as many steps each frame as this computer's frame time has room for. Before, each of
+them had its own timer and a fixed amount per turn, sized for a slow computer.
+```
+
+Above `local CALM_MS = 2000`:
+
+```text
+Read only when it is calm. While you play, nothing is read at a crafting
+station, in a fight, or within two seconds of the last item or currency change. The game is
+busy with your bags at exactly those moments (crafting, a run of deposits, selling), and that
+is when a reading used to start. The readings wait and run once things are quiet.
+```
+
+Above `local PARTS = { "char", "cur", "bank", "craft", "storage", "storageAll", "house" }`:
+
+```text
+The reader
+One LibAsync task reads whatever is noted in `pending`, for every reading nobody is waiting
+on: the one after login, the one an item tooltip asks for, the one the inventory window asks
+for, and placed furniture. LibAsync calls ReaderStep again and again, as many times each
+frame as this computer's frame time has room for, and each call does one small step (one
+bag slot). So a fast computer is done in a few frames and a slow one takes more frames, and
+neither drops frames for it. It replaces four timers that each did a fixed amount per turn
+(a whole bag every tenth or half of a second, 100 furniture pieces every tenth).
+A part is only begun when it is calm (see Calm above). An item or currency change, a fight
+or a crafting station while a part is being read drops what was read of it so far, and the
+part is read again from its start once it is calm: nothing half-read is ever saved.
+```
+
+Above `local function Mark(what)`:
+
+```text
+Notes that something needs reading again. No reading here.
+The old five-minute quiet read (off, a crash suspect) is
+removed. What changed is read when a tooltip or an Inventory Toolset window asks, and on the
+way out of the game.
+```
+
+## Export.lua
+
+Above `local exportPrepared = false`:
+
+```text
+The saved Excel list doubles the size of the saved file, so it is only made when the
+player asks for it with "Prepare the Excel file".
+The "Keep the Excel file ready" switch is gone. It rebuilt and saved
+the whole list at every logout; the button is now the only way.
+```
+
+Above `local function SaveBeforeExit()`:
+
+```text
+The Excel list and the daily totals are built only on the way out of the game
+(logout, character switch, quit, reload), not at every loading screen. And the list
+only when what you own changed, redoing only the containers that changed. Building thousands of
+rows at each port (a recruit tour ports every few seconds) is heavy work at the moment the
+game is busiest loading the next zone.
+```
+
+Above `local function OnDeactivated()`:
+
+```text
+Runs at every loading screen. No reading here at all, the game is busy loading.
+Not the furniture either. It used to be read here when you left a house within
+a few seconds of arriving or of moving a piece, while the game was already taking the house
+down. Now a furniture reading that is waiting or under way is dropped; the house is read again
+a few seconds after your next arrival.
+Today's totals are written on the way out of the game (SaveBeforeExit).
+```
+
+Above `local SEP_SHOWN = " | "`:
+
+```text
+The game's text box does not draw a tab at
+all, so tab-separated columns ran together on screen. The box you see now shows " | " where
+the tabs are, and the text with the real tabs sits in a second, unseen text box. Select All
+selects that one for Ctrl+C, so Excel still splits the paste into columns; the text you see
+turns violet while it holds the selection. With the Comma separator both texts are the same.
+```
+
+## Startup.lua
+
+Above `SecurePostHook("Logout", function() SaveBeforeExit() end)`:
+
+```text
+The game writes saved data only when you leave it, so that is when the list is built.
+Logout and Quit run the save AFTER the game's own function was called
+(SecurePostHook). As pre-hooks, an error in the save would have kept the game's function
+from running at all, so you could not have logged out. The game writes saved data when the
+UI is taken down, which is after this. ReloadUI stays a pre-hook: whether addon code still
+runs after that call is not known.
+```
+
+## Scan.lua
 
 Above `local function RunAll(steps)`:
 
@@ -181,112 +299,6 @@ Placed furniture can be read in steps as well as all at once. A house can hold
 700 pieces, and all of them were read in one frame four seconds after every arrival in a
 house of your own. The steps are one piece each and run through the reader
 (LibAsync); it was 100 pieces every tenth of a second on a timer of its own.
-```
-
-Above `local reading   -- 2026.12.13.12: the part the reader is in the middle of (see "The reader" below)`:
-
-```text
-An item or currency change only notes WHAT changed (a flag, nothing else). The bags are read
-again later, all at once: when you open the summary, the copy window, Find or a tooltip line, and
-on the way out of the game (logout, character switch, quit, reload). Before, every change (each
-writ hand-in, each loot) re-read the whole backpack, the craft bag and the wallet 1.5 seconds
-later, and again at every loading screen. On a writ run that was heavy work every few seconds.
-```
-
-Above `local CALM_MS = 2000`:
-
-```text
-Read only when it is calm. While you play, nothing is read at a crafting
-station, in a fight, or within two seconds of the last item or currency change. The game is
-busy with your bags at exactly those moments (crafting, a run of deposits, selling), and that
-is when a reading used to start. The readings wait and run once things are quiet.
-```
-
-Above `local PARTS = { "char", "cur", "bank", "craft", "storage", "storageAll", "house" }`:
-
-```text
-The reader
-One LibAsync task reads whatever is noted in `pending`, for every reading nobody is waiting
-on: the one after login, the one an item tooltip asks for, the one the inventory window asks
-for, and placed furniture. LibAsync calls ReaderStep again and again, as many times each
-frame as this computer's frame time has room for, and each call does one small step (one
-bag slot). So a fast computer is done in a few frames and a slow one takes more frames, and
-neither drops frames for it. It replaces four timers that each did a fixed amount per turn
-(a whole bag every tenth or half of a second, 100 furniture pieces every tenth).
-A part is only begun when it is calm (see Calm above). An item or currency change, a fight
-or a crafting station while a part is being read drops what was read of it so far, and the
-part is read again from its start once it is calm: nothing half-read is ever saved.
-```
-
-Above `local function Mark(what)`:
-
-```text
-Notes that something needs reading again. No reading here.
-The old five-minute quiet read (off, a crash suspect) is
-removed. What changed is read when a tooltip or an Inventory Toolset window asks, and on the
-way out of the game.
-```
-
-Above `local exportPrepared = false`:
-
-```text
-The saved Excel list doubles the size of the saved file, so it is only made when the
-player asks for it with "Prepare the Excel file".
-The "Keep the Excel file ready" switch is gone. It rebuilt and saved
-the whole list at every logout; the button is now the only way.
-```
-
-Above `local function SaveBeforeExit()`:
-
-```text
-The Excel list and the daily totals are built only on the way out of the game
-(logout, character switch, quit, reload), not at every loading screen. And the list
-only when what you own changed, redoing only the containers that changed. Building thousands of
-rows at each port (a recruit tour ports every few seconds) is heavy work at the moment the
-game is busiest loading the next zone.
-```
-
-Above `local function OnDeactivated()`:
-
-```text
-Runs at every loading screen. No reading here at all, the game is busy loading.
-Not the furniture either. It used to be read here when you left a house within
-a few seconds of arriving or of moving a piece, while the game was already taking the house
-down. Now a furniture reading that is waiting or under way is dropped; the house is read again
-a few seconds after your next arrival.
-Today's totals are written on the way out of the game (SaveBeforeExit).
-```
-
-Above `local SEP_SHOWN = " | "`:
-
-```text
-The game's text box does not draw a tab at
-all, so tab-separated columns ran together on screen. The box you see now shows " | " where
-the tabs are, and the text with the real tabs sits in a second, unseen text box. Select All
-selects that one for Ctrl+C, so Excel still splits the paste into columns; the text you see
-turns violet while it holds the selection. With the Comma separator both texts are the same.
-```
-
-Above `local NOTE_FIRST = GetString(SI_FURYSINVENTORYLEDGER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES)`:
-
-```text
-Start here in LibFury's guide window (opts.dots, T.Guide): short steps, one big idea each, at most six real
-switches with a plain line under each (hint), and a recap with three things to remember on the last step. It opens
-with the summary the first time on a new install, with the Start here button, the settings page and /fledger start.
-Every switch reads and writes the same saved setting as the settings page; nothing turns itself on, and (suggested)
-is only a word. T.Guide is made with the theme, so the file-level G is filled in when the guide is first shown.
-The two price controls are gray while no price addon is found; the line above them says so.
-```
-
-Above `SecurePostHook("Logout", function() SaveBeforeExit() end)`:
-
-```text
-The game writes saved data only when you leave it, so that is when the list is built.
-Logout and Quit run the save AFTER the game's own function was called
-(SecurePostHook). As pre-hooks, an error in the save would have kept the game's function
-from running at all, so you could not have logged out. The game writes saved data when the
-UI is taken down, which is after this. ReloadUI stays a pre-hook: whether addon code still
-runs after that call is not known.
 ```
 
 ## Price.lua
@@ -342,6 +354,17 @@ up means asking the game about every different item you own, and that was done h
 frame, at every logout. A value the Summary saved earlier today is kept.
 ```
 
+Above `local warmTask = LibAsync:Create("FurysInventoryLedgerWarm")`:
+
+```text
+Makes the Summary's labels and fills ahead, a few each frame and never in combat,
+so opening it later doesn't freeze the game while they are made. Only for players who have
+opened the Summary before: for anyone else this makes nothing.
+Through LibAsync, one control per step (it was 8 a frame on every computer).
+```
+
+## SummaryCanvas.lua
+
 Above `local MAKE_FIRST = 40`:
 
 ```text
@@ -352,13 +375,4 @@ over the next frames, top to bottom. Controls that already exist are used at onc
 so a later drawing is complete in one go.
 The noted rows are made through LibAsync, one control per step, as many each
 frame as this computer's frame time has room for. It was 20 a frame on every computer.
-```
-
-Above `local warmTask = LibAsync:Create("FurysInventoryLedgerWarm")`:
-
-```text
-Makes the Summary's labels and fills ahead, a few each frame and never in combat,
-so opening it later doesn't freeze the game while they are made. Only for players who have
-opened the Summary before: for anyone else this makes nothing.
-Through LibAsync, one control per step (it was 8 a frame on every computer).
 ```

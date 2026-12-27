@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.27.03
+- **Restart the game once after this update** (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+
 ## 2026.12.27.02
 - Code shared with other Fury addons (the drop-down buttons) comes from LibFury now. Nothing looks or works differently.
 - Needs LibFury 2026.12.27.07.
