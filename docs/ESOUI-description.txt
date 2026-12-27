@@ -66,6 +66,7 @@ The 6 steps. The pictures are examples, with the suggested switches clicked on.
 [SPOILER][COLOR="#5CC2FF"][B]The summary[/B][/COLOR]
 Type [FONT="Courier New"][B]/fledger[/B][/FONT]. It's one long page. Scroll down to see it all.
 [LIST]
+[*][B]Account (top left):[/B] shows when more than one account was read on this PC. Pick [B]All accounts[/B] to add them all up, or one account by name. The page remembers your pick. Another account shows what it had the last time you played it. In Stealth mode, the accounts you hide are left out of the list and the totals.
 [*][B]Find (top right):[/B] type part of an item or set name. The page shows every match, how many you own, and where, on every character and account. Clear the box to go back. In chat, [FONT="Courier New"][B]/fledger find dreugh wax[/B][/FONT] does the same.
 [*][B]Tiles:[/B] total items, different items, stacks, gold, what it sells for at a store (vendor value) and characters read. Small numbers show the change since yesterday.
 [*][B]Currencies:[/B] every kind of money on your characters and in the bank, with the total and how much it changed today and over the last 7 days. Money shared by the whole account counts as bank.

@@ -317,6 +317,19 @@ Tools count your guilds' sales as they happen, so they are never "out of date" h
 Answers the age in seconds, or nil.
 ```
 
+## SummaryAccounts.lua
+
+Above `function View.History(view, per)`:
+
+```text
+Accounts are not played every day, so their saved days don't line up. With All accounts, each day any
+account saved holds every account's last total up to that day. Before an account's first saved day it
+counts with that first day: otherwise the day it was first read would look like a gain. An account that
+never saved a total (the market value on an account where the Summary was never opened) counts with what
+it has now, so it changes nothing. The change columns and the gold chart both read these days.
+Only the account you are on is ever saved (FIL.RecordSnapshot), whatever the page shows.
+```
+
 ## Summary.lua
 
 Above `function FIL.RecordTotals()`:

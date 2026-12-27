@@ -84,6 +84,7 @@ Derselbe Gegenstand am selben Ort wird zusammengezählt. Gestohlene Exemplare be
 
 Gib `/fledger` ein. Sie ist eine lange Seite. Scrolle nach unten, um alles zu sehen.
 
+- **Account (oben links):** erscheint, wenn auf diesem PC mehr als ein Account eingelesen wurde. Wähle **Alle Accounts**, um alle zusammenzuzählen, oder einen Account mit Namen. Die Seite merkt sich deine Wahl. Am Anfang zeigt sie den Account, auf dem du eingeloggt bist. Ein anderer Account zeigt, was er hatte, als du ihn zuletzt gespielt hast. Im Tarnmodus fehlen die Accounts, die du versteckst, in der Liste und in den Summen.
 - **Suchfeld (oben rechts):** gib einen Teil eines Gegenstands- oder Setnamens ein. Die Seite zeigt jeden Treffer, wie viele du besitzt und wo, auf jedem Charakter und Account. Leere das Feld, um zurückzugehen. Im Chat macht `/fledger find dreugh wax` dasselbe.
 - **Kacheln:** Gegenstände insgesamt, verschiedene Gegenstände, Stapel, Gold, was es bei einem Händler bringt (Händlerwert) und eingelesene Charaktere. Kleine Zahlen zeigen die Änderung seit gestern.
 - **Währungen:** jede Art von Geld auf deinen Charakteren und in der Bank, mit der Summe und wie sehr sie sich heute und in den letzten 7 Tagen geändert hat. Geld, das der ganze Account teilt, zählt als Bank.

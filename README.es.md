@@ -84,6 +84,7 @@ El mismo objeto en el mismo lugar se suma. Las copias robadas tienen su propia f
 
 Escribe `/fledger`. Es una sola página larga. Desplázate hacia abajo para verla entera.
 
+- **Cuenta (arriba a la izquierda):** aparece cuando se ha leído más de una cuenta en este PC. Elige **Todas las cuentas** para sumarlas todas, o una cuenta por su nombre. La página recuerda tu elección. Empieza en la cuenta con la que has iniciado sesión. Otra cuenta muestra lo que tenía la última vez que jugaste con ella. En el modo sigilo, las cuentas que ocultas no salen en la lista ni en los totales.
 - **Buscar (arriba a la derecha):** escribe parte del nombre de un objeto o set. La página muestra cada coincidencia, cuántos tienes y dónde, en todos los personajes y cuentas. Vacía la casilla para volver. En el chat, `/fledger find dreugh wax` hace lo mismo.
 - **Fichas:** total de objetos, objetos distintos, montones, oro, lo que valen vendidos en una tienda (valor en tienda) y personajes leídos. Los números pequeños muestran el cambio desde ayer.
 - **Monedas:** cada tipo de dinero de tus personajes y del banco, con el total y cuánto ha cambiado hoy y en los últimos 7 días. El dinero compartido por toda la cuenta cuenta como banco.

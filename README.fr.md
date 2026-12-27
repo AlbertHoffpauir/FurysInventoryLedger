@@ -84,6 +84,7 @@ Un même objet au même endroit est additionné. Les exemplaires volés ont leur
 
 Tapez `/fledger`. C'est une seule longue page. Faites défiler vers le bas pour tout voir.
 
+- **Compte (en haut à gauche) :** apparaît quand plus d'un compte a été lu sur ce PC. Choisissez **Tous les comptes** pour tout additionner, ou un compte par son nom. La page retient votre choix. Elle commence par le compte auquel vous êtes connecté. Un autre compte montre ce qu'il avait la dernière fois que vous y avez joué. En mode furtif, les comptes que vous cachez sont absents de la liste et des totaux.
 - **Recherche (en haut à droite) :** tapez une partie d'un nom d'objet ou d'ensemble. La page montre chaque résultat, combien vous en possédez, et où, sur chaque personnage et chaque compte. Videz la case pour revenir. Dans le chat, `/fledger find dreugh wax` fait de même.
 - **Tuiles :** total des objets, objets différents, piles, or, ce que le tout rapporte chez un marchand (valeur marchand) et personnages lus. Les petits nombres montrent l'évolution depuis hier.
 - **Monnaies :** chaque sorte de monnaie sur vos personnages et en banque, avec le total et de combien elle a changé aujourd'hui et sur les 7 derniers jours. La monnaie partagée par tout le compte compte comme banque.

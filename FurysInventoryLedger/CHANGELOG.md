@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.26.02
+- The summary can show all your accounts together. A new **Account** drop-down at the top left offers All accounts, then each account by name, and your pick is remembered. Items, currencies, values, saved days, space left, sets and characters all follow it.
+- It opens on the account you are logged in to, as before. An account you are not logged in to shows what it had the last time you played it.
+- With Stealth mode on, the accounts you hide are left out of the list and of every total.
+- With only one account read, there is no drop-down and nothing changes.
+
 ## 2026.12.26.01
 - Less work after login: the item list that is made ahead for the inventory window asks the game for less about each item and puts the names in order in far fewer steps. Nothing looks or works differently.
 

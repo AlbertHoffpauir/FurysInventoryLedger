@@ -357,3 +357,6 @@ SI_FURYSINVENTORYLEDGER_SH6_2_2	Start here guide, plain line, or the small line 
 SI_FURYSINVENTORYLEDGER_SH6_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSINVENTORYLEDGER_SH6_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSINVENTORYLEDGER_SH6_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_ACCOUNTS_COUNT	summary, line beside the Account drop-down with All accounts picked, <<1>> = how many | tight, ~20 chars | player accounts (@names)
+SI_FURYSINVENTORYLEDGER_CHARACTERS_READ_COUNT	summary, line beside the Account drop-down, <<1>> = server or accounts text, <<2>> = count | ~45 chars | characters read
+SI_FURYSINVENTORYLEDGER_TIP_SUMMARY_ACCOUNT	tooltip on the summary's Account drop-down | long, wraps | "All accounts" and "Find" as in the menus

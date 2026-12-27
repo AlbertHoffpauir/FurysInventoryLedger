@@ -82,6 +82,7 @@ The same item in the same place is added together. Stolen copies get their own r
 
 Type `/fledger`. It's one long page. Scroll down to see it all.
 
+- **Account (top left):** shows when more than one account was read on this PC. Pick **All accounts** to add them all up, or one account by name. The page remembers your pick. It starts on the account you are logged in to. Another account shows what it had the last time you played it. In Stealth mode, the accounts you hide are left out of the list and the totals.
 - **Find (top right):** type part of an item or set name. The page shows every match, how many you own, and where, on every character and account. Clear the box to go back. In chat, `/fledger find dreugh wax` does the same.
 - **Tiles:** total items, different items, stacks, gold, what it sells for at a store (vendor value) and characters read. Small numbers show the change since yesterday.
 - **Currencies:** every kind of money on your characters and in the bank, with the total and how much it changed today and over the last 7 days. Money shared by the whole account counts as bank.

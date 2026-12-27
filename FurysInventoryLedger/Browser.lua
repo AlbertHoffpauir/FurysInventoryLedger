@@ -349,21 +349,7 @@ local SLOTS = {
 }
 
 local function FillAccounts()
-    local keys = {}
-    for acctKey in pairs(FIL.GetAllAccounts()) do
-        if not FIL.Theme.HiddenAccount(acctKey) then keys[#keys + 1] = acctKey end
-    end
-    -- A to Z by the @name alone, capitals or not, numbers in number order (2 before 10). The game
-    -- compares text ignoring spaces and brackets, so "@Furyous (NA Megaserver)" came after "@Furyous02
-    -- (NA...)" when the server name was part of the compare. Same name: by server.
-    local function SortKey(k)
-        return (zo_strlower(ShortAccount(k)):gsub("%d+", function(d) return string.format("%08d", tonumber(d)) end))
-    end
-    table.sort(keys, function(a, b)
-        local ka, kb = SortKey(a), SortKey(b)
-        if ka == kb then return a < b end
-        return ka < kb
-    end)
+    local keys = FIL.VisibleAccounts()
     local joined = table.concat(keys, "\1")
     if joined == accountsKey then return end
     accountsKey = joined
