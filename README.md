@@ -14,6 +14,8 @@ Formerly Fury's Inventory Ledger. Its folder in AddOns is still `FurysInventoryL
 
 Ever wonder where that one item went, or how many of something you really have? The addon keeps a list of every item you own: on every character, in the bank, the craft bag, your house storage, the Furniture Vault, and the furniture placed in your houses. It also keeps your gold and every other kind of money. Look it all up on one summary page, find any item in seconds, or take the list to Excel.
 
+**Video tutorial:** see how everything works in my video. [Watch it on YouTube](https://youtube.com/live/t_zxZSmJ8zw).
+
 ## What you need
 
 You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
@@ -44,6 +46,7 @@ Start here is a short guide with the addon's real switches in it. What you set i
 - **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
 - Nothing turns on by itself. The item tooltip line is tagged **(suggested)** as a good first try, but it stays off until you click it.
 - The last step shows what is on and what is off.
+- The first and the last step have a button for the intro video.
 - Want it again? Click **Start here** in the summary's title bar, or type `/fledger start`.
 
 The 6 steps:

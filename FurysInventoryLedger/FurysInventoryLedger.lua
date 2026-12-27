@@ -1753,7 +1753,7 @@ function FIL.ShowWalkthrough()
         steps[#steps + 1] = StepDone(steps)
         walk = FIL.Theme.SettingsWindow(nil, {
             title = GetString(SI_FURYSINVENTORYLEDGER_FURY_S_INVENTORY_LEDGER_START_HERE), version = FIL.version,
-            dots = true, steps = steps,
+            dots = true, video = "https://youtube.com/live/t_zxZSmJ8zw", steps = steps,
         })
     end
     walk:Show(1)

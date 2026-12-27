@@ -12,6 +12,9 @@
 
 Ever wonder where that one item went, or how many of something you really have? Type a name and the addon tells you how many you own and where: on every character and account, in the bank, the craft bag, your houses and the Furniture Vault. You never type items in, and nothing leaves your PC.
 
+[CENTER][YOUTUBE]t_zxZSmJ8zw[/YOUTUBE]
+[SIZE="1"][URL="https://youtube.com/live/t_zxZSmJ8zw"]Watch it on YouTube[/URL][/SIZE][/CENTER]
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/divider.png[/IMG]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysInventoryLedger/main/docs/images/icon-search.png[/IMG] [COLOR="#A08CFF"][B]Find any item.[/B][/COLOR] Type part of a name. See how many you own and where, on every character and account.
@@ -47,6 +50,7 @@ Ever wonder where that one item went, or how many of something you really have? 
 [*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing turns on by itself. The item tooltip line is tagged [B](suggested)[/B] as a good first try, but it stays off until you click it.
 [*]The last step shows what is on and what is off.
+[*]The first and the last step have a button for the intro video.
 [*]Want it again? Click [B]Start here[/B] in the summary's title bar, or type [FONT="Courier New"][B]/fledger start[/B][/FONT].
 [/LIST]
 The 6 steps. The pictures are examples, with the suggested switches clicked on.

@@ -16,6 +16,8 @@ Antes Fury's Inventory Ledger. Su carpeta en AddOns sigue siendo `FurysInventory
 
 ¿Te has preguntado alguna vez dónde acabó aquel objeto, o cuántos tienes de verdad de algo? El addon guarda una lista de cada objeto que tienes: en cada personaje, en el banco, el arcón de artesanía, el almacén de tu casa, la Cámara de mobiliario y los muebles colocados en tus casas. También guarda tu oro y cualquier otro tipo de dinero. Consúltalo todo en una sola página de resumen, encuentra cualquier objeto en segundos o lleva la lista a Excel.
 
+**Tutorial en vídeo:** mira cómo funciona todo en mi vídeo. [Verlo en YouTube](https://youtube.com/live/t_zxZSmJ8zw) (en inglés).
+
 ## Lo que necesitas
 
 Necesitas tres bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
@@ -46,6 +48,7 @@ Empieza aquí es una guía corta con los interruptores reales del addon. Lo que 
 - **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Nada se enciende solo. La línea en las descripciones emergentes de objetos lleva la marca **(recomendado)** como un buen primer intento, pero sigue apagada hasta que haces clic en ella.
 - El último paso muestra qué está activado y qué no.
+- El primer paso y el último tienen un botón para el vídeo de introducción.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título del resumen, o escribe `/fledger start`.
 
 Los 6 pasos:
