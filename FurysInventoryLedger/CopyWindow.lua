@@ -69,10 +69,11 @@ local function ApplyCopyFilter()
     local win = FurysInventoryLedgerWindow
     local sepName = (I.SV.settings.sep == "comma") and (GetString(SI_FURYSINVENTORYLEDGER_COMMA_SEPARATED))
         or GetString(SI_FURYSINVENTORYLEDGER_COPIED_WITH_TABS_THE_MARKS_ARE)
-    win:GetNamedChild("Info"):SetText(zo_strformat(
-        (#pages > 1) and (GetString(SI_FURYSINVENTORYLEDGER_ROWS_ON_PAGES_ON_EACH_PAGE))
-            or GetString(SI_FURYSINVENTORYLEDGER_ROWS_CLICK_SELECT_ALL_PRESS_CTRL),
-        LibFury.Num(rowCount), sepName, #pages))
+    -- Not zo_strformat: it turns the "||" in sepName into "|", which the label then reads as the start of a color code.
+    local parts = { ["1"] = LibFury.Num(rowCount), ["2"] = sepName, ["3"] = tostring(#pages) }
+    local info = GetString(#pages > 1 and SI_FURYSINVENTORYLEDGER_ROWS_ON_PAGES_ON_EACH_PAGE
+        or SI_FURYSINVENTORYLEDGER_ROWS_CLICK_SELECT_ALL_PRESS_CTRL):gsub("<<(%d)>>", parts)
+    win:GetNamedChild("Info"):SetText(info)
     ShowPage()
 end
 

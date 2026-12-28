@@ -233,11 +233,13 @@ end
 
 -- Seven tiles with Market value on; they get narrower to fit the page.
 I.tileCount = 6
+-- The change line may take two lines: "+1,070,585 since yesterday" is wider than a tile.
+local TILE_H, CHANGE_H = 106, 40
 local function Tile(index, value, caption, change, delta, valueColor, changeColor)
     local gap = 10
     local width = zo_min(145, zo_floor((I.CONTENT_WIDTH - (I.tileCount - 1) * gap) / I.tileCount))
     local x = (index - 1) * (width + gap)
-    NewRect(x, I.y, width, 86, T.STRIPE)
+    NewRect(x, I.y, width, TILE_H, T.STRIPE)
     NewRect(x, I.y, width, 2, T.VIOLET)
     -- A big number that is too wide for its tile steps down a size or two.
     local font = T.FONT_NUMBER
@@ -245,8 +247,9 @@ local function Tile(index, value, caption, change, delta, valueColor, changeColo
     if TextWidth(font, value) > width - 16 then font = LibFury.FONT_17_THICK end
     NewLabel(x + 8, I.y + 8, width - 16, 34, value, font, valueColor or T.TEXT, TEXT_ALIGN_CENTER)
     NewLabel(x + 8, I.y + 42, width - 16, 20, caption, LibFury.FONT_16, T.SUB, TEXT_ALIGN_CENTER)
-    NewLabel(x + 8, I.y + 60, width - 16, 20, change or "", LibFury.FONT_16, changeColor or ChangeColor(delta), TEXT_ALIGN_CENTER)
+    NewLabel(x + 4, I.y + 62, width - 8, CHANGE_H, change or "", LibFury.FONT_16, changeColor or ChangeColor(delta), TEXT_ALIGN_CENTER)
 end
 
 I.labels, I.textures, I.ResetCanvas, I.MakeLabel, I.MakeRect = labels, textures, ResetCanvas, MakeLabel, MakeRect
 I.NewLabel, I.NewRect, I.Section, I.Table, I.Tile = NewLabel, NewRect, Section, Table, Tile
+I.TILE_H = TILE_H

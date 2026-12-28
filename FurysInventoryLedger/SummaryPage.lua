@@ -188,7 +188,7 @@ local function DrawTiles(r, yesterday, yDay, valueBase, vDay, marketBase, mDay, 
         end
     end
     Tile(I.tileCount, charInfo.count, GetString(SI_FURYSINVENTORYLEDGER_CHARACTERS_READ), charInfo.note)
-    I.y = I.y + 86
+    I.y = I.y + I.TILE_H
 end
 
 local function DrawMarketNote(r, P)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.27.04
+- Summary: the change since yesterday under each total shows in full, on two lines when it needs them.
+- Export / Copy: the top line shows its whole sentence again. The part about the | marks was missing.
+
 ## 2026.12.27.03
 - **Restart the game once after this update** (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
