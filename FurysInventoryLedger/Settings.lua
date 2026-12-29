@@ -6,6 +6,7 @@ local Msg, LEFT_GUILD_DAYS, ScanEverythingReadable = I.Msg, I.LEFT_GUILD_DAYS, I
 
 -- Settings page (Settings > Addons > Fury's Inventory Toolset), LibAddonMenu-2.0
 local settingsPanel
+local window   -- the settings window (LibFury, T.BoxDoor)
 
 function FIL.SetBrowserDock(key, value)
     I.SV.settings.browserDock = I.SV.settings.browserDock or {}
@@ -80,19 +81,19 @@ local function WindowBox()
           end },
         { type = "description",
           text = GetString(SI_FURYSINVENTORYLEDGER_A_WINDOW_WITH_EVERY_ITEM_YOU_OWN_FILTER) },
-        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG),
+        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BAG), furyChip = "bag",
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT),
           getFunc = function() return (I.SV.settings.browserDock or {}).bag end,
           setFunc = function(value) FIL.SetBrowserDock("bag", value) end },
-        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK),
+        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_BANK), furyChip = "bank",
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_2),
           getFunc = function() return (I.SV.settings.browserDock or {}).bank end,
           setFunc = function(value) FIL.SetBrowserDock("bank", value) end },
-        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_GUILD_BANK),
+        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_THE_GUILD_BANK), furyChip = "guildBank",
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_3),
           getFunc = function() return (I.SV.settings.browserDock or {}).guildBank end,
           setFunc = function(value) FIL.SetBrowserDock("guildBank", value) end },
-        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_HOUSE_STORAGE),
+        { type = "checkbox", name = GetString(SI_FURYSINVENTORYLEDGER_SHOW_BESIDE_HOUSE_STORAGE), furyChip = "house",
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_THE_WINDOW_OPENS_ON_THE_LEFT_4),
           getFunc = function() return (I.SV.settings.browserDock or {}).houseBank end,
           setFunc = function(value) FIL.SetBrowserDock("houseBank", value) end },
@@ -212,6 +213,12 @@ local function BuildSettings()
     for _, o in ipairs(FIL.Theme.ThemeOptions()) do options[#options + 1] = o end   -- Theme (Fury's theme / ESO theme)
     options = Boxes(options)   -- each feature in its own box
     FIL.Theme.MoreOptions(options)   -- the other Fury addons, at the very end (open)
+    -- The settings window: the same boxes as short rows (LibFury). The big button that opens it comes first.
+    window = FIL.Theme.BoxDoor(options, { panel = settingsPanel, title = FIL.title, version = FIL.version,
+        start = function() FIL.ShowWalkthrough() end,
+        columns = { { key = "bag", title = GetString(SI_FURYSINVENTORYLEDGER_BAG) }, { key = "bank", title = GetString(SI_LIBFURY_W_BANK) },
+            { key = "guildBank", title = GetString(SI_LIBFURY_W_GUILD_BANKS) },
+            { key = "house", title = GetString(SI_FURYSINVENTORYLEDGER_HOUSE_STORAGE) } } })
     LAM:RegisterOptionControls("FurysInventoryLedgerSettings", options)
     FIL.Theme.StylePanel(settingsPanel)   -- glyph and Prose Antique title
     -- Switches changed elsewhere (Start here, /ledger commands) show right when the page opens
@@ -222,7 +229,7 @@ end
 
 -- The gear on the copy window, /ledger settings and /ledgersettings all land here.
 function FIL.OpenSettings()
-    LibAddonMenu2:OpenToPanel(settingsPanel)
+    window:Show()
 end
 
 I.BuildSettings = BuildSettings
