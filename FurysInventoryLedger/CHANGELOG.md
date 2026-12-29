@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.29.04
+- **Start here shows three more switches** on its Inventory window step: Show beside the guild bank, Show beside house storage, and Read guild banks. They were only in settings, so new players missed them. No setting changed. A reload of the UI is enough.
+
 ## 2026.12.29.03
 - **New players notice Start here.** On a new install the Start here button is bright until the guide is finished, says "Continue: step 2 of 7" when you stopped on the way, and the settings window asks "New here?" on top. Skip closes the guide. Nothing changes if you already had the addon.
 - Needs LibFury 2026.12.29.08. A reload of the UI is enough.

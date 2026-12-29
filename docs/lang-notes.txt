@@ -347,6 +347,9 @@ SI_FURYSINVENTORYLEDGER_SH4_IDEA	Start here guide, big line under the step's tit
 SI_FURYSINVENTORYLEDGER_SH4_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSINVENTORYLEDGER_SH4_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSINVENTORYLEDGER_SH4_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH4_4	under "Show beside the guild bank", Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH4_5	under "Show beside house storage", Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSINVENTORYLEDGER_SH4_6	under "Read guild banks", Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSINVENTORYLEDGER_SH5_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
 SI_FURYSINVENTORYLEDGER_SH5_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
 SI_FURYSINVENTORYLEDGER_SH5_NONE	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
