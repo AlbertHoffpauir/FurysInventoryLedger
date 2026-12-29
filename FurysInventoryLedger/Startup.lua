@@ -99,6 +99,7 @@ local function OnLoaded(_, addonName)
     I.SV.settings.autoExport = nil
     -- The Start here walkthrough opens with the summary the first time, on a new install only.
     if newInstall then I.SV.walkthroughPending = true end
+    FIL.Theme.KeepGuide(newInstall)
     -- A list prepared by hand is dropped a day later, so it does not stay in the file for good.
     if I.SV.export and GetTimeStamp() - (I.SV.exportBuilt or 0) > 86400 then
         I.SV.export, I.SV.exportBuilt = nil, nil
