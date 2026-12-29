@@ -157,12 +157,12 @@ Les grandes listes sont découpées en pages. Collez chaque page sous la précé
 **Le fichier complet (Windows) :**
 
 1. En jeu, cliquez sur **Préparer le fichier Excel** dans le résumé ou dans les réglages, ou tapez `/fledger export`. Il construit la liste et demande avant de recharger l'interface, car le jeu n'enregistre que lors d'un rechargement ou d'une déconnexion.
-2. Téléchargez une fois les **outils Windows** gratuits : cliquez sur **Obtenir les outils Windows** dans les réglages, ou tapez `/fledger tools`. Le jeu demande avant d'ouvrir votre navigateur. Le lien se trouve aussi sur la page ESOUI. Décompressez-les où vous voulez, par exemple Documents\Elder Scrolls Online. C'est un téléchargement à part, car les zip d'addons ESOUI ne peuvent contenir que des fichiers d'addon.
-3. Double-cliquez sur `ExportToExcel.cmd`. Il écrit `ESO Inventory <date time>.csv` sur votre Bureau et l'ouvre.
+2. Téléchargez une fois [Fury's Tools](https://toolset.furyous.me/windows-tools/), un seul programme Windows gratuit pour tous les addons de Fury : cliquez sur **Obtenir Fury's Tools** dans les réglages, ou tapez `/fledger tools`. Le jeu demande avant d'ouvrir votre navigateur. Lancez-le et activez **Inventory Toolset**. C'est un téléchargement à part, car les zip d'addons ESOUI ne peuvent contenir que des fichiers d'addon.
+3. Cliquez sur **Export to Excel** sous Inventory Toolset. Il écrit `ESO Inventory <date time>.csv` sur votre Bureau et l'ouvre.
 
 Refaites l'étape 1 chaque fois que vous voulez un fichier à jour. La liste ne reste dans le fichier enregistré qu'un jour, pour que le fichier reste petit.
 
-Les fichiers .cmd et .ps1 sont du texte simple. Vous pouvez les ouvrir dans le Bloc-notes pour voir ce qu'ils font. Ils lisent seulement le fichier enregistré de l'addon et écrivent un seul fichier CSV sur votre Bureau. Ils ne vont jamais en ligne, ne touchent jamais aux fichiers du jeu, et ne s'exécutent que quand vous les lancez.
+Pour ce fichier, Fury's Tools lit seulement le fichier enregistré de l'addon et écrit un seul fichier CSV sur votre Bureau. Il ne touche pas aux fichiers du jeu. [Son code source](https://github.com/AlbertHoffpauir/FurysAddonTestBench/tree/main/FurysTools) est sur GitHub.
 
 **Colonnes :** Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link.
 
@@ -196,7 +196,7 @@ Les anciens noms (`/ledger`, `/ledgersettings`) fonctionnent toujours.
 - `/fledger forget <name>` retirer un personnage supprimé
 - `/fledger sep tab` ou `comma` ce qui sépare les colonnes dans la fenêtre de copie
 - `/fledger settings` la page des réglages
-- `/fledger tools` la page de téléchargement des outils Windows
+- `/fledger tools` la page de téléchargement de Fury's Tools
 
 ## Questions
 

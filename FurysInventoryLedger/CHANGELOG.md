@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.29.02
+- **The Excel export is now in Fury's Tools**, one free Windows program for all of Fury's addons. The settings, the export messages and the README say how it works there. Get it with the button in the settings or `/fledger tools`. The older separate tools still work, but they get no more updates. A reload of the UI is enough.
+
 ## 2026.12.29.01
 - **New settings window.** Settings > Addons > Fury's Inventory Toolset now starts with a big button, "Open the settings window". The window holds the same settings as short rows: the small buttons at the end of a row turn it on or off, a click on a row shows the rest of its settings on the right, and there is a search box and "Only what is on". The Inventory window row has a small button for each place it can show beside: Bag, Bank, Guild banks, House storage. The gear on the addon's window opens it, and the gear on the settings window opens the page under Settings > Addons. No setting changed. Needs LibFury 2026.12.29.02. A reload of the UI is enough.
 

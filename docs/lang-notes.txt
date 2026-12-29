@@ -166,6 +166,8 @@ SI_FURYSINVENTORYLEDGER_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM	tooltip on that hea
 SI_FURYSINVENTORYLEDGER_FOR_ONE_SPREADSHEET_FILE_WITH_EVERY_ITEM_CLICK	settings description, Windows tools box | long, wraps | Excel export tools
 SI_FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE	button in Export window (250 px, no shrink) and LAM full-width button | ~30 chars | spreadsheet export
 SI_FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE	settings button tooltip | long, wraps | Excel export
+SI_FURYSINVENTORYLEDGER_GET_FURYS_TOOLS	settings button | one line | Fury's Tools stays English
+SI_FURYSINVENTORYLEDGER_OPENS_THE_FURYS_TOOLS_PAGE	settings button tooltip | wraps | Fury's Tools download
 SI_FURYSINVENTORYLEDGER_SCANNED_CHARACTERS_FOR	chat line, <<1>> = @account | no limit | inventory scan
 SI_FURYSINVENTORYLEDGER_NOT_SCANNED_YET_LOG_IN_ONCE	chat line, <<1>> = character names | no limit | inventory scan
 SI_FURYSINVENTORYLEDGER_EVERY_CHARACTER_ON_THIS_ACCOUNT_HAS	chat line | no limit | /fledger chars result, all characters scanned

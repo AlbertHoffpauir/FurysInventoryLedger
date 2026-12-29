@@ -157,12 +157,12 @@ Große Listen werden in Seiten aufgeteilt. Füge jede Seite unter der letzten ei
 **Die vollständige Datei (Windows):**
 
 1. Klicke im Spiel **Excel-Datei vorbereiten** in der Zusammenfassung oder in den Einstellungen, oder gib `/fledger export` ein. Es erstellt die Liste und fragt, bevor es die Oberfläche neu lädt, denn das Spiel speichert nur beim Neuladen oder wenn du dich ausloggst.
-2. Hole dir einmal die kostenlosen **Windows-Tools**: Klicke **Windows-Tools holen** in den Einstellungen, oder gib `/fledger tools` ein. Das Spiel fragt, bevor es deinen Browser öffnet. Der Link steht auch auf der ESOUI-Seite. Entpacke es irgendwo, zum Beispiel in Documents\Elder Scrolls Online. Es ist ein eigener Download, weil ESOUI-Addon-Zips nur Addon-Dateien enthalten dürfen.
-3. Doppelklicke `ExportToExcel.cmd`. Es schreibt `ESO Inventory <date time>.csv` auf deinen Desktop und öffnet die Datei.
+2. Hole dir einmal [Fury's Tools](https://toolset.furyous.me/windows-tools/), ein kostenloses Windows-Programm für alle Addons von Fury: Klicke **Fury's Tools holen** in den Einstellungen, oder gib `/fledger tools` ein. Das Spiel fragt, bevor es deinen Browser öffnet. Starte es und schalte **Inventory Toolset** ein. Es ist ein eigener Download, weil ESOUI-Addon-Zips nur Addon-Dateien enthalten dürfen.
+3. Klicke bei Inventory Toolset auf **Export to Excel**. Es schreibt `ESO Inventory <date time>.csv` auf deinen Desktop und öffnet die Datei.
 
 Mache Schritt 1 jedes Mal, wenn du eine frische Datei willst. Die Liste bleibt nur einen Tag in der gespeicherten Datei, damit die Datei klein bleibt.
 
-Die .cmd- und .ps1-Dateien sind reiner Text. Du kannst sie im Editor öffnen, um zu sehen, was sie tun. Sie lesen nur die eigene gespeicherte Datei des Addons und schreiben eine CSV-Datei auf deinen Desktop. Sie gehen nie online, rühren nie die Dateien des Spiels an und laufen nur, wenn du sie startest.
+Für diese Datei liest Fury's Tools nur die eigene gespeicherte Datei des Addons und schreibt eine CSV-Datei auf deinen Desktop. Die Dateien des Spiels rührt es nicht an. [Der Quellcode](https://github.com/AlbertHoffpauir/FurysAddonTestBench/tree/main/FurysTools) ist auf GitHub.
 
 **Spalten:** Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link.
 
@@ -196,7 +196,7 @@ Die alten Namen (`/ledger`, `/ledgersettings`) funktionieren weiterhin.
 - `/fledger forget <name>` einen gelöschten Charakter entfernen
 - `/fledger sep tab` oder `comma` was im Kopierfenster zwischen den Spalten steht
 - `/fledger settings` die Einstellungsseite
-- `/fledger tools` die Downloadseite der Windows-Tools
+- `/fledger tools` die Downloadseite von Fury's Tools
 
 ## Fragen
 

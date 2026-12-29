@@ -157,12 +157,12 @@
 **完全なファイル（Windows）:**
 
 1. ゲーム内で、サマリーか設定の **Excelファイルを準備** をクリックするか、`/fledger export` と入力します。リストを作成し、UIをリロードする前に確認します。ゲームはリロード時かログアウト時にしか保存しないためです。
-2. 無料の **Windowsツール** を一度だけ入手します: 設定の **Windowsツールを入手** をクリックするか、`/fledger tools` と入力します。ブラウザーを開く前にゲームが確認します。リンクは ESOUI のページにもあります。好きな場所に解凍してください。たとえば Documents\Elder Scrolls Online です。ESOUI のアドオンの zip にはアドオンのファイルしか入れられないため、別のダウンロードになっています。
-3. `ExportToExcel.cmd` をダブルクリックします。デスクトップに `ESO Inventory <date time>.csv` を書き出して開きます。
+2. [Fury's Tools](https://toolset.furyous.me/windows-tools/) を一度だけ入手します。Furyの全アドオン用の無料Windowsプログラムです: 設定の **Fury's Tools を入手** をクリックするか、`/fledger tools` と入力します。ブラウザーを開く前にゲームが確認します。起動して **Inventory Toolset** をオンにしてください。ESOUI のアドオンの zip にはアドオンのファイルしか入れられないため、別のダウンロードになっています。
+3. Inventory Toolset の **Export to Excel** をクリックします。デスクトップに `ESO Inventory <date time>.csv` を書き出して開きます。
 
 新しいファイルが欲しいたびに手順1を行ってください。リストは保存ファイルに1日しか残らないので、ファイルは小さいままです。
 
-.cmd と .ps1 のファイルはただのテキストです。メモ帳で開いて、何をするのか確認できます。アドオン自身の保存ファイルを読み、CSV ファイルを1つデスクトップに書き出すだけです。インターネットには接続せず、ゲームのファイルには触れず、自分で起動したときにしか動きません。
+このファイルのために Fury's Tools が行うのは、アドオン自身の保存ファイルを読み、CSV ファイルを1つデスクトップに書き出すことだけです。ゲームのファイルには触れません。[ソースコード](https://github.com/AlbertHoffpauir/FurysAddonTestBench/tree/main/FurysTools)は GitHub にあります。
 
 **列:** Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link。
 
@@ -196,7 +196,7 @@
 - `/fledger forget <name>` 削除したキャラクターを外す
 - `/fledger sep tab` または `comma` コピーウィンドウの列の区切り文字
 - `/fledger settings` 設定ページ
-- `/fledger tools` Windowsツールのダウンロードページ
+- `/fledger tools` Fury's Tools のダウンロードページ
 
 ## よくある質問
 

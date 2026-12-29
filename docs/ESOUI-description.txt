@@ -172,12 +172,12 @@ Big lists are split into pages. Paste each page under the last one. The copy win
 [B]The full file (Windows):[/B]
 [LIST=1]
 [*]In game, click [B]Prepare the Excel file[/B] on the summary or in the settings, or type [FONT="Courier New"][B]/fledger export[/B][/FONT]. It builds the list and asks before it reloads the UI, because the game only saves when it reloads or you log out.
-[*]Get the free [B]Windows tools[/B] once: click [B]Get the Windows tools[/B] in the settings, or type [FONT="Courier New"][B]/fledger tools[/B][/FONT]. The game asks before it opens your browser. The link is also on the ESOUI page. Unzip it anywhere, for example Documents\Elder Scrolls Online. It's a separate download because ESOUI addon zips may only hold addon files.
-[*]Double-click [FONT="Courier New"][B]ExportToExcel.cmd[/B][/FONT]. It writes [FONT="Courier New"][B]ESO Inventory <date time>.csv[/B][/FONT] to your Desktop and opens it.
+[*]Get [URL="https://toolset.furyous.me/windows-tools/"]Fury's Tools[/URL] once, one free Windows program for all of Fury's addons: click [B]Get Fury's Tools[/B] in the settings, or type [FONT="Courier New"][B]/fledger tools[/B][/FONT]. The game asks before it opens your browser. Start it and turn on [B]Inventory Toolset[/B]. It's a separate download because ESOUI addon zips may only hold addon files.
+[*]Click [B]Export to Excel[/B] under Inventory Toolset. It writes [FONT="Courier New"][B]ESO Inventory <date time>.csv[/B][/FONT] to your Desktop and opens it.
 [/LIST]
 Do step 1 each time you want a fresh file. The list only stays in the saved file for a day, so the file stays small.
 
-The .cmd and .ps1 files are plain text. You can open them in Notepad to see what they do. They only read the addon's own saved file and write one CSV file to your Desktop. They never go online, never touch the game's files, and only run when you start them.
+For this file, Fury's Tools only reads the addon's own saved file and writes one CSV file to your Desktop. It doesn't touch the game's files. [URL="https://github.com/AlbertHoffpauir/FurysAddonTestBench/tree/main/FurysTools"]Its source code[/URL] is on GitHub.
 
 [B]Columns:[/B] Account, Character, Location, Container, Item, Qty, Quality, Item Type, Sub Type, Equip Slot, Armor/Weapon, Trait, Set, Style, Level, CP, Bound, Stolen, Crafted, Vendor Value (each), Vendor Value (total), Item ID, Scanned, Item Link.[/SPOILER]
 [B]Commands and keys[/B]
@@ -195,7 +195,7 @@ The .cmd and .ps1 files are plain text. You can open them in Notepad to see what
 [*][FONT="Courier New"][B]/fledger forget <name>[/B][/FONT] remove a deleted character
 [*][FONT="Courier New"][B]/fledger sep tab[/B][/FONT] or [FONT="Courier New"][B]comma[/B][/FONT] what goes between columns in the copy window
 [*][FONT="Courier New"][B]/fledger settings[/B][/FONT] the settings page
-[*][FONT="Courier New"][B]/fledger tools[/B][/FONT] the Windows tools download page
+[*][FONT="Courier New"][B]/fledger tools[/B][/FONT] the Fury's Tools download page
 [/LIST]
 [LIST]
 [*][B]Summary:[/B] type [FONT="Courier New"][B]/fledger[/B][/FONT] and press Enter.

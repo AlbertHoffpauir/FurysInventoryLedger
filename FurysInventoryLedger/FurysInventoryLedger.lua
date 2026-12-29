@@ -9,9 +9,9 @@ local I = FIL.inner
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2026.12.29.01"
--- The Windows tools (Excel export) can't ship in the ESOUI zip; this page has the download.
-FIL.toolsUrl = "https://github.com/AlbertHoffpauir/FurysInventoryLedger#downloads"
+FIL.version = "2026.12.29.02"
+-- The Excel export is in Fury's Tools, a Windows program; this page has the download.
+FIL.toolsUrl = "https://toolset.furyous.me/windows-tools/"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"
 FIL.SUMMARY_SCENE = "FurysInventoryLedgerSummary"
 

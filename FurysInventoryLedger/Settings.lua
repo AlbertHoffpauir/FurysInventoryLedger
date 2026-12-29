@@ -204,8 +204,8 @@ local function BuildSettings()
         { type = "button", name = GetString(SI_FURYSINVENTORYLEDGER_PREPARE_THE_EXCEL_FILE),
           tooltip = GetString(SI_FURYSINVENTORYLEDGER_BUILDS_THE_FULL_LIST_FOR_THE),
           func = function() FIL.PrepareExport() end },
-        { type = "button", name = GetString(SI_LIBFURY_W_GET_THE_WINDOWS_TOOLS),
-          tooltip = GetString(SI_LIBFURY_W_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
+        { type = "button", name = GetString(SI_FURYSINVENTORYLEDGER_GET_FURYS_TOOLS),
+          tooltip = GetString(SI_FURYSINVENTORYLEDGER_OPENS_THE_FURYS_TOOLS_PAGE),
           func = function() RequestOpenUnsafeURL(FIL.toolsUrl) end },
     }
     for _, option in ipairs(windowsTools) do options[#options + 1] = option end
