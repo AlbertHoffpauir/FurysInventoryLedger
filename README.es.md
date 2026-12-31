@@ -47,7 +47,7 @@ Eso es todo. A partir de ahora la lista se mantiene al día sola mientras juegas
 Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 6 pasos y lleva unos 2 minutos.
 
 - Se abre sola la primera vez que abres el resumen.
-- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** cierra la guía para siempre, la X solo por ahora. Haz clic en un punto para ir a cualquier paso.
 - Nada se enciende solo. La línea en las descripciones emergentes de objetos lleva la marca **(recomendado)** como un buen primer intento, pero sigue apagada hasta que haces clic en ella.
 - El último paso muestra qué está activado y qué no.
 - El primer paso y el último tienen un botón para el vídeo de introducción.

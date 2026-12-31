@@ -47,7 +47,7 @@ C'est tout. Désormais, la liste se tient à jour d'elle-même pendant que vous 
 Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 6 étapes et prend environ 2 minutes.
 
 - Il s'ouvre de lui-même la première fois que vous ouvrez le résumé.
-- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** ferme le guide pour de bon, le X seulement pour l'instant. Cliquez sur un point pour aller à une étape.
 - Rien ne s'active de soi-même. La ligne dans l'infobulle d'objet porte la mention **(conseillé)** comme bon premier essai, mais elle reste désactivée tant que vous ne cliquez pas dessus.
 - La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - La première et la dernière étape ont un bouton pour la vidéo d'introduction.
