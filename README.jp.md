@@ -10,7 +10,7 @@
 
 *英語版READMEの機械翻訳です。内容が食い違う場合は英語の原文が優先されます。アドオンの表示はゲームクライアントの言語に従います。*
 
-**AIについて:** このアドオンのコードは、私の設計と指示に基づき、AIコーディングアシスタント（Anthropic の Claude）の支援を受けて書かれています。公開前にすべてのリリースを自分のキャラクターでゲーム内テストし、保守も私が行っています。問題があればコメントで報告してください。
+**AIについて:** このアドオンのコードは、私の設計と指示にもとづき、AIの助けを借りて書きました。公開前にすべてのバージョンを自分のキャラクターでゲーム内テストしており、保守も私が行っています。
 
 <!-- md-only -->
 **所持するすべてのアイテムを、1つのリストに。**
@@ -25,7 +25,7 @@
 小さなライブラリが3つ必要です。無料で、これがないとアドオンは読み込まれません。Minion でそれぞれを検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（バージョン43以降）。設定ページを作ります。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.04以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.29.08以降)。Furyのアドオンすべてに共通の見た目、ポップアップ、設定ウィンドウが入っています。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6以降）、作者 votan、Sharlikran、Dack。アドオンの処理を分散させ、ゲームが滑らかに動くようにします。
 
 **市場価値を使う場合のみ（任意）:** 価格アドオン。Tamriel Trade Centre は単体で動きます。または LibPrice を Tamriel Trade Centre、Master Merchant、Arkadius' Trade Tools のいずれかと一緒に使います。
@@ -49,8 +49,8 @@
 - サマリーを初めて開いたときに自動で開きます。
 - **戻る**、**次へ**、**スキップ** は下にあります。**スキップ** はガイドを完全に終了し、X は今だけ閉じます。点をクリックすると、どのステップにも移動できます。
 - 何も自動ではオンになりません。アイテムのツールチップの行には最初に試すのによいものとして **（おすすめ）** の印が付いていますが、クリックするまではオフのままです。
-- 最後のステップで、オンのものとオフのものがわかります。
-- 最初と最後のステップに、紹介動画のボタンがあります。
+- 最後のステップには、何がオンで何がオフかが表示されます。
+- 最初と最後のステップには、紹介動画のボタンがあります。
 - もう一度見たいときは、サマリーのタイトルバーの **ここから開始** をクリックするか、`/fledger start` と入力します。
 
 6のステップ:
@@ -220,15 +220,24 @@
 
 ## Fury のほかのアドオン
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): このPCのほかのアカウントをメインアカウントに合わせます: 設定、キー割り当て、アドオンの設定、ビルド。
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): 武装の枠より多くのビルドを: スキル、バー、能力値、装備、チャンピオンポイントのバリエーションを無制限に保存し、1ステップずつのチェックリストで読み込みます。
-- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
-- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): すべての Fury アドオンのライブカウント（応募、銀行の警告、依頼、バッグの空きなど）を並べた小さなバーと、アドオンごとのカードが入ったウィンドウ1つ。
-- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): オフィサーのための道具箱: 銀行の警告、メンバーと非アクティブのレポート、トレーダーの週間合計、くじ引き、イベント参加登録、募集。
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): 毎日のプレイを少し快適に: 解体時の「すべて選択」、正しい餌を教える釣りの当たり通知、キュー通知、身に着けているものすべてのロック。
-- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): タンク向け: ターゲットが挑発されていないときの警告、タイマー付きの挑発リスト、メーター、上限に対するダメージ軽減のページ、保存できる戦闘ごとの詳しい内訳。
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): このPCのほかのアカウントをメインに合わせます。設定、キー割り当て、アドオンの設定、ビルド。
+- [Fury's Addon Test Bench](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html) (アルファ): アドオン作者と興味のある人向け。どのアドオンがエラーを出し、どれが時間を使っているか。
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): 武具庫の枠より多くのビルドを。スキル、バー、能力値、装備、チャンピオンポイントの組み合わせを無制限に保存し、手順付きのチェックリストで読み込みます。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): すべてのキャラクターを1つの画面に。スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
+- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): Furyのアドオンすべての最新の数を示す小さな帯 (申請、銀行アラート、依頼、バッグの空きなど) と、それぞれのカードが並ぶウィンドウ。
+- [Fury's DPS Toolset](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html) (ベータ): DPS向け。次のスキルを示すローテーションバー、戦闘ごとのローテーションの再生、最初に直すべきことを示す2枚のシート。
+- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): オフィサーの道具箱。銀行アラート、メンバーと非アクティブのレポート、ギルド商人の週間合計、抽選、イベントの参加登録、勧誘。
+- [Fury's Healer Toolset](https://www.esoui.com/downloads/info5265.html) (ベータ): ヒーラー向け。グループのバフをひと目で、グループが必要としていることのアラート、すべての戦闘と死亡の内訳。
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): 小さな手助けが詰まったアドオン。代わりにやってくれる作業、ちょうどよい時のアラート、少ない確認ウィンドウ、独自のバーとウィンドウ、記憶するチャット。
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): タンク向け。ターゲットが挑発されていないときの警告、タイマー付きの挑発リスト、メーター、上限と比べた軽減値、保存したすべての戦闘の詳しい内訳。
 
-すべて ESOUI と Minion で無料です。
+すべてESOUIとMinionで無料です。
+
+<!-- md-only -->
+## ダウンロード
+
+- アドオン: [ESOUI](https://www.esoui.com/downloads/info5099.html) または Minion。
+- Excelへの書き出し: [Fury's Tools](https://toolset.furyous.me/windows-tools/)。Furyのアドオンすべてのための、無料のWindowsプログラム1つです。
 
 ## ライセンス
 
