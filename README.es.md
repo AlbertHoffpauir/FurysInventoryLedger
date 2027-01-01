@@ -10,8 +10,6 @@ Antes Fury's Inventory Ledger. Su carpeta en AddOns sigue siendo `FurysInventory
 
 *Traducción automática del README en inglés. Si hay diferencias, vale el original en inglés. El addon muestra sus textos en el idioma de tu cliente del juego.*
 
-**Aviso sobre IA:** El código de este addon se escribió con la ayuda de IA, a partir de mis diseños e indicaciones. Pruebo cada versión en el juego con mis propios personajes antes de publicarla, y me encargo de mantenerlo.
-
 <!-- md-only -->
 **Cada objeto que tienes, en una sola lista.**
 <!-- /md-only -->
