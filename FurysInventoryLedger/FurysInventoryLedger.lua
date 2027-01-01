@@ -9,7 +9,7 @@ local I = FIL.inner
 
 FIL.name    = "FurysInventoryLedger"
 FIL.title   = "Fury's Inventory Toolset"
-FIL.version = "2027.01.01.01"
+FIL.version = "2027.01.01.02"
 -- The Excel export is in Fury's Tools, a Windows program; this page has the download.
 FIL.toolsUrl = "https://toolset.furyous.me/windows-tools/"
 FIL.COPY_SCENE    = "FurysInventoryLedgerCopy"

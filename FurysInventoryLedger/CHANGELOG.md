@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027.01.01.02
+- Summary: the note about the market value gets a second line when it is too long, and is no longer cut short. A reload of the UI is enough.
+
 ## 2027.01.01.01
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
 - A reload of the UI is enough.
